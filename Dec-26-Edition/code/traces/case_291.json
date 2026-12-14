@@ -1,0 +1,144 @@
+{
+  "case_id": "case_291",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:02:43.283456+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_291"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_291"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_291"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_291",
+        "custom_unit_values": [
+          {
+            "ad_id": "ad_127",
+            "unit_value_usd": 5.2
+          },
+          {
+            "ad_id": "ad_128",
+            "unit_value_usd": 7.55
+          }
+        ]
+      }
+    }
+  ],
+  "valid_source_ids_count": 76,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13621,
+      "candidates_tokens": 74,
+      "thoughts_tokens": 0,
+      "output_tokens": 74,
+      "total_tokens": 13695,
+      "latency_ms": 1054
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_2",
+      "prompt_tokens": 18388,
+      "candidates_tokens": 712,
+      "thoughts_tokens": 0,
+      "output_tokens": 712,
+      "total_tokens": 19100,
+      "latency_ms": 2098
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_475"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_475"
+        },
+        "spend_usd": 1059.52,
+        "qualifying_outcomes": 242,
+        "primary": {
+          "name": "net_value",
+          "value": 610.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_475"
+        },
+        "spend_usd": 1059.52,
+        "qualifying_outcomes": 308,
+        "primary": {
+          "name": "net_value",
+          "value": 341.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_763",
+        "detail": "Signed account finance terms and contribution of $7.55 per qualifying order for ad_128."
+      },
+      {
+        "source_id": "ad-limit_761",
+        "detail": "Signed account finance terms and contribution of $5.20 per qualifying order for ad_127."
+      }
+    ],
+    "rationale": "Between the two approved full-budget reservation alternatives for the Northeast retail placement, ad_128 yields a higher net value ($610.28 vs $341.88 after accounting for the $0.65 incentive cost and reservation price) while successfully maintaining the featured bar substitution rate below the 10.0% limit."
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "case_id": "case_596",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-27",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:19:35.261397+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_596"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_596"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_596"
+      }
+    }
+  ],
+  "valid_source_ids_count": 139,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 21124,
+      "candidates_tokens": 673,
+      "thoughts_tokens": 0,
+      "output_tokens": 673,
+      "total_tokens": 21797,
+      "latency_ms": 4944
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_156', 'scope_162'), 160.0)] vs baseline=[(('ad_41', 'scope_162'), 160.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_156",
+        "scope": {
+          "scope_id": "scope_162"
+        },
+        "spend_usd": 349.44,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_596",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy"
+        ],
+        "held_fixed": [
+          "offer",
+          "CTA",
+          "media",
+          "market",
+          "channel"
+        ],
+        "finding": "Arm 02 (ad_156) outperformed Arm 01 (ad_41) in cost per outcome (3.47 USD vs 7.28 USD) while maintaining a lower return rate (8.55% vs 8.7%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_596",
+        "detail": "Experiment comparing ad_41 and ad_156 in scope_162."
+      },
+      {
+        "source_id": "case_596",
+        "detail": "Budget and eligibility rules for California Fold8 switchers."
+      }
+    ],
+    "rationale": "Ad_156 demonstrated superior efficiency in the A/B test (ab-test_596) with a significantly lower cost per outcome compared to the incumbent ad_41. Given the strong performance and adherence to the secondary return rate limit, the full remaining budget of 160 USD is allocated to ad_156 for the California scope."
+  }
+}

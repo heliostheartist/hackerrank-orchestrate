@@ -1,0 +1,95 @@
+{
+  "case_id": "case_481",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-25",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:10:59.275639+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_481"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_481"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_481"
+      }
+    }
+  ],
+  "valid_source_ids_count": 168,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 24363,
+      "candidates_tokens": 476,
+      "thoughts_tokens": 0,
+      "output_tokens": 476,
+      "total_tokens": 24839,
+      "latency_ms": 4157
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_572"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_572"
+        },
+        "spend_usd": 283.2,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 2.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_481",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "outcome-report_2474",
+        "detail": "Performance data for ad_107 in scope_572."
+      }
+    ],
+    "rationale": "Ad 107 is the most efficient fundable creative in the eligible scope (US Eastern) that meets the secondary misrouting rate limit of 2%. Given the $140 budget and the objective to minimize cost per outcome, allocating the full remaining budget to ad 107 is the optimal strategy."
+  }
+}

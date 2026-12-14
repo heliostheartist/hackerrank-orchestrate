@@ -1,0 +1,116 @@
+{
+  "case_id": "case_178",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:58:41.872535+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_178"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_178"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_178"
+      }
+    }
+  ],
+  "valid_source_ids_count": 54,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 9384,
+      "candidates_tokens": 661,
+      "thoughts_tokens": 0,
+      "output_tokens": 661,
+      "total_tokens": 10045,
+      "latency_ms": 2346
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_47', 'scope_744'), 120.0)] vs baseline=[(('ad_46', 'scope_744'), 120.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_744"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_744"
+        },
+        "spend_usd": 320.44,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_424",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Adding 'Start here if you are planning AI factory infrastructure' to the copy significantly improved CPO from 10.47 to 5.04."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_744",
+        "detail": "Only eligible scope with remaining budget capacity."
+      },
+      {
+        "source_id": "ab-test_424",
+        "detail": "Evidence that the 'Start here...' copy opening improves performance."
+      }
+    ],
+    "rationale": "Scope 744 is the only eligible scope for additional spend. While ad_46 has a lower historical CPO (4.71) than ad_47 (8.90), ad_47 utilizes the 'Download' CTA which aligns with the campaign's primary success event (guide download). Given the proven success of the 'Start here...' copy opening in ab-test_424, I recommend allocating the remaining budget to ad_47 to drive higher-intent guide downloads."
+  }
+}

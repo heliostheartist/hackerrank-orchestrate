@@ -1,0 +1,132 @@
+{
+  "case_id": "case_32",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-12",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:52:52.470111+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_32"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_32"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_32"
+      }
+    }
+  ],
+  "valid_source_ids_count": 19,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8464,
+      "candidates_tokens": 800,
+      "thoughts_tokens": 0,
+      "output_tokens": 800,
+      "total_tokens": 9264,
+      "latency_ms": 3190
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_123"
+        },
+        "allocation_usd": 40.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_123"
+        },
+        "spend_usd": 36.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 2.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_32",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "product image (cup composition and featured flavor)"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "caption",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_102) achieved a lower CPO of $2.00 compared to Arm B (ad_101) at $3.00, with both meeting the secondary cancellation rate limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "single-cup framing",
+          "multi-cup framing"
+        ],
+        "varied": [
+          "framing style"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Isolate the framing claim by testing two identical product images where one is presented in a single-cup frame and the other in a multi-cup frame to verify if the designer's claim holds."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_32",
+        "detail": "Completed test comparing ad_102 and ad_101."
+      },
+      {
+        "source_id": "scope_123",
+        "detail": "Budget and eligibility constraints."
+      }
+    ],
+    "rationale": "Ad 102 outperformed Ad 101 in the completed test with a lower CPO ($2.00 vs $3.00) while maintaining a safe cancellation rate. The full $40 budget is allocated to Ad 102. A follow-up test is proposed to isolate the 'single-cup framing' claim by holding the product image constant while varying only the framing style."
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "case_id": "case_592",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:19:11.166414+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_592"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_592"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_592"
+      }
+    }
+  ],
+  "valid_source_ids_count": 59,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10879,
+      "candidates_tokens": 1141,
+      "thoughts_tokens": 0,
+      "output_tokens": 1141,
+      "total_tokens": 12020,
+      "latency_ms": 3847
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_315"
+        },
+        "allocation_usd": 69.0
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_316"
+        },
+        "allocation_usd": 78.0
+      }
+    ],
+    "unallocated_budget_usd": 57,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_315"
+        },
+        "spend_usd": 104.0,
+        "qualifying_outcomes": 23,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 16.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_316"
+        },
+        "spend_usd": 104.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.22,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "element": "copy",
+        "proposed_change": "Incorporate the 'Ask a participating dealer to book' phrasing found in the successful treatment ads (ad_168/ad_169) to improve booking clarity.",
+        "reference": "N/A",
+        "source_id": "ab-test_184",
+        "reason": "Historical A/B tests show that adding a direct booking instruction significantly lowers CPO."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_184",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media"
+        ],
+        "finding": "Adding a direct booking instruction and changing CTA to 'See Details' reduced CPO from 10.20 to 4.71 while maintaining secondary limits."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current ad_76",
+          "ad_76 with 'Ask a participating dealer' copy"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if CPO decreases and dealer_no_show_rate remains <= 18%. The remaining budget of $57 supports a test of $28.50 per arm, meeting the minimum requirement."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_592",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_184",
+        "detail": "Evidence for booking cue effectiveness."
+      }
+    ],
+    "rationale": "Allocations are restricted to the confirmed rollout caps for Greater London (ad_75) and West Midlands (ad_76). The remaining $57 budget is reserved for the proposed A/B test in Greater London, which meets the $28/arm minimum requirement and aligns with the campaign's goal to improve booking clarity."
+  }
+}

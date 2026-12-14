@@ -1,0 +1,140 @@
+{
+  "case_id": "case_238",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:00:39.613931+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_238"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_238"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_238"
+      }
+    }
+  ],
+  "valid_source_ids_count": 26,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 6219,
+      "candidates_tokens": 914,
+      "thoughts_tokens": 0,
+      "output_tokens": 914,
+      "total_tokens": 7133,
+      "latency_ms": 2630
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_444"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_444"
+        },
+        "spend_usd": 120.13,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_444"
+        },
+        "spend_usd": 120.13,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_property",
+          "value": 7.95,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_528",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label"
+        ],
+        "finding": "Arm 2 (ad_174) achieved a lower cost per outcome ($3.31) compared to Arm 1 (ad_97 at $5.80) while both met the secondary 7-day uninstall rate limit <=10.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_444",
+        "detail": "Eligible scope in Colorado for mobile iOS users with max spend USD 130.0."
+      },
+      {
+        "source_id": "delivery_989",
+        "detail": "ad_97 performance in scope_444 showing 20 qualifying outcomes and cost per outcome of $6.01."
+      }
+    ],
+    "rationale": "Ad_97 successfully surpassed the required 9 confirmed outcomes (delivering 20 outcomes) with an efficient cost per outcome of $6.01 and a 7-day uninstall rate of 7.25% well within the 10% limit. The entire remaining budget of $130.0 is allocated to ad_97 to maximize fulfilled first app orders while respecting the active spend cap and client criteria."
+  }
+}

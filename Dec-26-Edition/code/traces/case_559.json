@@ -1,0 +1,125 @@
+{
+  "case_id": "case_559",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:16:47.832771+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_559"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_559"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_559"
+      }
+    }
+  ],
+  "valid_source_ids_count": 78,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13022,
+      "candidates_tokens": 796,
+      "thoughts_tokens": 0,
+      "output_tokens": 796,
+      "total_tokens": 13818,
+      "latency_ms": 3112
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_458'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_622"
+        },
+        "allocation_usd": 62.0
+      }
+    ],
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_622"
+        },
+        "spend_usd": 115.06,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "net_value",
+          "value": 222.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "element": "video closing",
+        "proposed_change": "Focus on the interior detail shot (00:03.1–00:05.1) as it shows the highest CTA click rate.",
+        "reference": "00:03.1–00:05.1",
+        "source_id": "video-segment_140",
+        "reason": "Highest CTA click rate (3.08 per 100 starts) in the segment."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_458",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "The treatment (ad_159) with the opening 'Check when the Cozy Cottage playset can arrive before ordering' significantly outperformed the control (ad_50) in net value (3457.72 vs 1819.72)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_559",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ad-limit_121",
+        "detail": "Active ad limit of 62.0 USD for ad_51."
+      }
+    ],
+    "rationale": "We have allocated the maximum allowable $62.0 to ad_51, which is the only fundable ad currently meeting the 11-outcome threshold and secondary delivery limits. Ad_50 is currently ineligible for further funding due to pending qualification reviews. The remaining $63.0 is unallocated as no other ads meet the strict performance criteria required by the client."
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "case_id": "case_601",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-06",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:20:02.575190+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_601"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_601"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_601"
+      }
+    }
+  ],
+  "valid_source_ids_count": 192,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 25172,
+      "candidates_tokens": 782,
+      "thoughts_tokens": 0,
+      "output_tokens": 782,
+      "total_tokens": 25954,
+      "latency_ms": 4658
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1361"
+        },
+        "spend_usd": 732.72,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video segment",
+        "proposed_change": "Focus creative on the pickup time selection UI.",
+        "reference": "00:03–00:04",
+        "source_id": "video-segment_02",
+        "reason": "This segment demonstrated the highest CTA click rate (5.22%) in the campaign, mirroring the successful engagement strategy seen in Dunkin's peer ad which highlights a specific, high-value bundle offer."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current video",
+          "UI-focused edit"
+        ],
+        "varied": [
+          "video pacing"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Set engagement target based on Dunkin's $6.94 CPO benchmark; switch if new creative drops CPO below $4.58 while maintaining uninstall rate < 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2348",
+        "detail": "Reference extract for Dunkin' peer performance."
+      },
+      {
+        "source_id": "video-segment_02",
+        "detail": "Highest CTA click rate segment in ad_13."
+      }
+    ],
+    "rationale": "Ad 13 remains the most efficient performer in the Seattle scope (CPO $4.58) and is the only fundable option passing secondary limits. Dunkin's peer performance (CPO $6.95) serves as a conservative engagement target for future tests. I recommend prioritizing the UI-focused segment (00:03–00:04) in future creative iterations, as it consistently drives the highest CTA engagement."
+  }
+}

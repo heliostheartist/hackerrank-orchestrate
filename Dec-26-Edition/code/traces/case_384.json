@@ -1,0 +1,122 @@
+{
+  "case_id": "case_384",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:05:46.454824+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_384"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_384"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_384"
+      }
+    }
+  ],
+  "valid_source_ids_count": 84,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11494,
+      "candidates_tokens": 763,
+      "thoughts_tokens": 0,
+      "output_tokens": 763,
+      "total_tokens": 12257,
+      "latency_ms": 4138
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1271"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1271"
+        },
+        "spend_usd": 1061.7,
+        "qualifying_outcomes": 225,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_95",
+        "element": "offer clarity",
+        "proposed_change": "Incorporate a clear, time-bound promotional offer similar to the New Balance peer ad.",
+        "reference": "N/A",
+        "source_id": "ad_95",
+        "reason": "The New Balance peer ad uses a specific, time-bound discount (“Up to 40% off... through December 28”) which provides a clear incentive for immediate engagement."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current Nike creative",
+          "Nike creative with time-bound offer"
+        ],
+        "varied": [
+          "offer clarity"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "copy"
+        ],
+        "decision_rule": "Use the New Balance engagement pattern (clear, time-bound offer) to set a target for the next test; switch if CPO improves and return rate remains below 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_384",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "delivery_2225",
+        "detail": "Reference extract for peer ad performance."
+      }
+    ],
+    "rationale": "Ad 92 remains the most efficient eligible placement in scope 1271, maintaining a CPO of 4.72 USD and a return rate of 6.25%, well within the 10% limit. The New Balance peer ad (ad 95) demonstrates the effectiveness of clear, time-bound promotional messaging, which is recommended as a strategy for the next creative test to drive engagement."
+  }
+}

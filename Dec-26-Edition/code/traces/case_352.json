@@ -1,0 +1,218 @@
+{
+  "case_id": "case_352",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:04:49.449554+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_352"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_352"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_352"
+      }
+    }
+  ],
+  "valid_source_ids_count": 70,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 12659,
+      "candidates_tokens": 1660,
+      "thoughts_tokens": 0,
+      "output_tokens": 1660,
+      "total_tokens": 14319,
+      "latency_ms": 4064
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_299"
+        },
+        "allocation_usd": 69.0
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_300"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 71,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_299"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_300"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_299"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 13.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_151",
+        "element": "copy and CTA",
+        "proposed_change": "Update copy opening to 'Check all four devices before you start switching your household.' and CTA to 'Shop Now'.",
+        "reference": null,
+        "source_id": "ab-test_317",
+        "reason": "Demonstrated significantly lower CPO ($4.40 vs $9.15) while maintaining secondary transfer failure rate limits."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_317",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_151) achieved a lower CPO ($4.40) compared to Arm A control ad_28 ($9.15), both meeting the transfer failure rate limit of <=10.0%."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_294",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_152) achieved a lower CPO ($3.84) compared to Arm A control ad_28 ($7.97)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_28",
+          "ad_151"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "budget"
+        ],
+        "decision_rule": "Allocate test budget in Dallas–Fort Worth using the remaining balance ($71.00 total unallocated budget, supporting >$32 per arm across 2 arms) to evaluate qualifying interest from households with fewer than four eligible phones, switching if CPO decreases and transfer failure rates remain <=10.0% by the 2026-03-15 decision deadline."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_352",
+        "detail": "Campaign context, client scopes, budget ($215.0), and decision deadline (2026-03-15)."
+      },
+      {
+        "source_id": "ab-test_317",
+        "detail": "A/B test isolating copy opening change showing improved performance and meeting secondary limit."
+      }
+    ],
+    "rationale": "Allocated approved rollout placements in Dallas–Fort Worth (ad_28 up to active ad limit of $69.00) and Houston (ad_29 up to scope max of $75.00) based on mature evidence and secondary limit compliance. The remaining $71.00 unallocated budget fully supports a separate test slot in Dallas–Fort Worth divided into two arms (> $32 per arm) to qualify households with fewer than four lines, fitting within the total budget and meeting the 2026-03-15 decision deadline."
+  }
+}

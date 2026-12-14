@@ -1,0 +1,168 @@
+{
+  "case_id": "case_480",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-08",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:10:53.804754+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_480"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_480"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_480"
+      }
+    }
+  ],
+  "valid_source_ids_count": 41,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7078,
+      "candidates_tokens": 1180,
+      "thoughts_tokens": 0,
+      "output_tokens": 1180,
+      "total_tokens": 8258,
+      "latency_ms": 3288
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_438', 'ab-test_47'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_955"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_955"
+        },
+        "spend_usd": 392.72,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 8.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_956"
+        },
+        "spend_usd": 392.72,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.21,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_162",
+        "element": "ad copy",
+        "proposed_change": "Adopt the 'Open the preview and check both publishing destinations' opening line.",
+        "reference": "ab-test_47",
+        "source_id": "ab-test_47",
+        "reason": "Historical A/B testing shows this copy significantly improves CPO (4.36 USD vs 9.44 USD) while maintaining secondary metric compliance."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_438",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement"
+        ],
+        "finding": "Treatment (ad_163) outperformed control (ad_58) with a lower CPO (3.83 vs 8.30 USD)."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_47",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA"
+        ],
+        "finding": "Treatment (ad_162) outperformed control (ad_58) with a lower CPO (4.36 vs 9.44 USD)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_480",
+        "detail": "Budget constraints and scope eligibility."
+      },
+      {
+        "source_id": "ad-limit_379",
+        "detail": "Max spend limit for scope_955."
+      },
+      {
+        "source_id": "ad-limit_381",
+        "detail": "Max spend limit for scope_956."
+      }
+    ],
+    "rationale": "The budget is fully allocated to the most efficient scope (scope_955) based on the primary metric (CPO). Scope_956 is excluded from additional funding as the budget is exhausted by the higher-performing scope_955, and the current active limit for scope_956 is 67.0 USD, which is already fully utilized by historical spend."
+  }
+}

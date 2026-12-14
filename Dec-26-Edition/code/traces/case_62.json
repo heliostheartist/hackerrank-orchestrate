@@ -1,0 +1,125 @@
+{
+  "case_id": "case_62",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-07",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:54:20.093229+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_62"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_62"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_62"
+      }
+    }
+  ],
+  "valid_source_ids_count": 74,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13208,
+      "candidates_tokens": 810,
+      "thoughts_tokens": 0,
+      "output_tokens": 810,
+      "total_tokens": 14018,
+      "latency_ms": 2736
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_427'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_675"
+        },
+        "allocation_usd": 62.0
+      }
+    ],
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_675"
+        },
+        "spend_usd": 447.55,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.34,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_207",
+        "element": "video opening",
+        "proposed_change": "Use the 00:01.0–00:02.1 segment for the opening.",
+        "reference": "00:01.0–00:02.1",
+        "source_id": "video-segment_592",
+        "reason": "Highest CTA click rate (0.73 per 100 starts) in the segment."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_427",
+        "arms": [
+          "ad_135",
+          "ad_185"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Adding 'Run the starter tests before submitting your first agent-change review' to the copy significantly improved CPO from 5.90 to 2.72."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_140",
+        "detail": "Active ad limit for scope_675 allows 62.0 USD."
+      },
+      {
+        "source_id": "ad-limit_138",
+        "detail": "Northeast scope_674 currently has 0.0 capacity for the current cutoff."
+      }
+    ],
+    "rationale": "Allocated the full available capacity of 62.0 USD to ad_136 in the West Coast scope (scope_675), as it is the only fundable placement for the current cutoff. The Northeast scope (scope_674) is currently restricted by a 0.0 USD limit until the next release on 2026-10-11. Creative recommendations are based on the highest performing segment identified in the video analysis."
+  }
+}

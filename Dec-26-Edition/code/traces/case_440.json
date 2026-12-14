@@ -1,0 +1,116 @@
+{
+  "case_id": "case_440",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:30:59.417649+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_440"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_440"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_440"
+      }
+    }
+  ],
+  "valid_source_ids_count": 105,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16680,
+      "candidates_tokens": 684,
+      "thoughts_tokens": 0,
+      "output_tokens": 684,
+      "total_tokens": 17364,
+      "latency_ms": 2516
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_28', 'scope_556'), 65.0)] vs baseline=[(('ad_28', 'scope_556'), 65.0), (('ad_29', 'scope_556'), 80.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_556"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_556"
+        },
+        "spend_usd": 447.08,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 88,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_556"
+        },
+        "spend_usd": 447.08,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 64,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_710",
+        "detail": "Signed indivisible booking for ad_28 totaling $65.00 for scope_556."
+      }
+    ],
+    "rationale": "Following the campaign brief and account notes requiring signed indivisible blocks with no partial placement, ad_28 is funded for its complete block of $65.00 within scope_556. Ad_29's block size of $138.00 exceeds the remaining budget capacity ($80.00 unallocated), leaving an unallocated budget of $80.00. Both ads meet the secondary number transfer failure rate limit of <= 10.0%."
+  }
+}

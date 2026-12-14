@@ -1,0 +1,95 @@
+{
+  "case_id": "case_215",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:59:50.417898+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_215"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_215"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_215"
+      }
+    }
+  ],
+  "valid_source_ids_count": 139,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 20063,
+      "candidates_tokens": 474,
+      "thoughts_tokens": 0,
+      "output_tokens": 474,
+      "total_tokens": 20537,
+      "latency_ms": 1893
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_781"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_781"
+        },
+        "spend_usd": 479.75,
+        "qualifying_outcomes": 115,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_215",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "delivery_1514",
+        "detail": "Performance data for ad_82 in scope_781."
+      }
+    ],
+    "rationale": "The next spend is allocated to ad_82 in scope_781 (Atlanta desktop), which is the most efficient eligible placement with a cost per fulfilled first grocery order of USD 4.17, well below the secondary substitution rate limit of 10%. Other scopes are ineligible for further funding based on the campaign brief."
+  }
+}

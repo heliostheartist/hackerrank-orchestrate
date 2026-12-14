@@ -1,0 +1,144 @@
+{
+  "case_id": "case_319",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-04",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:03:36.549591+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_319"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_319"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_319"
+      }
+    }
+  ],
+  "valid_source_ids_count": 46,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 9032,
+      "candidates_tokens": 899,
+      "thoughts_tokens": 0,
+      "output_tokens": 899,
+      "total_tokens": 9931,
+      "latency_ms": 3032
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1405"
+        },
+        "allocation_usd": 92.0
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_1406"
+        },
+        "allocation_usd": 63.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1405"
+        },
+        "spend_usd": 1084.09,
+        "qualifying_outcomes": 133,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_1406"
+        },
+        "spend_usd": 1084.09,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 12.91,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current copy",
+          "explicit model check copy"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if the explicit model check copy reduces the invalid_estimate_rate while maintaining or improving the cost_per_outcome."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_534",
+        "detail": "Max allocatable spend for scope_1405 is 92.0 USD."
+      },
+      {
+        "source_id": "ad-limit_535",
+        "detail": "Max allocatable spend for scope_1406 is 88.0 USD."
+      }
+    ],
+    "rationale": "Allocated the full $155 budget based on the baseline greedy allocation, respecting the $92.0 limit for scope_1405 and the remaining $63.0 for scope_1406. The proposed creative comparison regarding explicit model checks is recommended as it directly addresses the campaign's goal of reducing low-quality starts (invalid estimates) and should be prioritized for the next testing window."
+  }
+}

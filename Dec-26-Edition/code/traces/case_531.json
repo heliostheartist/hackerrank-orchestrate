@@ -1,0 +1,125 @@
+{
+  "case_id": "case_531",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-24",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:14:25.267417+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_531"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_531"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_531"
+      }
+    }
+  ],
+  "valid_source_ids_count": 159,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 24369,
+      "candidates_tokens": 801,
+      "thoughts_tokens": 0,
+      "output_tokens": 801,
+      "total_tokens": 25170,
+      "latency_ms": 3149
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_531'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_177",
+        "scope": {
+          "scope_id": "scope_219"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_177",
+        "scope": {
+          "scope_id": "scope_219"
+        },
+        "spend_usd": 689.7,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 1.18,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_177",
+        "element": "ad copy",
+        "proposed_change": "Add the instructional opening line: 'Open the assigned Payment Link in test mode before starting checkout.'",
+        "reference": "ab-test_531",
+        "source_id": "ab-test_531",
+        "reason": "This specific copy edit reduced the cost per outcome from 8.21 USD (control) to 4.11 USD (treatment) while maintaining a safe misrouting rate."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_531",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "The treatment (ad_177) with the added instructional opening line significantly outperformed the control (ad_107) in cost per outcome (4.11 USD vs 8.21 USD) while keeping the misrouting rate well below the 2% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_531",
+        "detail": "Confirmed performance improvement from adding the instructional opening line to the ad copy."
+      },
+      {
+        "source_id": "case_531",
+        "detail": "Budget and secondary limit rules for campaign_23."
+      }
+    ],
+    "rationale": "The account team can claim that adding the instructional opening line 'Open the assigned Payment Link in test mode before starting checkout.' to the ad copy is the primary driver of the improved performance. This edit reduced the cost per outcome by 50% in the US Eastern scope. We recommend repeating this copy strategy across all other active English-language campaign ads to drive similar efficiency gains."
+  }
+}

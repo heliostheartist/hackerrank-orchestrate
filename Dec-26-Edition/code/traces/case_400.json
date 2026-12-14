@@ -1,0 +1,173 @@
+{
+  "case_id": "case_400",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:06:29.600164+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_400"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_400"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_400"
+      }
+    }
+  ],
+  "valid_source_ids_count": 40,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7743,
+      "candidates_tokens": 1119,
+      "thoughts_tokens": 0,
+      "output_tokens": 1119,
+      "total_tokens": 8862,
+      "latency_ms": 3016
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_424', 'ab-test_77'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_902"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_902"
+        },
+        "spend_usd": 631.86,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_903"
+        },
+        "spend_usd": 631.86,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_157",
+        "element": "ad copy opening",
+        "proposed_change": "Include introductory context 'Start here if you are planning AI factory infrastructure.' to improve conversion efficiency.",
+        "reference": null,
+        "source_id": "ab-test_424",
+        "reason": "Completed A/B testing (ab-test_424) demonstrated a significant drop in cost per outcome when adding this introductory line."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_424",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm 2 (ad_157) achieved a lower cost per outcome ($5.04 vs $10.47) while maintaining the secondary failed guide delivery rate within the 8.0% limit (7.07% vs 7.14%)."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_77",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening",
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Arm 2 (ad_158) achieved a lower cost per outcome ($4.45 vs $9.23) while keeping the secondary failed guide delivery rate within the 8.0% limit (both at 7.14%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_325",
+        "detail": "Active ad limit of USD 120.0 for scope_902 (ad_46)."
+      },
+      {
+        "source_id": "ab-test_424",
+        "detail": "Completed A/B test validating the impact of ad copy opening changes."
+      }
+    ],
+    "rationale": "Following baseline greedy allocation rules and active operation limits, the available USD 120.0 budget is allocated entirely to ad_46 on scope_902, which meets secondary delivery limits and achieves an efficient cost per outcome of $5.85."
+  }
+}

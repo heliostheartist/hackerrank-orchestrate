@@ -1,0 +1,118 @@
+{
+  "case_id": "case_49",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:53:51.907269+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_49"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_49"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_49"
+      }
+    }
+  ],
+  "valid_source_ids_count": 84,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10766,
+      "candidates_tokens": 704,
+      "thoughts_tokens": 0,
+      "output_tokens": 704,
+      "total_tokens": 11470,
+      "latency_ms": 2183
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_666"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_666"
+        },
+        "spend_usd": 382.88,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_638",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "language"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media",
+          "offer"
+        ],
+        "finding": "Marathi copy (ad_188) significantly outperformed English copy (ad_71) in Nashik, reducing CPO from 7.23 to 4.28 USD."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_49",
+        "detail": "Budget and success criteria for verified in-store purchases."
+      },
+      {
+        "source_id": "delivery_1335",
+        "detail": "Performance data for ad_72 in Parbhani (scope_666)."
+      },
+      {
+        "source_id": "ab-test_638",
+        "detail": "A/B test confirming Marathi copy effectiveness in Nashik."
+      }
+    ],
+    "rationale": "The allocation is directed to scope_666 (Parbhani, mobile) as it currently holds the most efficient confirmed CPO (5.98 USD) among eligible scopes. While Marathi copy (ad_188) showed strong performance in Nashik, the current eligible scope for Nashik (scope_668) is limited to Android users and has a higher CPO (8.70 USD) compared to the Parbhani mobile scope."
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "case_id": "case_419",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-28",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:07:11.022406+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_419"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_419"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_419"
+      }
+    }
+  ],
+  "valid_source_ids_count": 67,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10981,
+      "candidates_tokens": 1171,
+      "thoughts_tokens": 0,
+      "output_tokens": 1171,
+      "total_tokens": 12152,
+      "latency_ms": 3037
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_906"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_907"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 25,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_906"
+        },
+        "spend_usd": 224.19,
+        "qualifying_outcomes": 63,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_906"
+        },
+        "spend_usd": 224.19,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_907"
+        },
+        "spend_usd": 238.2,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_393",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "headline prefix",
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer"
+        ],
+        "finding": "Arm B (ad_144) achieved a lower cost per outcome ($3.57) compared to control ad_01 ($7.74) while maintaining secondary rejection rates below the 12% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_1702",
+        "detail": "Confirmed delivery performance for ad_01 on scope_906 meeting secondary limits."
+      },
+      {
+        "source_id": "delivery_1704",
+        "detail": "Confirmed delivery performance for ad_05 on scope_907 meeting secondary limits."
+      }
+    ],
+    "rationale": "Allocations follow the baseline greedy strategy, maximizing spend on fundable placements where secondary eligibility rejection rates remain well below the 12.0% limit. Ad ad_01 is funded up to its maximum capacity of USD 60.0 on New York City iOS (scope_906), and ad_05 is funded up to USD 35.0 on Chicago Android (scope_907). The remaining USD 25.0 of the USD 120.0 budget is left unallocated due to market spending caps."
+  }
+}

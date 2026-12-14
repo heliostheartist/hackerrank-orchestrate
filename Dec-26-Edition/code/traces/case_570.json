@@ -1,0 +1,140 @@
+{
+  "case_id": "case_570",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:17:29.377460+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_570"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_570"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_570"
+      }
+    }
+  ],
+  "valid_source_ids_count": 162,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 23809,
+      "candidates_tokens": 868,
+      "thoughts_tokens": 0,
+      "output_tokens": 868,
+      "total_tokens": 24677,
+      "latency_ms": 3260
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1335"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1335"
+        },
+        "spend_usd": 732.08,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "ad copy",
+        "proposed_change": "Update copy to: 'Order in the Starbucks app and choose a pickup time at a participating store. Earn Rewards on every order.'",
+        "reference": "N/A",
+        "source_id": "case_570",
+        "reason": "The current copy is functional but lacks the explicit 'Rewards' incentive mentioned in the campaign brief; testing this addition could improve conversion."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_01",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "video vs text"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Arm A (video) failed the secondary limit (12% uninstall rate), while Arm B (text) passed (4% uninstall rate) but had a higher CPO (9.0 vs 6.0 USD)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current text ad",
+          "text ad with Rewards incentive"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if CPO drops and secondary uninstall rate remains below 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_632",
+        "detail": "Inventory confirmed a caption-only placement for Seattle; ad_12 is the only compliant asset."
+      },
+      {
+        "source_id": "case_570",
+        "detail": "Campaign brief requires first fulfilled attributed app order as the success event."
+      }
+    ],
+    "rationale": "Per the inventory confirmation for the Seattle placement, only text-only assets are permitted. Ad_12 is the only compliant asset that meets the secondary uninstall rate limit. Therefore, the full budget is allocated to ad_12."
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "case_id": "case_377",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-06",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:05:33.366253+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_377"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_377"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_377"
+      }
+    }
+  ],
+  "valid_source_ids_count": 192,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 25182,
+      "candidates_tokens": 817,
+      "thoughts_tokens": 0,
+      "output_tokens": 817,
+      "total_tokens": 25999,
+      "latency_ms": 4849
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1266"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1266"
+        },
+        "spend_usd": 1414.72,
+        "qualifying_outcomes": 320,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video opening",
+        "proposed_change": "Incorporate a UGC-style 'real-life' moment similar to the Dunkin' peer ad.",
+        "reference": "media/dunkin/app-linked-breakfast-bundle-preview-3066598337020872.jpg",
+        "source_id": "delivery_2218",
+        "reason": "The Dunkin' peer ad uses a relatable, person-centric visual (young man with meal) which drives engagement; Starbucks' current video starts with a product-focused shot."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current video opening",
+          "UGC-style person-centric opening"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if CPO drops and seven-day uninstall rate remains below 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2218",
+        "detail": "Dunkin' peer ad delivery used as reference for engagement benchmarking."
+      },
+      {
+        "source_id": "video-segment_02",
+        "detail": "Current Starbucks ad segment 00:03–00:04 shows high retention and CTA clicks, suggesting the importance of the transition to the app interface."
+      }
+    ],
+    "rationale": "Ad 13 remains the most efficient choice for Seattle (CPO 4.42, well within the 10% uninstall limit). Dunkin' peer data (delivery_2218) provides a benchmark for engagement; I recommend testing a more 'human' opening scene inspired by the Dunkin' creative to potentially improve click-throughs while maintaining the successful app-demo transition found in the current Starbucks video."
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "case_id": "case_145",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:57:30.993702+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_145"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_145"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_145"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_145",
+        "custom_unit_values": [
+          {
+            "ad_id": "ad_92",
+            "unit_value_usd": 28
+          },
+          {
+            "ad_id": "ad_93",
+            "unit_value_usd": 18
+          }
+        ]
+      }
+    }
+  ],
+  "valid_source_ids_count": 57,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10231,
+      "candidates_tokens": 73,
+      "thoughts_tokens": 0,
+      "output_tokens": 73,
+      "total_tokens": 10304,
+      "latency_ms": 972
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_2",
+      "prompt_tokens": 14600,
+      "candidates_tokens": 913,
+      "thoughts_tokens": 0,
+      "output_tokens": 913,
+      "total_tokens": 15513,
+      "latency_ms": 2608
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_389"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_389"
+        },
+        "spend_usd": 1480.87,
+        "qualifying_outcomes": 221,
+        "primary": {
+          "name": "net_value",
+          "value": 4265.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_389"
+        },
+        "spend_usd": 1480.87,
+        "qualifying_outcomes": 289,
+        "primary": {
+          "name": "net_value",
+          "value": 3143.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_588",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad variation presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "offer and destination"
+        ],
+        "finding": "Both arms met secondary return rate limits under 10% in out-of-scope testing."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_145",
+        "detail": "Campaign brief, client scopes, and ad variants for California Nike media block reservation."
+      },
+      {
+        "source_id": "ad-limit_749",
+        "detail": "Signed account finance terms and contribution of $28.00 per qualifying order for ad_92 ($125 allocation)."
+      },
+      {
+        "source_id": "ad-limit_751",
+        "detail": "Signed account finance terms and contribution of $18.00 per qualifying order for ad_93 ($125 allocation)."
+      }
+    ],
+    "rationale": "Ad_92 provides a higher net value ($4,265.13 vs $3,143.13 for ad_93) after accounting for the $28.00 per-order contribution, the $2.00 per-order incentive, and the $125 reservation price, while comfortably satisfying the secondary return rate limit."
+  }
+}

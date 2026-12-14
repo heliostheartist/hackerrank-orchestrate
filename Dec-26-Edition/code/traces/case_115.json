@@ -1,0 +1,159 @@
+{
+  "case_id": "case_115",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:56:05.977694+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_115"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_115"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_115"
+      }
+    }
+  ],
+  "valid_source_ids_count": 51,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 9905,
+      "candidates_tokens": 1058,
+      "thoughts_tokens": 0,
+      "output_tokens": 1058,
+      "total_tokens": 10963,
+      "latency_ms": 2853
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_09', 'scope_704'), 63.0), (('ad_11', 'scope_705'), 62.0)] vs baseline=[(('ad_09', 'scope_704'), 125.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_704"
+        },
+        "allocation_usd": 63.0
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_705"
+        },
+        "allocation_usd": 62.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_704"
+        },
+        "spend_usd": 801.44,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 128,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 1.96,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_705"
+        },
+        "spend_usd": 801.44,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 80,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_145",
+        "element": "ad copy",
+        "proposed_change": "Adopt the 'Check holiday pickup availability' opening line used in ad_145 across other Apple Watch ads.",
+        "reference": "ab-test_550",
+        "source_id": "ab-test_550",
+        "reason": "A/B testing consistently shows that adding the pickup availability call-to-action significantly increases qualifying outcomes compared to the control."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_550",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "offer"
+        ],
+        "finding": "The treatment (ad_145) outperformed the control (ad_09) in qualifying outcomes (154 vs 91) while maintaining a safe late gift fulfillment rate (5.36% vs 5.49%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_115",
+        "detail": "Budget constraints and campaign success criteria."
+      },
+      {
+        "source_id": "ad-limit_155",
+        "detail": "Active spend limit for scope_704."
+      },
+      {
+        "source_id": "ad-limit_157",
+        "detail": "Active spend limit for scope_705."
+      }
+    ],
+    "rationale": "Allocated the remaining USD 125 budget by prioritizing the Chicago scope (scope_705) up to its full capacity of USD 62, with the remainder (USD 63) applied to the Twin Cities scope (scope_704). Both scopes are performing well within the secondary late gift fulfillment limit of 6%."
+  }
+}

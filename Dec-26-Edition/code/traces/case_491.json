@@ -1,0 +1,123 @@
+{
+  "case_id": "case_491",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:11:39.798618+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_491"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_491"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_491"
+      }
+    }
+  ],
+  "valid_source_ids_count": 63,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 9016,
+      "candidates_tokens": 766,
+      "thoughts_tokens": 0,
+      "output_tokens": 766,
+      "total_tokens": 9782,
+      "latency_ms": 3283
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_964"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_964"
+        },
+        "spend_usd": 648.76,
+        "qualifying_outcomes": 182,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_184",
+        "element": "copy",
+        "proposed_change": "Incorporate the instructional caption 'Create a draft in the sandbox, then publish your first test campaign.'",
+        "reference": "N/A",
+        "source_id": "ab-test_565",
+        "reason": "A/B testing (ab-test_565) demonstrated that adding this instructional step significantly improved performance (CPO 5.6 vs 11.2)."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_565",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding instructional copy (arm_02) reduced CPO from 11.2 to 5.6 while maintaining secondary failure rates below the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_491",
+        "detail": "Budget and eligibility rules for Texas desktop placements."
+      },
+      {
+        "source_id": "ab-test_565",
+        "detail": "Performance uplift from instructional copy."
+      }
+    ],
+    "rationale": "The allocation is directed to the most efficient eligible placement (scope_964) using ad_132, which currently yields the lowest cost per outcome (3.56 USD). The breakdown by scope is critical as only Texas desktop placements are eligible for funding. Creative recommendations are based on ab-test_565, which proved that adding instructional copy significantly improves conversion efficiency."
+  }
+}

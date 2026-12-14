@@ -1,0 +1,168 @@
+{
+  "case_id": "case_636",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-22",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:53:03.679347+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_636"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_636"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_636"
+      }
+    }
+  ],
+  "valid_source_ids_count": 131,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 18479,
+      "candidates_tokens": 1104,
+      "thoughts_tokens": 0,
+      "output_tokens": 1104,
+      "total_tokens": 19583,
+      "latency_ms": 2868
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_327"
+        },
+        "allocation_usd": 90.0
+      }
+    ],
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_327"
+        },
+        "spend_usd": 80.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_142",
+        "scope": {
+          "scope_id": "scope_327"
+        },
+        "spend_usd": 80.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_187",
+        "element": "sentence about verification",
+        "proposed_change": "Add 'Verify the assigned workflow result before finishing the exercise.'",
+        "reference": "ad_187",
+        "source_id": "ab-test_355",
+        "reason": "Improves primary efficiency (lower CPO) in completed tests."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_355",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "sentence about verification"
+        ],
+        "held_fixed": [
+          "offer",
+          "CTA",
+          "media",
+          "original body copy",
+          "market",
+          "channel",
+          "delivery dates"
+        ],
+        "finding": "Arm 01 (ad_139, CPO $6.55, failure rate 10.87%) vs Arm 02 (ad_187, CPO $3.55, failure rate 10.48%). Both arms failed the secondary limit of <= 6.0%."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_139 (current)",
+          "ad_187 (verification sentence)"
+        ],
+        "varied": [
+          "sentence about verification"
+        ],
+        "held_fixed": [
+          "offer",
+          "CTA",
+          "media",
+          "market",
+          "channel"
+        ],
+        "decision_rule": "Draft controlled test of the sentence about verification with $25 per arm ($50 total test cost) and check if CPO decreases while keeping failure rate within limits."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_636",
+        "detail": "Campaign brief, budget ($150), scope limits, and experimental reserve rules ($25 per arm)."
+      },
+      {
+        "source_id": "ab-test_355",
+        "detail": "Completed A/B test isolating the verification sentence addition."
+      }
+    ],
+    "rationale": "Allocated $90.00 to the fundable incumbent ad_139 in scope_327 up to its Northeast rollout cap, leaving $60.00 unallocated. A controlled experiment testing the verification sentence can be reserved at $25 per arm ($50 total cost), which fits within the remaining $60.00 budget and leaves $10.00 of room above the experiment's minimum."
+  }
+}

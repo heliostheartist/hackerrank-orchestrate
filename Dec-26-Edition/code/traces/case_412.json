@@ -1,0 +1,123 @@
+{
+  "case_id": "case_412",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:07:02.947172+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_412"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_412"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_412"
+      }
+    }
+  ],
+  "valid_source_ids_count": 182,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 25179,
+      "candidates_tokens": 789,
+      "thoughts_tokens": 0,
+      "output_tokens": 789,
+      "total_tokens": 25968,
+      "latency_ms": 11628
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_135"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_135"
+        },
+        "spend_usd": 880.16,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_146",
+        "element": "caption",
+        "proposed_change": "Retain the caption addition: 'Choose a pickup time in the Starbucks app before you leave.'",
+        "reference": "N/A",
+        "source_id": "ab-test_219",
+        "reason": "The treatment (ad_146) significantly outperformed the incumbent (ad_13) in Seattle, reducing CPO from 8.46 USD to 4.58 USD while maintaining a safe uninstall rate."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_412",
+        "arms": [
+          "ad_13",
+          "ad_146"
+        ],
+        "varied": [
+          "caption"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "The treatment (ad_146) achieved a lower CPO (4.58 USD vs 8.46 USD) and met the secondary uninstall rate limit (8.89% <= 10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_412",
+        "detail": "Confirmed performance superiority of ad_146 over ad_13 in Seattle."
+      },
+      {
+        "source_id": "scope_135",
+        "detail": "Scope eligibility and budget constraints for Seattle."
+      }
+    ],
+    "rationale": "The A/B test (ab-test_412) confirms that adding the pickup time instruction to the caption (ad_146) significantly improves efficiency compared to the incumbent (ad_13). Ad_146 is the clear winner for the next booking in Seattle, as it meets all secondary safety limits and maximizes the primary objective."
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "case_id": "case_404",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:06:37.052189+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_404"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_404"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_404"
+      }
+    }
+  ],
+  "valid_source_ids_count": 85,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13439,
+      "candidates_tokens": 984,
+      "thoughts_tokens": 0,
+      "output_tokens": 984,
+      "total_tokens": 14423,
+      "latency_ms": 4136
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1427"
+        },
+        "allocation_usd": 87.0
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1428"
+        },
+        "allocation_usd": 58.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1427"
+        },
+        "spend_usd": 1137.92,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1428"
+        },
+        "spend_usd": 1137.92,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_415",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding an opening line to the ad copy significantly improved performance (CPO 4.24 vs 6.96) while maintaining secondary metric compliance."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "festive montage first",
+          "retailer availability first"
+        ],
+        "varied": [
+          "video sequence"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "The proposed test should not affect today's spend as it is currently awaiting approval. Once approved, compare CPO and cancellation rates to determine if reordering the video sequence improves efficiency."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_404",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_415",
+        "detail": "Historical evidence that copy changes impact performance."
+      }
+    ],
+    "rationale": "Allocations follow the baseline greedy strategy for eligible placements meeting secondary limits. The proposed creative test regarding video sequence is currently pending approval and should not influence active spend until validated."
+  }
+}

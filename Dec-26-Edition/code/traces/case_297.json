@@ -1,0 +1,114 @@
+{
+  "case_id": "case_297",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:02:40.676788+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_297"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_297"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_297"
+      }
+    }
+  ],
+  "valid_source_ids_count": 87,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 14845,
+      "candidates_tokens": 668,
+      "thoughts_tokens": 0,
+      "output_tokens": 668,
+      "total_tokens": 15513,
+      "latency_ms": 2360
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_831"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_831"
+        },
+        "spend_usd": 1494.22,
+        "qualifying_outcomes": 238,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.21,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_251",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Adding 'Look for the Affogato Creme Bar in your retailer’s current stock.' to the ad copy significantly improved CPO from 6.09 to 3.70 while maintaining secondary substitution rate limits."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_297",
+        "detail": "Budget and success criteria for retained orders with featured Creme Bars."
+      },
+      {
+        "source_id": "ab-test_251",
+        "detail": "Evidence that ad_183 (treatment) outperforms ad_127 (control) in Northeast."
+      }
+    ],
+    "rationale": "The allocation is directed to scope_831 as it is the only eligible scope with fundable delivery. While ad_127 is the current baseline, evidence from ab-test_251 indicates that ad_183 (which uses the same media asset but improved copy) is significantly more efficient at driving retained orders while remaining well within the 10% substitution rate limit."
+  }
+}

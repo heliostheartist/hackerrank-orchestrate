@@ -1,0 +1,121 @@
+{
+  "case_id": "case_541",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:15:21.560974+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_541"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_541"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_541"
+      }
+    }
+  ],
+  "valid_source_ids_count": 74,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13886,
+      "candidates_tokens": 774,
+      "thoughts_tokens": 0,
+      "output_tokens": 774,
+      "total_tokens": 14660,
+      "latency_ms": 4244
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_187', 'scope_250'), 130.0)] vs baseline=[(('ad_139', 'scope_250'), 130.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_250"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_250"
+        },
+        "spend_usd": 255.5,
+        "qualifying_outcomes": 30,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 11.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_187",
+        "element": "video opening",
+        "proposed_change": "If performance remains inconclusive, test a more direct visual opening that highlights the 'Changelog Draft' configuration modal earlier, as current engagement data suggests higher interaction with the configuration steps.",
+        "reference": "00:03–00:08",
+        "source_id": "video-segment_571",
+        "reason": "The current experiment shows the new line (ad_187) significantly improves CPO (3.55 vs 6.55) while maintaining secondary verification limits."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_541",
+        "arms": [
+          "ad_139",
+          "ad_187"
+        ],
+        "varied": [
+          "opening line/caption"
+        ],
+        "held_fixed": [
+          "offer",
+          "CTA",
+          "media",
+          "market"
+        ],
+        "finding": "The new line (ad_187) improved CPO to 3.55 USD compared to 6.55 USD for the incumbent (ad_139), while keeping the verification failure rate (10.48%) within the 12% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_541",
+        "detail": "Comparison of ad_139 and ad_187 in scope_250."
+      }
+    ],
+    "rationale": "The experiment (ab-test_541) confirms that adding the verification instruction to the ad copy (ad_187) significantly improves cost per outcome while remaining within the secondary verification failure rate limit. Therefore, I have allocated the full remaining budget to ad_187."
+  }
+}

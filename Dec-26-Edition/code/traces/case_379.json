@@ -1,0 +1,144 @@
+{
+  "case_id": "case_379",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-08",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:05:36.026650+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_379"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_379"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_379"
+      }
+    }
+  ],
+  "valid_source_ids_count": 68,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13834,
+      "candidates_tokens": 1051,
+      "thoughts_tokens": 0,
+      "output_tokens": 1051,
+      "total_tokens": 14885,
+      "latency_ms": 2910
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_207",
+        "scope": {
+          "scope_id": "scope_1268"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_207",
+        "scope": {
+          "scope_id": "scope_1268"
+        },
+        "spend_usd": 473.16,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_207",
+        "element": "video opening",
+        "proposed_change": "Optimize the opening 00:01.0–00:02.1 segment to match the higher CTA click rate observed in the 00:02.1–00:03 segment.",
+        "reference": "00:02.1–00:03",
+        "source_id": "video-segment_602",
+        "reason": "The 00:02.1–00:03 segment demonstrates a higher CTA click rate (0.73 per 100 starts) compared to the 00:01.0–00:02.1 segment (0.73 per 100 starts, but with lower retention and engagement potential)."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_379",
+        "arms": [
+          "ad_206",
+          "ad_207"
+        ],
+        "varied": [
+          "CTA",
+          "presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "Ad 207 (Sign Up) outperformed Ad 206 (Open the starter exercise) with a lower CPO (11.27 USD vs 15.26 USD) while both remained within the secondary failure rate limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current ad_207 opening",
+          "optimized opening based on 00:02.1–00:03 segment"
+        ],
+        "varied": [
+          "video opening"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if CPO decreases and secondary failure rate remains below 12%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_379",
+        "detail": "Comparison of ad_206 and ad_207 in the Northeast scope."
+      },
+      {
+        "source_id": "video-segment_602",
+        "detail": "Performance metrics for the winning ad_207 segment."
+      }
+    ],
+    "rationale": "Ad 207 is the top-performing variant in the Northeast scope, delivering a lower cost per outcome (11.27 USD) while maintaining a secondary failure rate of 8.7%, well within the 12% limit. The budget is fully allocated to this variant to maximize outcomes. A follow-up test is proposed to optimize the video opening by leveraging the higher engagement observed in the 00:02.1–00:03 segment."
+  }
+}

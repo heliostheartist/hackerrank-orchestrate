@@ -1,0 +1,192 @@
+{
+  "case_id": "case_402",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:06:43.423224+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_402"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_402"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_402"
+      }
+    }
+  ],
+  "valid_source_ids_count": 85,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13445,
+      "candidates_tokens": 1309,
+      "thoughts_tokens": 0,
+      "output_tokens": 1309,
+      "total_tokens": 14754,
+      "latency_ms": 3400
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 14618,
+      "candidates_tokens": 1277,
+      "thoughts_tokens": 0,
+      "output_tokens": 1277,
+      "total_tokens": 15895,
+      "latency_ms": 3038
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "evidence_refs_json[0].source_id 'campaign_15' does not exist or is not visible at as_of=2026-12-16."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1425"
+        },
+        "allocation_usd": 52.0
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1426"
+        },
+        "allocation_usd": 83.0
+      }
+    ],
+    "unallocated_budget_usd": 10,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1425"
+        },
+        "spend_usd": 1622.61,
+        "qualifying_outcomes": 231,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.02,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_1426"
+        },
+        "spend_usd": 1622.61,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_1425"
+        },
+        "spend_usd": 1622.61,
+        "qualifying_outcomes": 319,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 13.04,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_166",
+        "element": "ad copy opening",
+        "proposed_change": "Lead copy with retailer availability confirmation ('Check participating retailers...').",
+        "reference": "ab-test_415",
+        "source_id": "ab-test_415",
+        "reason": "Previous A/B testing demonstrated that opening copy with retailer availability significantly lowered cost per outcome ($4.24 vs $6.96) while keeping cancellation rates within limits."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "festive montage first",
+          "retailer availability first"
+        ],
+        "varied": [
+          "opening scene / video sequence"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Test whether retailer availability appearing before the festive montage improves order efficiency without exceeding stock-related cancellation limits."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_574",
+        "detail": "Greater London active ad limit spend clearance of USD 52.0 for ad_67."
+      },
+      {
+        "source_id": "ad-limit_575",
+        "detail": "West Midlands active ad limit spend clearance of USD 83.0 for ad_68."
+      },
+      {
+        "source_id": "ab-test_415",
+        "detail": "Completed A/B test validating retailer availability copy improvement."
+      }
+    ],
+    "rationale": "Split the $145 budget across approved markets using current active ad limits ($52 for Greater London via ad_67 and $83 for West Midlands via ad_68), leaving $10 unallocated. Ad_70 is excluded due to failing the secondary stock-related cancellation rate limit. The proposed creative test regarding retailer availability vs festive montage is currently awaiting approval and should not affect today's live spend."
+  }
+}

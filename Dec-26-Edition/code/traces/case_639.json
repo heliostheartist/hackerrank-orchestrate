@@ -1,0 +1,105 @@
+{
+  "case_id": "case_639",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:22:46.208745+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_639"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_639"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_639"
+      }
+    }
+  ],
+  "valid_source_ids_count": 70,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10311,
+      "candidates_tokens": 626,
+      "thoughts_tokens": 0,
+      "output_tokens": 626,
+      "total_tokens": 10937,
+      "latency_ms": 2693
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[] vs baseline=[(('ad_188', 'scope_1455'), 150.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [],
+    "unallocated_budget_usd": 150,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1455"
+        },
+        "spend_usd": 115.62,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_639",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy language"
+        ],
+        "held_fixed": [
+          "media asset",
+          "offer",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Arm 02 (Marathi copy) outperformed Arm 01 (English copy) with a lower CPO (4.28 vs 7.23) while both met the secondary limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_639",
+        "detail": "Production rule: The storefront image must show the correct location or display no other store address. All Nashik ads (ad_167, ad_188, ad_71, ad_74) show an address in Sambhajinagar, which contradicts the Panchvati, Nashik location requirement."
+      }
+    ],
+    "rationale": "No ads can be authorized for rollout. All available Nashik-targeted creative assets (ad_167, ad_188, ad_71, ad_74) display an address in Sambhajinagar, violating the production rule requiring the correct location or no address. Historical testing isolated that Marathi copy (ad_188) is more efficient than English copy (ad_71), but the creative asset itself is ineligible for use."
+  }
+}

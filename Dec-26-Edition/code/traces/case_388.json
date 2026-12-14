@@ -1,0 +1,166 @@
+{
+  "case_id": "case_388",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-19",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:05:57.873777+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_388"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_388"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_388"
+      }
+    }
+  ],
+  "valid_source_ids_count": 103,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 17136,
+      "candidates_tokens": 1194,
+      "thoughts_tokens": 0,
+      "output_tokens": 1194,
+      "total_tokens": 18330,
+      "latency_ms": 3487
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_216",
+        "scope": {
+          "scope_id": "scope_1273"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_216",
+        "scope": {
+          "scope_id": "scope_1273"
+        },
+        "spend_usd": 509.04,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_217",
+        "scope": {
+          "scope_id": "scope_1273"
+        },
+        "spend_usd": 509.04,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.81,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_216",
+        "element": "ad copy language",
+        "proposed_change": "Maintain English body copy as signed off in the placement handoff for the Hyderabad iOS feed booking.",
+        "reference": "ad_216",
+        "source_id": "ad-limit_915",
+        "reason": "English variant (ad_216) achieved a superior CPO ($5.47) compared to Telugu variant ad_217 ($7.38) within the approved Hyderabad placement handoff."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_388",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption language (Telugu vs English)"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "offer",
+          "destination"
+        ],
+        "finding": "Arm 02 (English ad_216) achieved a lower CPO ($5.47 vs $7.38) and lower delivery failure rate (7.46% vs 7.81%) compared to Arm 01 (Telugu ad_217), both meeting the <=10% secondary limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_216 (English copy, Shop Now)",
+          "ad_172 (English copy, Learn More)"
+        ],
+        "varied": [
+          "CTA button label"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "offer",
+          "destination"
+        ],
+        "decision_rule": "Switch if CPO drops and secondary delivery failure rate stays within the 10.0% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_915",
+        "detail": "Placement partner signed off English body copy for the Hyderabad booking."
+      },
+      {
+        "source_id": "delivery_2226",
+        "detail": "Performance metrics for ad_216 showing confirmed CPO of $5.47 and 7.46% delivery failure rate."
+      }
+    ],
+    "rationale": "Ad_216 (English copy) is allocated the full $120.00 budget for the Hyderabad iOS mobile feed scope as it outperformed ad_217 with a lower CPO ($5.47 vs $7.38) while fully satisfying the secondary delivery failure limit. The placement handoff explicitly restricts this booking to the signed-off English body copy."
+  }
+}

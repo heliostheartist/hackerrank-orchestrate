@@ -1,0 +1,114 @@
+{
+  "case_id": "case_573",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-08",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:17:48.262072+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_573"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_573"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_573"
+      }
+    }
+  ],
+  "valid_source_ids_count": 131,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 20209,
+      "candidates_tokens": 627,
+      "thoughts_tokens": 0,
+      "output_tokens": 627,
+      "total_tokens": 20836,
+      "latency_ms": 3745
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1340"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1340"
+        },
+        "spend_usd": 869.64,
+        "qualifying_outcomes": 204,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_166",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Adding an opening line ('Run the required workflow...') significantly improved CPO (4.67 vs 10.61) while maintaining secondary metric limits."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1340",
+        "detail": "Only scope eligible for spend in the current case."
+      },
+      {
+        "source_id": "ab-test_166",
+        "detail": "Evidence that adding a workflow-focused opening line improves performance."
+      }
+    ],
+    "rationale": "Scope 1340 is the only eligible scope for this campaign. Ad 113 is the most efficient performer within this scope (CPO 4.26) and meets the secondary verification failure rate limit. The budget is fully allocated to this ad to maximize verified project outcomes."
+  }
+}

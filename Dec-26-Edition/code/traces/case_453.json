@@ -1,0 +1,132 @@
+{
+  "case_id": "case_453",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:08:56.916101+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_453"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_453"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_453"
+      }
+    }
+  ],
+  "valid_source_ids_count": 40,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7511,
+      "candidates_tokens": 798,
+      "thoughts_tokens": 0,
+      "output_tokens": 798,
+      "total_tokens": 8309,
+      "latency_ms": 5993
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_558"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_558"
+        },
+        "spend_usd": 652.8,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_528",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Ad 174 (Arm B) outperformed Ad 97 (Arm A) in cost per outcome while maintaining a safe uninstall rate."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_98",
+          "ad_174"
+        ],
+        "varied": [
+          "ad copy",
+          "media asset"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA"
+        ],
+        "decision_rule": "Test Ad 174 against Ad 98 to see if the lower CPO observed in previous tests for Ad 174 holds against the current top performer (Ad 98) in the Colorado scope."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_453",
+        "detail": "Campaign objective is cost per fulfilled first app order with a 10% uninstall rate cap."
+      },
+      {
+        "source_id": "delivery_1164",
+        "detail": "Ad 98 is the only eligible, fundable ad in scope 558 that meets the secondary uninstall rate limit."
+      }
+    ],
+    "rationale": "Ad 98 is the only currently eligible and fundable creative in the Colorado scope that satisfies the 10% uninstall rate limit. While Ad 174 has shown strong performance in previous A/B tests, it is not currently active in the eligible scope 558, making Ad 98 the only viable choice for the remaining budget."
+  }
+}

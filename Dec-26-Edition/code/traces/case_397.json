@@ -1,0 +1,141 @@
+{
+  "case_id": "case_397",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:06:21.930770+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_397"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_397"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_397"
+      }
+    }
+  ],
+  "valid_source_ids_count": 67,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13773,
+      "candidates_tokens": 926,
+      "thoughts_tokens": 0,
+      "output_tokens": 926,
+      "total_tokens": 14699,
+      "latency_ms": 2814
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1277"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 101,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "element": "video opening",
+        "proposed_change": "Maintain the current opening scene featuring the Salted Caramel Creme wrapper.",
+        "reference": "00:00–00:01",
+        "source_id": "video-segment_609",
+        "reason": "The approved placement requires a legible Salted Caramel Creme wrapper in the opening second to meet retailer flavor-first requirements."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_397",
+        "arms": [
+          "ad_208",
+          "ad_209"
+        ],
+        "varied": [
+          "visual presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "destination"
+        ],
+        "finding": "Ad 208 (lifestyle/subway) outperformed Ad 209 (product-focused hand shot) with a lower CPO of 7.84 USD vs 10.55 USD, while both met the secondary substitution rate limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current ad_208",
+          "ad_208 with modified CTA timing"
+        ],
+        "varied": [
+          "CTA timing"
+        ],
+        "held_fixed": [
+          "opening scene",
+          "copy",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if CPO drops below 7.84 USD and secondary substitution rate remains <= 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_873",
+        "detail": "Requirement for legible Salted Caramel Creme wrapper in the opening second."
+      },
+      {
+        "source_id": "ab-test_397",
+        "detail": "Performance comparison between ad_208 and ad_209."
+      }
+    ],
+    "rationale": "Ad 208 is the superior performer for the Northeast placement, delivering a lower cost per outcome (7.84 USD) while satisfying the retailer's requirement for a clear Salted Caramel Creme wrapper in the opening second. The A/B test confirms this variant is both effective and compliant with the secondary substitution rate limit. I have allocated the full remaining budget to this ad to maximize outcomes."
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "case_id": "case_595",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:19:42.185184+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_595"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_595"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_595"
+      }
+    }
+  ],
+  "valid_source_ids_count": 50,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8641,
+      "candidates_tokens": 790,
+      "thoughts_tokens": 0,
+      "output_tokens": 790,
+      "total_tokens": 9431,
+      "latency_ms": 3786
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 9323,
+      "candidates_tokens": 736,
+      "thoughts_tokens": 0,
+      "output_tokens": 736,
+      "total_tokens": 10059,
+      "latency_ms": 2669
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "creative_recommendations_json[0].source_id 'inspect_creative' is not a valid ID at as_of.",
+    "evidence_refs_json[1].source_id 'inspect_creative' does not exist or is not visible at as_of=2026-05-21."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_638'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1355"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1355"
+        },
+        "spend_usd": 249.36,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "element": "storefront creative",
+        "proposed_change": "Update the visible address text to match the Panchvati, Nashik parlour location.",
+        "reference": "N/A",
+        "source_id": "case_595",
+        "reason": "Current creative displays an incorrect address (Sambhajinagar), which likely contributes to location errors."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_638",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy language"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Marathi copy (ad_188) significantly outperformed English copy (ad_71) with a CPO of 4.28 USD vs 7.23 USD."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_595",
+        "detail": "Campaign requirements for Panchvati, Nashik parlour wording and storefront creative."
+      }
+    ],
+    "rationale": "Ad 71 is the only eligible ad for the Nashik scope (scope_1355) that meets the secondary limit. The current creative for all Nashik-targeted ads displays an incorrect address in Sambhajinagar; this must be updated to the Panchvati, Nashik address to meet placement approval requirements. While Marathi copy (ad_188) showed better performance in A/B tests, it currently shares the same incorrect storefront image as ad_71."
+  }
+}

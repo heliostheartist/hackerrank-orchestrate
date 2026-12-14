@@ -1,0 +1,144 @@
+{
+  "case_id": "case_446",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:08:12.144306+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_446"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_446"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_446"
+      }
+    }
+  ],
+  "valid_source_ids_count": 60,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11733,
+      "candidates_tokens": 863,
+      "thoughts_tokens": 0,
+      "output_tokens": 863,
+      "total_tokens": 12596,
+      "latency_ms": 2624
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_323"
+        },
+        "allocation_usd": 51.0
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_324"
+        },
+        "allocation_usd": 71.0
+      }
+    ],
+    "unallocated_budget_usd": 54,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_323"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_324"
+        },
+        "spend_usd": 106.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "standard product crop",
+          "larger product crop"
+        ],
+        "varied": [
+          "product crop size"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch to the larger crop if the cost per fulfilled order decreases and the paid pickup cancellation rate remains <= 8.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_446",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ad-limit_64",
+        "detail": "Active placement clearance for Los Angeles."
+      }
+    ],
+    "rationale": "Allocated the maximum allowed budget to the confirmed rollout placements in Los Angeles ($51.0) and Orange County ($71.0) based on their eligibility and performance. The remaining $54.0 is available for the requested test in Los Angeles, which meets the $27 per arm minimum requirement. The proposed test compares product crop sizes to optimize order fulfillment."
+  }
+}

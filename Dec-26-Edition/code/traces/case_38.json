@@ -1,0 +1,139 @@
+{
+  "case_id": "case_38",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:53:45.568570+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_38"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_38"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_38"
+      }
+    }
+  ],
+  "valid_source_ids_count": 92,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13865,
+      "candidates_tokens": 878,
+      "thoughts_tokens": 0,
+      "output_tokens": 878,
+      "total_tokens": 14743,
+      "latency_ms": 2584
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "spend_usd": 1007.36,
+        "qualifying_outcomes": 384,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_329"
+        },
+        "spend_usd": 1007.36,
+        "qualifying_outcomes": 304,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_level",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_415",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label"
+        ],
+        "finding": "Arm 2 (ad_166) achieved a lower CPO ($4.24 vs $6.96) and met the stock-related cancellation limit (6.6% <= 8.0%), though ad_67 remains the eligible baseline in scope_329."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_329",
+        "detail": "Eligible scope in Greater London meeting all criteria."
+      },
+      {
+        "source_id": "ad_67",
+        "detail": "Lowest cost per outcome ($2.62) while satisfying the <=8% stock-related cancellation rate limit."
+      }
+    ],
+    "rationale": "Ad_67 in scope_329 achieves the lowest confirmed cost per outcome ($2.62) while keeping the stock-related cancellation rate at 8.0%, exactly meeting the limit. Following the baseline greedy allocation, the remaining budget of USD 145.0 is allocated entirely to ad_67."
+  }
+}

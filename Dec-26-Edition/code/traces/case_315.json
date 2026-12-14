@@ -1,0 +1,167 @@
+{
+  "case_id": "case_315",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:03:25.852798+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_315"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_315"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_315"
+      }
+    }
+  ],
+  "valid_source_ids_count": 48,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11251,
+      "candidates_tokens": 1197,
+      "thoughts_tokens": 0,
+      "output_tokens": 1197,
+      "total_tokens": 12448,
+      "latency_ms": 3240
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_117', 'scope_487'), 75.0), (('ad_118', 'scope_487'), 75.0)] vs baseline=[(('ad_117', 'scope_487'), 150.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_487"
+        },
+        "allocation_usd": 75.0
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_487"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_487"
+        },
+        "spend_usd": 85.12,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.26,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_487"
+        },
+        "spend_usd": 85.12,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "element": "video opening",
+        "proposed_change": "Incorporate the proven opening hook style tested in arm_02 (“See how the clip sits around your ear before choosing a pair.”) to further lower CPO.",
+        "reference": "00:00–00:02.4",
+        "source_id": "outcome-report_2185",
+        "reason": "Prior A/B test ab-test_479 demonstrated that adding a direct fit-focused opening line significantly improves conversion efficiency while maintaining return rates within limits."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_479",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_181 variant with fit opening) achieved a lower CPO ($5.87) compared to Arm A control ($10.28), with both arms meeting the return rate limit (<=10%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_2185",
+        "detail": "Performance metrics for ad_117 confirming 20 qualifying outcomes and 7.14% return rate."
+      },
+      {
+        "source_id": "outcome-report_2186",
+        "detail": "Performance metrics for ad_118 confirming 11 qualifying outcomes (satisfying the >=9 confirmed outcomes requirement) and 8.0% return rate."
+      },
+      {
+        "source_id": "ad-limit_103",
+        "detail": "Approved spending ceiling/active ad limit of USD 75.0 for delivery line associated with ad_118."
+      },
+      {
+        "source_id": "ab-test_479",
+        "detail": "Completed A/B test proving efficacy of copy adjustments for open-ear clip ads."
+      }
+    ],
+    "rationale": "Both candidate placements (ad_117 and ad_118) satisfy the required minimum of 9 confirmed outcomes and maintain return rates well below the 10% secondary limit. Because ad_118 is capped at USD 75.0 by active ad limit ad-limit_103, we allocate USD 75.0 to ad_118 and commit the remaining USD 75.0 of the $150 budget to ad_117 to fully utilize the budget while adhering to all delivery limits."
+  }
+}

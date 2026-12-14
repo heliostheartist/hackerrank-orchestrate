@@ -1,0 +1,161 @@
+{
+  "case_id": "case_598",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:19:47.800311+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_598"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_598"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_598"
+      }
+    }
+  ],
+  "valid_source_ids_count": 60,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 12139,
+      "candidates_tokens": 1034,
+      "thoughts_tokens": 0,
+      "output_tokens": 1034,
+      "total_tokens": 13173,
+      "latency_ms": 3684
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_304"
+        },
+        "allocation_usd": 82.0
+      }
+    ],
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_303"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_304"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_471",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Leading with compatibility ('Check your iPhone model...') reduced CPO from 8.76 to 5.33 while maintaining return rates within the 10% limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_33 (control)",
+          "ad_153 (compatibility-led)"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "decision_rule": "Switch to compatibility-led copy if CPO decreases and return rate remains <= 10%. The $65 remaining budget supports a $56 test ($20/arm + $16 fee), fitting the deadline."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_598",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_471",
+        "detail": "Historical evidence that leading with compatibility improves CPO."
+      }
+    ],
+    "rationale": "Allocated the maximum allowed spend to the confirmed rollout placements in Mumbai and Delhi NCR. The remaining $65 budget is sufficient to fund a $56 A/B test (two arms at $20 each plus a $16 setup fee) in Mumbai to validate if leading with compatibility copy improves performance, as suggested by historical test ab-test_471."
+  }
+}

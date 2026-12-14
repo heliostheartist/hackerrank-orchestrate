@@ -1,0 +1,126 @@
+{
+  "case_id": "case_348",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:04:44.541131+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_348"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_348"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_348"
+      }
+    }
+  ],
+  "valid_source_ids_count": 55,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11507,
+      "candidates_tokens": 715,
+      "thoughts_tokens": 0,
+      "output_tokens": 715,
+      "total_tokens": 12222,
+      "latency_ms": 2308
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 12086,
+      "candidates_tokens": 684,
+      "thoughts_tokens": 0,
+      "output_tokens": 684,
+      "total_tokens": 12770,
+      "latency_ms": 2025
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "evidence_refs_json[0].source_id 'campaign_07' does not exist or is not visible at as_of=2026-05-13."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_506"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_506"
+        },
+        "spend_usd": 135.61,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_471",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "The treatment (ad_153) with the opening 'Check your iPhone model...' significantly outperformed the control (ad_33) with a CPO of 5.33 USD vs 8.76 USD, while maintaining a return rate within the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_2250",
+        "detail": "Confirmed qualifying outcomes for ad_33."
+      },
+      {
+        "source_id": "secondary-report_1153",
+        "detail": "Confirmed return rate for ad_33."
+      }
+    ],
+    "rationale": "Ad_33 is the most efficient performer with 22 confirmed outcomes and a return rate of 7.41%, well within the 10% limit. Ad_34 is restricted by a 75 USD cap and has a higher CPO (10.43 USD). Given the requirement for at least 11 outcomes, ad_33 is the only proven, high-performing option to receive the full 150 USD allocation."
+  }
+}

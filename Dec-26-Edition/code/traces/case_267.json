@@ -1,0 +1,191 @@
+{
+  "case_id": "case_267",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-21",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:01:39.985605+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_267"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_267"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_267"
+      }
+    }
+  ],
+  "valid_source_ids_count": 41,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7919,
+      "candidates_tokens": 1271,
+      "thoughts_tokens": 0,
+      "output_tokens": 1271,
+      "total_tokens": 9190,
+      "latency_ms": 3201
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_424', 'ab-test_77'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1194"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1194"
+        },
+        "spend_usd": 174.39,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1194"
+        },
+        "spend_usd": 174.39,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_49",
+        "scope": {
+          "scope_id": "scope_1195"
+        },
+        "spend_usd": 197.22,
+        "qualifying_outcomes": 63,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "element": "ad copy",
+        "proposed_change": "Explicitly feature audience-specific sizing message for infrastructure team.",
+        "reference": null,
+        "source_id": "case_267",
+        "reason": "Placement approval requires the shipped creative to use cost and capacity sizing guide message."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_424",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_46) achieved a CPO of $10.47 with 7.14% failed delivery rate, while Arm B (ad_157) achieved a CPO of $5.04 with 7.07% failed delivery rate."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_77",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening",
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_46) achieved a CPO of $9.23 with 7.14% failed delivery rate, while Arm B (ad_158) achieved a CPO of $4.45 with 7.14% failed delivery rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_267",
+        "detail": "Campaign brief, client scopes, budget constraints, and placement review requirements."
+      }
+    ],
+    "rationale": "Under the eligible placement scope (scope_1194, Northeast US), ad_46 is funded up to the $120.00 maximum spend limit while successfully meeting the secondary failed guide delivery rate limit of 8.0%. Ad_49 is ineligible due to geographic restrictions (West Coast). Ad_47 is recommended to explicitly incorporate the required cost and capacity sizing guide messaging for compliance."
+  }
+}

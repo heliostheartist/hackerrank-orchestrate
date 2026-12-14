@@ -1,0 +1,141 @@
+{
+  "case_id": "case_173",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:58:28.533055+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_173"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_173"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_173"
+      }
+    }
+  ],
+  "valid_source_ids_count": 105,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 15361,
+      "candidates_tokens": 961,
+      "thoughts_tokens": 0,
+      "output_tokens": 961,
+      "total_tokens": 16322,
+      "latency_ms": 2780
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_736"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_736"
+        },
+        "spend_usd": 929.6,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "element": "video closing",
+        "proposed_change": "Ensure the close-up of the reindeer holding the can (00:02.7–00:04.3) is prioritized, as it consistently drives higher CTA engagement compared to the opening scene.",
+        "reference": "00:02.7–00:04.3",
+        "source_id": "video-segment_172",
+        "reason": "This segment shows a significantly higher CTA click rate (4.22 per 100 starts) compared to the opening segment (0.32 per 100 starts) for this ad."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_415",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Adding an opening line to the ad copy (Arm B) significantly improved CPO from 6.96 to 4.24 USD while maintaining secondary metric compliance."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_561",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Confirmed that the updated ad copy (Arm B) continues to outperform the control, reducing CPO to 3.98 USD."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_173",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "video-segment_172",
+        "detail": "CTA engagement metrics for ad_68."
+      }
+    ],
+    "rationale": "The allocation is directed to scope_736 (Greater London, desktop) using ad_68, which is the most efficient eligible placement (CPO 4.43 USD) that meets the secondary cancellation rate limit. The breakdown that matters is the ad variant performance within the eligible scope, as evidenced by the A/B test results showing that specific copy adjustments significantly improve CPO, and creative segment analysis showing that the reindeer close-up scene drives the highest CTA engagement."
+  }
+}

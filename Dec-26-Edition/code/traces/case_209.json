@@ -1,0 +1,95 @@
+{
+  "case_id": "case_209",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:59:36.943075+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_209"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_209"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_209"
+      }
+    }
+  ],
+  "valid_source_ids_count": 36,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8251,
+      "candidates_tokens": 508,
+      "thoughts_tokens": 0,
+      "output_tokens": 508,
+      "total_tokens": 8759,
+      "latency_ms": 2219
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_425"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_425"
+        },
+        "spend_usd": 425.46,
+        "qualifying_outcomes": 114,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 82.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 80.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "secondary-report_2508",
+        "detail": "Audited demo booking rate for ad_55 in scope_425 is 82.5%, meeting the 80% threshold."
+      },
+      {
+        "source_id": "outcome-report_1967",
+        "detail": "Primary outcome data for ad_55."
+      }
+    ],
+    "rationale": "Ad 55 is the only eligible ad in the Northeast scope that meets the 80% audited booking threshold (82.5%). Ad 54 failed the secondary metric (77.5%) and is therefore ineligible for further funding. The entire remaining budget of 130 USD is allocated to ad 55."
+  }
+}

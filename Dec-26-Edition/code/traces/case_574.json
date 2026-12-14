@@ -1,0 +1,155 @@
+{
+  "case_id": "case_574",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:17:52.904067+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_574"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_574"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_574"
+      }
+    }
+  ],
+  "valid_source_ids_count": 66,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 12629,
+      "candidates_tokens": 1004,
+      "thoughts_tokens": 0,
+      "output_tokens": 1004,
+      "total_tokens": 13633,
+      "latency_ms": 3788
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_33', 'scope_1027'), 75.0), (('ad_34', 'scope_1028'), 75.0)] vs baseline=[(('ad_33', 'scope_1027'), 150.0)]",
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_89'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1027"
+        },
+        "allocation_usd": 75.0
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1028"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1027"
+        },
+        "spend_usd": 618.48,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 5.71,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1028"
+        },
+        "spend_usd": 618.48,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_153",
+        "element": "ad copy",
+        "proposed_change": "Use the opening line: 'Check your iPhone model before choosing a Stack Leatherette color.'",
+        "reference": "ab-test_89",
+        "source_id": "ab-test_89",
+        "reason": "Consistently outperforms the control in Mumbai (CPO 4.97 vs 8.17 in May 2026)."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_89",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "The treatment (ad_153) achieved a lower CPO (4.97 USD) compared to the control (ad_33) (8.17 USD)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_574",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_89",
+        "detail": "Performance comparison of ad copy variations."
+      }
+    ],
+    "rationale": "Allocated the remaining USD 150 budget equally between the two eligible scopes (Mumbai and Delhi NCR) to maximize reach while respecting the active ad limits. Ad_33 and Ad_34 are currently the most efficient fundable assets in their respective regions. Ad_153 is recommended for future use based on its superior performance in recent A/B testing."
+  }
+}

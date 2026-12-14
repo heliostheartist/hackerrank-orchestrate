@@ -1,0 +1,142 @@
+{
+  "case_id": "case_78",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:54:56.852077+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_78"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_78"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_78"
+      }
+    }
+  ],
+  "valid_source_ids_count": 48,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10344,
+      "candidates_tokens": 964,
+      "thoughts_tokens": 0,
+      "output_tokens": 964,
+      "total_tokens": 11308,
+      "latency_ms": 2726
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1104"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_219",
+        "scope": {
+          "scope_id": "scope_1104"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_219",
+        "element": "product image",
+        "proposed_change": "Maintain the white SKU presentation (light upper with contrasting Swoosh) as required by the trafficking handoff.",
+        "reference": "media/nike/air-monarch-on-and-off-field-1362780035846833.jpg",
+        "source_id": "ad-limit_927",
+        "reason": "The white SKU is the only approved presentation for this placement; ad_219 successfully outperformed the black SKU (ad_218) in the completed test."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_78",
+        "arms": [
+          "ad_218",
+          "ad_219"
+        ],
+        "varied": [
+          "product color (black vs white)"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "offer",
+          "destination"
+        ],
+        "finding": "The white SKU (ad_219) achieved a lower CPO of 5.57 USD compared to the black SKU (ad_218) at 7.51 USD, both remaining within the 10% return rate limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current white SKU",
+          "lifestyle-contextualized white SKU"
+        ],
+        "varied": [
+          "background/setting"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if CPO drops below 5.57 USD and secondary return rate remains <= 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_927",
+        "detail": "Trafficking handoff requirement for white SKU presentation."
+      },
+      {
+        "source_id": "ab-test_78",
+        "detail": "Completed test results for California placement."
+      }
+    ],
+    "rationale": "The white SKU (ad_219) is the approved presentation and outperformed the black SKU (ad_218) in the completed A/B test (CPO 5.57 vs 7.51). I have allocated the full 125 USD budget to ad_219 to maintain the approved SKU presentation while maximizing efficiency within the California placement."
+  }
+}

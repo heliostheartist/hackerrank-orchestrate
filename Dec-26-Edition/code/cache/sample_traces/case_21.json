@@ -1,0 +1,129 @@
+{
+  "case_id": "case_21",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-30",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:52:24.601868+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_21"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_21"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_21"
+      }
+    }
+  ],
+  "valid_source_ids_count": 127,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 17170,
+      "candidates_tokens": 790,
+      "thoughts_tokens": 0,
+      "output_tokens": 790,
+      "total_tokens": 17960,
+      "latency_ms": 2921
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_68"
+        },
+        "allocation_usd": 99.0
+      },
+      {
+        "ad_variant_id": "ad_94",
+        "scope": {
+          "scope_id": "scope_08"
+        },
+        "allocation_usd": 55.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_68"
+        },
+        "spend_usd": 63.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "air_monarch_return_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_94",
+        "scope": {
+          "scope_id": "scope_08"
+        },
+        "spend_usd": 80.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "air_monarch_return_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_21",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "outcome-report_675",
+        "detail": "Outcome data for ad_92 in California."
+      },
+      {
+        "source_id": "outcome-report_691",
+        "detail": "Outcome data for ad_94 in New York."
+      }
+    ],
+    "rationale": "The two ads to fund are ad_92 (California) and ad_94 (New York), as they are the most efficient eligible placements that meet the secondary return rate limit. The return rate cushion for ad_92 in California is 4.12 percentage points (10.0% - 5.88%), and for ad_94 in New York is 4.44 percentage points (10.0% - 5.56%)."
+  }
+}

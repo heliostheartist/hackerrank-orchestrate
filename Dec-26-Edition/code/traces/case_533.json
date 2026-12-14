@@ -1,0 +1,148 @@
+{
+  "case_id": "case_533",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:14:40.192190+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_533"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_533"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_533"
+      }
+    }
+  ],
+  "valid_source_ids_count": 90,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 15687,
+      "candidates_tokens": 905,
+      "thoughts_tokens": 0,
+      "output_tokens": 905,
+      "total_tokens": 16592,
+      "latency_ms": 4275
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1442"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1443"
+        },
+        "allocation_usd": 90.0
+      }
+    ],
+    "unallocated_budget_usd": 10,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1442"
+        },
+        "spend_usd": 1121.01,
+        "qualifying_outcomes": 242,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.63,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1443"
+        },
+        "spend_usd": 1121.01,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current workflow",
+          "exact workflow shown earlier"
+        ],
+        "varied": [
+          "workflow timing"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "If the test is approved, do not adjust current spend until the test results demonstrate a lower CPO while maintaining the secondary return rate limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_533",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ad-limit_606",
+        "detail": "Active ad limit for scope_1442."
+      },
+      {
+        "source_id": "ad-limit_607",
+        "detail": "Active ad limit for scope_1443."
+      }
+    ],
+    "rationale": "Allocations follow the baseline greedy strategy, respecting active ad limits of $60 for California (scope_1442) and $90 for Texas (scope_1443). The proposed creative test regarding workflow timing should not affect current spend until results are available, as the test is currently awaiting approval."
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "case_id": "case_265",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:01:35.619539+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_265"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_265"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_265"
+      }
+    }
+  ],
+  "valid_source_ids_count": 70,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13057,
+      "candidates_tokens": 1269,
+      "thoughts_tokens": 0,
+      "output_tokens": 1269,
+      "total_tokens": 14326,
+      "latency_ms": 3435
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_471'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_808"
+        },
+        "allocation_usd": 75.0
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_809"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 40,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_808"
+        },
+        "spend_usd": 554.58,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_808"
+        },
+        "spend_usd": 554.58,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_809"
+        },
+        "spend_usd": 589.23,
+        "qualifying_outcomes": 99,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_153",
+        "element": "ad copy opening line",
+        "proposed_change": "Open copy with 'Check your iPhone model before choosing a Stack Leatherette color.'",
+        "reference": null,
+        "source_id": "ab-test_471",
+        "reason": "Demonstrated significantly lower CPO ($5.33 vs $8.76) while keeping return rates within limits."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_471",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm 02 (ad_153) achieved a lower cost per retained eligible order ($5.33 vs $8.76) with an acceptable return rate (9.20% <= 10.0%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_265",
+        "detail": "Campaign budget, scopes, and secondary return rate limits."
+      },
+      {
+        "source_id": "ab-test_471",
+        "detail": "Completed A/B test demonstrating creative copy optimization impact on cost per outcome."
+      }
+    ],
+    "rationale": "We fund ad_33 in Mumbai (scope_808) up to its active cap of $75.00 due to its superior efficiency (CPO $3.08) and ad_34 in Delhi NCR (scope_809) up to its $35.00 limit, fully respecting available placement delivery results and secondary return rate thresholds. Historical A/B tests (ab-test_471) confirm that modifying copy opening lines improves performance."
+  }
+}

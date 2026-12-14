@@ -1,0 +1,126 @@
+{
+  "case_id": "case_123",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:56:28.433911+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_123"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_123"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_123"
+      }
+    }
+  ],
+  "valid_source_ids_count": 50,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11558,
+      "candidates_tokens": 803,
+      "thoughts_tokens": 0,
+      "output_tokens": 803,
+      "total_tokens": 12361,
+      "latency_ms": 2308
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_123'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_176",
+        "scope": {
+          "scope_id": "scope_217"
+        },
+        "spend_usd": 606.06,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 7.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_176",
+        "element": "ad copy and CTA",
+        "proposed_change": "Use the 'Picking up one tiramisu tea?' opening line and 'Learn More' CTA.",
+        "reference": "N/A",
+        "source_id": "ab-test_123",
+        "reason": "The A/B test (ab-test_123) confirmed that adding this specific opening line and the 'Learn More' CTA significantly improved performance (CPO 3.74 vs 7.77) while maintaining the cancellation rate below the 8% limit."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_123",
+        "arms": [
+          "ad_102",
+          "ad_176"
+        ],
+        "varied": [
+          "ad copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "offer"
+        ],
+        "finding": "Arm B (ad_176) outperformed Arm A (ad_102) with a CPO of 3.74 vs 7.77, both passing the secondary cancellation rate limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_123",
+        "detail": "Confirmed performance improvement from adding opening copy and CTA."
+      },
+      {
+        "source_id": "case_123",
+        "detail": "Budget and secondary limit rules."
+      }
+    ],
+    "rationale": "The account team can claim that the creative edit—specifically adding the 'Picking up one tiramisu tea?' opening line and the 'Learn More' CTA—directly improved the cost per fulfilled order. This edit should be repeated across all future campaign assets as it successfully lowered the CPO to 3.74 USD while keeping the cancellation rate within the 8% limit."
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "case_id": "case_150",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:57:27.762518+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_150"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_150"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_150"
+      }
+    }
+  ],
+  "valid_source_ids_count": 93,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 14576,
+      "candidates_tokens": 1508,
+      "thoughts_tokens": 0,
+      "output_tokens": 1508,
+      "total_tokens": 16084,
+      "latency_ms": 3978
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_222', 'ab-test_458'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_723"
+        },
+        "allocation_usd": 62.0
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_724"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 28,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_723"
+        },
+        "spend_usd": 589.2,
+        "qualifying_outcomes": 184,
+        "primary": {
+          "name": "net_value",
+          "value": 4194.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_723"
+        },
+        "spend_usd": 589.2,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "net_value",
+          "value": 2946.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_724"
+        },
+        "spend_usd": 626.0,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "net_value",
+          "value": 2286.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.43,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_159",
+        "element": "caption opening line",
+        "proposed_change": "Open with delivery check line “Check when the Cozy Cottage playset can arrive before ordering.”",
+        "reference": "ab-test_222",
+        "source_id": "ab-test_222",
+        "reason": "Increases net contribution and qualifying outcomes while maintaining performance within delivery limits."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_222",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_159) achieved higher net value (USD 2,845.38 vs USD 1,441.38) and more qualifying outcomes (138 vs 84) compared to control ad_50."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_458",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_159) outperformed control ad_50 in net value (USD 3,457.72 vs USD 1,819.72) while keeping the secondary late delivery rate within limit (7.08% <= 8.0%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_150",
+        "detail": "Campaign context, client scopes, budget, and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_222",
+        "detail": "A/B test results comparing ad_50 and ad_159."
+      },
+      {
+        "source_id": "ab-test_458",
+        "detail": "Additional A/B test results validating delivery-level performance and secondary limits."
+      }
+    ],
+    "rationale": "We fund the baseline compliant placements (`ad_50` in `scope_723` up to USD 62.0 and `ad_51` in `scope_724` up to USD 35.0) which respect active placement limits and satisfy secondary late gift delivery rate thresholds. Historical A/B tests demonstrate that adding an upfront delivery-check line to the ad caption (`ad_159`) significantly boosts net contribution and qualifying outcomes."
+  }
+}

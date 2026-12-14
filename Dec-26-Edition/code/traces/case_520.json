@@ -1,0 +1,116 @@
+{
+  "case_id": "case_520",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:13:38.962316+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_520"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_520"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_520"
+      }
+    }
+  ],
+  "valid_source_ids_count": 164,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 23907,
+      "candidates_tokens": 728,
+      "thoughts_tokens": 0,
+      "output_tokens": 728,
+      "total_tokens": 24635,
+      "latency_ms": 2836
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_12', 'scope_596'), 60.0)] vs baseline=[(('ad_12', 'scope_596'), 60.0), (('ad_13', 'scope_596'), 70.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_596"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 70,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_596"
+        },
+        "spend_usd": 811.3,
+        "qualifying_outcomes": 119,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 119,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_01",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "video vs text"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Arm B (text-only, ad_12) outperformed Arm A (video, ad_13) in Boston, achieving a 4.0% uninstall rate vs 12.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_722",
+        "detail": "Signed indivisible booking for Seattle scope, ad_12: $60 total."
+      },
+      {
+        "source_id": "ad-limit_724",
+        "detail": "Signed indivisible booking for Seattle scope, ad_13: $123 total. Excluded due to budget constraints and higher uninstall rate compared to ad_12."
+      }
+    ],
+    "rationale": "I have allocated the full $60 block for ad_12 in Seattle, as it is the only eligible, fundable, and compliant placement within the $130 budget that meets the secondary uninstall rate limit (7.14% <= 10%). Ad_13 was excluded because its $123 block exceeds the remaining budget after accounting for the ad_12 booking, and historical A/B test data (ab-test_01) indicates that the text-only format (ad_12) is significantly more efficient for uninstall rates than the video format (ad_13)."
+  }
+}

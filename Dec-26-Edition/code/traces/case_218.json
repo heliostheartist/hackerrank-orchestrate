@@ -1,0 +1,145 @@
+{
+  "case_id": "case_218",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:59:58.323560+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_218"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_218"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_218"
+      }
+    }
+  ],
+  "valid_source_ids_count": 126,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 18579,
+      "candidates_tokens": 890,
+      "thoughts_tokens": 0,
+      "output_tokens": 890,
+      "total_tokens": 19469,
+      "latency_ms": 2739
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_429"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_429"
+        },
+        "spend_usd": 691.2,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_429"
+        },
+        "spend_usd": 691.2,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_196",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_170) achieved a lower cost per outcome ($5.10 vs $8.63) while maintaining substitution rate within the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_429",
+        "detail": "Eligible client scope in Atlanta with max spend of $160."
+      },
+      {
+        "source_id": "scope_430",
+        "detail": "Ineligible client scope in Chicago (eligible: 0)."
+      },
+      {
+        "source_id": "delivery_967",
+        "detail": "Performance metrics for ad_81 in scope_429 meeting secondary substitution rate limit."
+      }
+    ],
+    "rationale": "Ad 81 in scope_429 (Atlanta) is fundable at the cutoff, meets the substitution rate limit of 10%, and yields the lowest cost per outcome among eligible campaign options. Following the baseline allocation suggestion, the entire $160 budget is allocated to ad_81."
+  }
+}

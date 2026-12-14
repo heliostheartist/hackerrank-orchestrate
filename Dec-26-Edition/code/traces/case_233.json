@@ -1,0 +1,144 @@
+{
+  "case_id": "case_233",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:00:29.346955+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_233"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_233"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_233"
+      }
+    }
+  ],
+  "valid_source_ids_count": 70,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 12659,
+      "candidates_tokens": 879,
+      "thoughts_tokens": 0,
+      "output_tokens": 879,
+      "total_tokens": 13538,
+      "latency_ms": 4021
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_301"
+        },
+        "allocation_usd": 96.0
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_302"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 44,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_301"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_302"
+        },
+        "spend_usd": 93.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current eligibility check",
+          "simplified eligibility check for <4 lines"
+        ],
+        "varied": [
+          "eligibility criteria messaging"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if CPO drops and secondary transfer failure rate remains <= 10%. Budget of $44 supports a test with two $32 arms if additional funds are allocated or if the test is run sequentially."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_233",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ad-limit_31",
+        "detail": "Rollout placement cap for Dallas–Fort Worth."
+      }
+    ],
+    "rationale": "Allocated the maximum allowed budget to the confirmed rollout placements in Dallas–Fort Worth (ad_28) and Houston (ad_29) based on their performance and active limits. The remaining $44 is insufficient for a simultaneous $64 test ($32 per arm), so a sequential test or additional funding is required to meet the comparison criteria."
+  }
+}

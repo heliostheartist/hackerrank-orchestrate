@@ -1,0 +1,146 @@
+{
+  "case_id": "case_71",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:54:41.454106+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_71"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_71"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_71"
+      }
+    }
+  ],
+  "valid_source_ids_count": 87,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16746,
+      "candidates_tokens": 1026,
+      "thoughts_tokens": 0,
+      "output_tokens": 1026,
+      "total_tokens": 17772,
+      "latency_ms": 3241
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1094"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "element": "product demo highlight",
+        "proposed_change": "Feature the close-up ear fit demo earlier in the video playback.",
+        "reference": "00:33.0–00:34.6",
+        "source_id": "video-segment_559",
+        "reason": "Demonstrates strong viewer retention and CTA interaction for product fit."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_71",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "video framing and asset presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "offer",
+          "destination"
+        ],
+        "finding": "Arm 2 (ad_201) achieved a superior cost per retained outcome of $9.94 compared to Arm 1's (ad_200) $13.45, both successfully meeting the <= 10.0% return rate limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current workout rollout (ad_201)",
+          "earlier product close-up demo edit"
+        ],
+        "varied": [
+          "initial placement of close-up ear fit segment"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Adopt the modified edit if cost per outcome decreases while the return rate remains within the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_71",
+        "detail": "Campaign context, active California placement scope, budget, and decision deadline rules."
+      },
+      {
+        "source_id": "ad-limit_820",
+        "detail": "Trafficking approval and active spend cap for ad_201 in scope_1094."
+      },
+      {
+        "source_id": "video-segment_559",
+        "detail": "Timestamp reference for close-up ear fit demo."
+      }
+    ],
+    "rationale": "Allocated the full $150 budget to ad_201 in the eligible California open-ear placement (scope_1094), as it successfully passed secondary return rate limits with a superior cost per outcome of $9.94. The completed trial (ab-test_71) established that ad_201 outperforms ad_200. A follow-up A/B test is proposed to evaluate shifting the close-up product fit clip (observed at 00:33.0–00:34.6) earlier in the video."
+  }
+}

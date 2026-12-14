@@ -1,0 +1,203 @@
+{
+  "case_id": "case_109",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:56:08.549647+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_109"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_109"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_109"
+      }
+    }
+  ],
+  "valid_source_ids_count": 44,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7344,
+      "candidates_tokens": 1219,
+      "thoughts_tokens": 0,
+      "output_tokens": 1219,
+      "total_tokens": 8563,
+      "latency_ms": 3099
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 8427,
+      "candidates_tokens": 1196,
+      "thoughts_tokens": 0,
+      "output_tokens": 1196,
+      "total_tokens": 9623,
+      "latency_ms": 2965
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "evidence_refs_json[0].source_id 'campaign_13' does not exist or is not visible at as_of=2026-04-07."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "allocation_usd": 67.0
+      }
+    ],
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "spend_usd": 322.44,
+        "qualifying_outcomes": 44,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_366"
+        },
+        "spend_usd": 271.52,
+        "qualifying_outcomes": 0,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "ad copy opening",
+        "proposed_change": "Revise copy to open with preview and destination check instructions as tested in ad_162/ad_163.",
+        "reference": "ad_162",
+        "source_id": "ab-test_47",
+        "reason": "Ad_58 has a settled count of zero qualifying outcomes on scope_366, meeting the account note condition for a creative follow-up test."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_438",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy"
+        ],
+        "finding": "Arm B (ad_163) achieved a lower CPO ($3.83) compared to control ad_58 ($8.30) while keeping publication failure rates within limits."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_47",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label"
+        ],
+        "finding": "Arm B (ad_162) achieved a lower CPO ($4.36) compared to control ad_58 ($9.44) while meeting secondary failure rate limits."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_58",
+          "ad_162"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "CTA label",
+          "media asset"
+        ],
+        "decision_rule": "Follow account note: since ad_58 cohort has a settled count of zero qualifying outcomes, revise creative copy to adopt preview and destination check framing."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_872",
+        "detail": "Performance and active ad limit for ad_61."
+      },
+      {
+        "source_id": "delivery_871",
+        "detail": "Performance for ad_58 showing zero qualifying outcomes."
+      }
+    ],
+    "rationale": "Ad_61 is funded up to its active ad limit cap of USD 67.00 while passing secondary failure rate limits. Ad_58 recorded zero qualifying outcomes on scope_366, satisfying the account note condition to recommend a follow-up creative test revising its copy to match successful preview-oriented variants from past A/B tests."
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "case_id": "case_494",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:12:12.294692+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_494"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_494"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_494"
+      }
+    }
+  ],
+  "valid_source_ids_count": 55,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10161,
+      "candidates_tokens": 938,
+      "thoughts_tokens": 0,
+      "output_tokens": 938,
+      "total_tokens": 11099,
+      "latency_ms": 2898
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 10981,
+      "candidates_tokens": 891,
+      "thoughts_tokens": 0,
+      "output_tokens": 891,
+      "total_tokens": 11872,
+      "latency_ms": 3577
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "creative_recommendations_json[0].source_id 'media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg' is not a valid ID at as_of."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1318"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1318"
+        },
+        "spend_usd": 1195.36,
+        "qualifying_outcomes": 320,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 320,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_10",
+        "element": "value proposition",
+        "proposed_change": "Highlight specific savings or health-tracking benefits directly in the ad copy.",
+        "reference": "Save $250",
+        "source_id": "delivery_2290",
+        "reason": "The Best Buy peer ad effectively uses a clear, high-value offer to drive engagement, which could improve Target's conversion rate."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_550",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "offer",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding 'Check holiday pickup availability' to the opening copy (Arm B) significantly increased outcomes (154 vs 91) while maintaining a safe fulfillment rate (5.36%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current copy",
+          "benefit-focused copy"
+        ],
+        "varied": [
+          "ad copy"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Test copy highlighting specific savings or health-tracking benefits (inspired by Best Buy) against the current pickup-availability focus; switch if outcomes increase."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2290",
+        "detail": "Reference extract for peer engagement analysis."
+      },
+      {
+        "source_id": "ab-test_550",
+        "detail": "Confirmed performance lift from adding pickup availability to ad copy."
+      }
+    ],
+    "rationale": "Ad 09 is the most efficient eligible placement in the Twin Cities scope. Best Buy's peer ad (ad_10) demonstrates that highlighting specific savings is a strong engagement driver, which we recommend testing against Target's current copy. We cannot set a net value target as the campaign objective is max_confirmed_outcomes and no unit value was provided."
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "case_id": "case_117",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:56:14.655727+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_117"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_117"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_117"
+      }
+    }
+  ],
+  "valid_source_ids_count": 152,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 23360,
+      "candidates_tokens": 684,
+      "thoughts_tokens": 0,
+      "output_tokens": 684,
+      "total_tokens": 24044,
+      "latency_ms": 2330
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_706"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_706"
+        },
+        "spend_usd": 627.75,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.92,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Arm B (ad_148) significantly outperformed Arm A (ad_21) in CPO (3.37 vs 7.67 USD) while maintaining secondary metric compliance."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_117",
+        "detail": "Campaign budget and success criteria."
+      },
+      {
+        "source_id": "ab-test_134",
+        "detail": "Evidence that ad_148 (treatment) is more efficient than ad_21 (control)."
+      }
+    ],
+    "rationale": "The allocation is directed to scope_706 (Greater London mobile) as it is the only eligible scope with remaining budget capacity. While ad_21 is currently running, A/B test results (ab-test_134) demonstrate that ad_148 is significantly more efficient (3.37 USD CPO vs 4.10 USD for ad_21). The primary breakdown that matters is the cost per confirmed free-gift claim, which is calculated by dividing ad spend by confirmed claims within the specific scope."
+  }
+}

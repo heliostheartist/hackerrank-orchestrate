@@ -1,0 +1,144 @@
+{
+  "case_id": "case_246",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-08",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:00:57.464776+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_246"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_246"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_246"
+      }
+    }
+  ],
+  "valid_source_ids_count": 68,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13837,
+      "candidates_tokens": 1020,
+      "thoughts_tokens": 0,
+      "output_tokens": 1020,
+      "total_tokens": 14857,
+      "latency_ms": 4539
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_207",
+        "scope": {
+          "scope_id": "scope_1190"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_207",
+        "scope": {
+          "scope_id": "scope_1190"
+        },
+        "spend_usd": 473.16,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 8.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_207",
+        "element": "video opening",
+        "proposed_change": "Optimize the opening 00:01.0–00:02.1 segment to match the higher CTA click rate observed in the 00:02.1–00:03 segment.",
+        "reference": "00:01.0–00:02.1",
+        "source_id": "video-segment_592",
+        "reason": "The 00:02.1–00:03 segment shows higher engagement and CTA click efficiency (0.73 per 100 starts) compared to the 00:01.0–00:02.1 segment."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_246",
+        "arms": [
+          "ad_207",
+          "ad_206"
+        ],
+        "varied": [
+          "presentation",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "Ad 207 (CPO 11.27 USD) outperformed Ad 206 (CPO 15.26 USD) while both remained within the 12% secondary failure rate limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current ad_207",
+          "ad_207 with optimized opening"
+        ],
+        "varied": [
+          "video opening scene"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch to the optimized opening if the CPO decreases and the secondary failure rate remains below 12%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_246",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "video-segment_592",
+        "detail": "Performance metrics for ad_207 opening segment."
+      }
+    ],
+    "rationale": "Ad 207 is the top-performing variant in the Northeast scope, delivering a lower CPO of 11.27 USD compared to Ad 206's 15.26 USD, while successfully meeting the secondary failure rate limit of 12%. The entire remaining budget of 125 USD is allocated to Ad 207 to maximize outcomes. A follow-up A/B test is proposed to optimize the opening segment of Ad 207 based on internal segment performance data."
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "case_id": "case_149",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:57:23.211456+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_149"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_149"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_149"
+      }
+    }
+  ],
+  "valid_source_ids_count": 16,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 5428,
+      "candidates_tokens": 493,
+      "thoughts_tokens": 0,
+      "output_tokens": 493,
+      "total_tokens": 5921,
+      "latency_ms": 1887
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_393"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_393"
+        },
+        "spend_usd": 110.51,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.28,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_149",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "delivery_912",
+        "detail": "Performance data for ad_131."
+      }
+    ],
+    "rationale": "Ad_131 is the most efficient performer with a CPO of $5.82 and a failure rate of 7.28%, well within the 10% limit. Ad_132 is capped at $60 and has a significantly higher CPO ($11.05), so the remaining $120 budget is allocated entirely to ad_131 to maximize outcomes."
+  }
+}

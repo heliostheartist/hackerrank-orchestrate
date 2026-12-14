@@ -1,0 +1,123 @@
+{
+  "case_id": "case_68",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:54:36.511107+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_68"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_68"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_68"
+      }
+    }
+  ],
+  "valid_source_ids_count": 84,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11487,
+      "candidates_tokens": 828,
+      "thoughts_tokens": 0,
+      "output_tokens": 828,
+      "total_tokens": 12315,
+      "latency_ms": 2926
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_1092"
+        },
+        "spend_usd": 885.82,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "element": "offer / promotional incentive",
+        "proposed_change": "Incorporate a clear percentage-off or discount incentive inspired by retail competitor promotions.",
+        "reference": "media/new-balance/holiday-footwear-in-store-29554070647538336.jpg",
+        "source_id": "delivery_1977",
+        "reason": "Peer ad ad_95 successfully drives high engagement (1,269 engagement interactions in delivery_1977) by featuring a prominent promotional discount (“Take up to 40% off select styles”)."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current ad_92 copy/offer",
+          "ad_92 with New Balance style promotional discount"
+        ],
+        "varied": [
+          "promotional offer"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Use New Balance engagement benchmarks only for creative inspiration (e.g., promotional framing) rather than direct target setting, since peer ads lack purchase conversion data."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_1974",
+        "detail": "ad_92 performance on scope_1092 meeting primary and secondary limits."
+      },
+      {
+        "source_id": "delivery_1977",
+        "detail": "New Balance peer ad ad_95 delivery and engagement metrics."
+      }
+    ],
+    "rationale": "Budget is allocated entirely to ad_92 on scope_1092 as it meets all primary cost and secondary return-rate limits. New Balance peer benchmarks cannot be used to set quantitative engagement targets because peer ads lack purchase funnel outcome data, but their promotional framing provides a creative benchmark for inspiring future discount-oriented tests. Retained eligible Air Monarch IV orders continue to be supported by funding efficient California mobile iOS placements."
+  }
+}

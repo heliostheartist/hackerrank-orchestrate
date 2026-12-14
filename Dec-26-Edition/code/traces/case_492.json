@@ -1,0 +1,127 @@
+{
+  "case_id": "case_492",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:11:44.268349+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_492"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_492"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_492"
+      }
+    }
+  ],
+  "valid_source_ids_count": 37,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7695,
+      "candidates_tokens": 794,
+      "thoughts_tokens": 0,
+      "output_tokens": 794,
+      "total_tokens": 8489,
+      "latency_ms": 3153
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_967"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_967"
+        },
+        "spend_usd": 943.32,
+        "qualifying_outcomes": 204,
+        "primary": {
+          "name": "net_value",
+          "value": 7624.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_182",
+        "element": "ad copy",
+        "proposed_change": "Use the 'Check availability... first' opening line.",
+        "reference": "N/A",
+        "source_id": "ab-test_399",
+        "reason": "Consistently outperformed control in A/B tests (ab-test_399 and ab-test_474) for net value."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_399",
+        "arms": [
+          "ad_123",
+          "ad_182"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Ad 182 (treatment) generated 4246.60 USD net value vs 2356.60 USD for Ad 123 (control)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_492",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ad-limit_389",
+        "detail": "Active ad limit for scope_967."
+      },
+      {
+        "source_id": "ad-limit_387",
+        "detail": "No remaining capacity for scope_966."
+      }
+    ],
+    "rationale": "Scope 966 (New York) has no remaining capacity due to local stock constraints. Scope 967 (Massachusetts) is eligible and has an active ad limit of 77 USD, which is fully allocated. The remaining 78 USD of the budget cannot be deployed until the next stock release on 2026-06-22."
+  }
+}

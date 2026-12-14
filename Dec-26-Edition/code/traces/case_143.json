@@ -1,0 +1,166 @@
+{
+  "case_id": "case_143",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:57:14.996503+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_143"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_143"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_143"
+      }
+    }
+  ],
+  "valid_source_ids_count": 42,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10326,
+      "candidates_tokens": 1085,
+      "thoughts_tokens": 0,
+      "output_tokens": 1085,
+      "total_tokens": 11411,
+      "latency_ms": 2871
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1385"
+        },
+        "allocation_usd": 82.0
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1386"
+        },
+        "allocation_usd": 63.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_1385"
+        },
+        "spend_usd": 516.95,
+        "qualifying_outcomes": 85,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_1386"
+        },
+        "spend_usd": 516.95,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_166",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding 'Run the required workflow before publishing your first project' to the opening significantly improved CPO from 10.61 to 4.67."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current workflow mention",
+          "workflow check in ad opening"
+        ],
+        "varied": [
+          "workflow check placement"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Test moving the workflow verification instruction to the very beginning of the ad to see if it further reduces post-publish verification failure rates."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_143",
+        "detail": "Budget cap of $145 for the current period."
+      },
+      {
+        "source_id": "ad-limit_498",
+        "detail": "Active ad limit for ad_113 is $82.0."
+      },
+      {
+        "source_id": "ad-limit_499",
+        "detail": "Active ad limit for ad_114 is $63.0."
+      }
+    ],
+    "rationale": "The total budget of $145 is fully allocated to the two active placements (ad_113 and ad_114) based on their current signed spend clearance limits ($82 and $63 respectively). Both ads are performing within the secondary metric limit of 10%. A future test is proposed to optimize the placement of the workflow check within the ad creative to address the client's draft question."
+  }
+}

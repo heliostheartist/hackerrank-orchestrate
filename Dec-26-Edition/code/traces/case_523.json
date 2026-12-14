@@ -1,0 +1,148 @@
+{
+  "case_id": "case_523",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:14:02.205300+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_523"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_523"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_523"
+      }
+    }
+  ],
+  "valid_source_ids_count": 89,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 15170,
+      "candidates_tokens": 922,
+      "thoughts_tokens": 0,
+      "output_tokens": 922,
+      "total_tokens": 16092,
+      "latency_ms": 3086
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1439"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1440"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1439"
+        },
+        "spend_usd": 591.4,
+        "qualifying_outcomes": 270,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1440"
+        },
+        "spend_usd": 591.4,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.82,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.79,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_85 (Control)",
+          "ad_171 (PIN-code explicit copy)"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Test if explicitly stating PIN-code eligibility in the opening line reduces mismatched clicks and improves CPO, provided the secondary failure rate remains below 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_523",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ad-limit_602",
+        "detail": "Effective cap for ad_85 is $70."
+      },
+      {
+        "source_id": "ad-limit_603",
+        "detail": "Effective cap for ad_86 is $50."
+      }
+    ],
+    "rationale": "The remaining $120 budget is fully allocated to the current high-performing ads (ad_85 and ad_86) based on their respective effective caps of $70 and $50. A comparison is proposed to test the impact of explicit PIN-code copy on mismatched clicks, as requested by the client."
+  }
+}

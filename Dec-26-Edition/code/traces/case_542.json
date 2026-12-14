@@ -1,0 +1,95 @@
+{
+  "case_id": "case_542",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-25",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:15:24.509718+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_542"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_542"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_542"
+      }
+    }
+  ],
+  "valid_source_ids_count": 168,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 24364,
+      "candidates_tokens": 462,
+      "thoughts_tokens": 0,
+      "output_tokens": 462,
+      "total_tokens": 24826,
+      "latency_ms": 2592
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_606"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_606"
+        },
+        "spend_usd": 432.54,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_542",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "delivery_1238",
+        "detail": "Performance data for ad_108 in scope_606."
+      }
+    ],
+    "rationale": "Ad 108 is the only eligible, fundable creative in the US Eastern scope that meets the secondary misrouting rate limit of 2%. Ad 107 failed the secondary limit (3.0%) and is ineligible for further funding."
+  }
+}

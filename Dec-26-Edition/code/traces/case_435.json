@@ -1,0 +1,141 @@
+{
+  "case_id": "case_435",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:07:50.517769+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_435"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_435"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_435"
+      }
+    }
+  ],
+  "valid_source_ids_count": 119,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 19054,
+      "candidates_tokens": 1001,
+      "thoughts_tokens": 0,
+      "output_tokens": 1001,
+      "total_tokens": 20055,
+      "latency_ms": 8601
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_220",
+        "scope": {
+          "scope_id": "scope_1289"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_220",
+        "scope": {
+          "scope_id": "scope_1289"
+        },
+        "spend_usd": 664.08,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_220",
+        "element": "video segment",
+        "proposed_change": "Test replacing the man with the green smoothie (00:06.7–00:08.9) with an additional shot of the woman smiling or interacting with the produce, as the final segment (00:08.9–00:10.5) shows higher retention and CTA engagement.",
+        "reference": "00:08.9–00:10.5",
+        "source_id": "video-segment_626",
+        "reason": "The final segment has the highest retention (88.71%) and CTA clicks per 100 starts (0.98) in the current ad."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_435",
+        "arms": [
+          "ad_221",
+          "ad_220"
+        ],
+        "varied": [
+          "video footage"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "CTA"
+        ],
+        "finding": "Ad 220 (pantry-restock) outperformed Ad 221 (family table) with a lower CPO ($6.04 vs $8.10) while both remained within the substitution rate limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_220 (current)",
+          "ad_220 (modified segment)"
+        ],
+        "varied": [
+          "middle video segment"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if CPO decreases and substitution rate remains <= 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_435",
+        "detail": "Comparison of ad_220 and ad_221 in Atlanta scope_1289."
+      },
+      {
+        "source_id": "video-segment_626",
+        "detail": "Performance metrics for the highest-performing segment in ad_220."
+      }
+    ],
+    "rationale": "Ad 220 is the clear winner from the recent Atlanta pilot, delivering a $6.04 CPO compared to $8.10 for Ad 221, both well within the 10% substitution rate limit. I have allocated the full $160 budget to Ad 220 to maximize outcomes. A follow-up test is proposed to optimize the middle segment of the video, leveraging the high engagement observed in the final scene."
+  }
+}

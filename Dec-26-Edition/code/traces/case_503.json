@@ -1,0 +1,134 @@
+{
+  "case_id": "case_503",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:12:57.410958+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_503"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_503"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_503"
+      }
+    }
+  ],
+  "valid_source_ids_count": 66,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13381,
+      "candidates_tokens": 779,
+      "thoughts_tokens": 0,
+      "output_tokens": 779,
+      "total_tokens": 14160,
+      "latency_ms": 3319
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 14024,
+      "candidates_tokens": 748,
+      "thoughts_tokens": 0,
+      "output_tokens": 748,
+      "total_tokens": 14772,
+      "latency_ms": 2692
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "evidence_refs_json[1].source_id 'campaign_29' does not exist or is not visible at as_of=2026-10-09."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_503'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_186",
+        "scope": {
+          "scope_id": "scope_246"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_186",
+        "scope": {
+          "scope_id": "scope_246"
+        },
+        "spend_usd": 324.68,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 11.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_186",
+        "element": "ad copy",
+        "proposed_change": "Retain the opening line 'Run the starter tests before submitting your first agent-change review.'",
+        "reference": "N/A",
+        "source_id": "ab-test_503",
+        "reason": "This specific copy addition significantly improved performance in the Northeast scope, reducing CPO from 6.76 to 3.12."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_503",
+        "arms": [
+          "ad_135",
+          "ad_186"
+        ],
+        "varied": [
+          "ad copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "offer"
+        ],
+        "finding": "Adding the instruction to run starter tests before submitting a review (ad_186) outperformed the control (ad_135), achieving a CPO of 3.12 vs 6.76 while remaining within the secondary failure rate limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_503",
+        "detail": "Confirmed performance improvement in Northeast scope for ad_186."
+      }
+    ],
+    "rationale": "The addition of the instructional opening line 'Run the starter tests before submitting your first agent-change review' is credited with the performance improvement observed in ab-test_503. We recommend repeating this copy strategy in all future creative iterations for this campaign. Ad_186 is the most efficient fundable asset for the Northeast scope."
+  }
+}

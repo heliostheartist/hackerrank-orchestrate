@@ -1,0 +1,276 @@
+{
+  "case_id": "case_05",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-07",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:51:47.284236+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_05"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_05"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_05"
+      }
+    }
+  ],
+  "valid_source_ids_count": 181,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 29444,
+      "candidates_tokens": 1956,
+      "thoughts_tokens": 0,
+      "output_tokens": 1956,
+      "total_tokens": 31400,
+      "latency_ms": 4673
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_134'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "allocation_usd": 87.0
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "allocation_usd": 74.0
+      }
+    ],
+    "unallocated_budget_usd": 21,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "spend_usd": 53.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "spend_usd": 77.0,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_18",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "spend_usd": 68.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_18",
+        "scope": {
+          "scope_id": "scope_88"
+        },
+        "spend_usd": 71.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_22",
+        "scope": {
+          "scope_id": "scope_117"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.46,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "gift_claim_rejection_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_148",
+        "element": "copy and CTA",
+        "proposed_change": "Update ad copy to open with 'Find a participating Secret Santa poster to start your gift claim.' and change CTA to 'See Details'.",
+        "reference": "ab-test_134",
+        "source_id": "ab-test_134",
+        "reason": "Demonstrated significantly lower CPO ($3.37 vs $7.67) in completed A/B testing while maintaining eligible delivery."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy opening",
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_148) achieved a lower cost per outcome ($3.37) compared to Arm A control ad_21 ($7.67)."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_41",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_147) achieved a lower cost per outcome ($3.80) compared to Arm A control ad_21 ($8.64)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_05",
+        "detail": "Campaign context, client scopes, and total budget constraints."
+      },
+      {
+        "source_id": "delivery_76",
+        "detail": "Performance and secondary limit check for ad_21 in West Midlands (scope_117)."
+      },
+      {
+        "source_id": "delivery_66",
+        "detail": "Performance and secondary limit check for ad_23 in Greater London (scope_88)."
+      }
+    ],
+    "rationale": "Allocations follow the baseline greedy allocation suggestion for eligible campaign placements in Greater London (scope_88) and West Midlands (scope_117) meeting the secondary gift claim rejection rate limit of <= 11.0%. Budgets are fully allocated up to placement maximum spend caps, leaving $21.00 unallocated out of the $182.00 total budget."
+  }
+}

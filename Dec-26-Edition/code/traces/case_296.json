@@ -1,0 +1,144 @@
+{
+  "case_id": "case_296",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:02:52.501680+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_296"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_296"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_296"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_296",
+        "custom_unit_values": [
+          {
+            "unit_value_usd": 18,
+            "ad_id": "ad_123"
+          },
+          {
+            "ad_id": "ad_124",
+            "unit_value_usd": 25
+          }
+        ]
+      }
+    }
+  ],
+  "valid_source_ids_count": 25,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 6540,
+      "candidates_tokens": 75,
+      "thoughts_tokens": 0,
+      "output_tokens": 75,
+      "total_tokens": 6615,
+      "latency_ms": 883
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_2",
+      "prompt_tokens": 8464,
+      "candidates_tokens": 717,
+      "thoughts_tokens": 0,
+      "output_tokens": 717,
+      "total_tokens": 9181,
+      "latency_ms": 2117
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1402"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1402"
+        },
+        "spend_usd": 1090.08,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "net_value",
+          "value": 3709.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1402"
+        },
+        "spend_usd": 1090.08,
+        "qualifying_outcomes": 240,
+        "primary": {
+          "name": "net_value",
+          "value": 3229.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_296",
+        "detail": "Campaign brief, budget, and scope constraints for Bose Coastal Collection."
+      },
+      {
+        "source_id": "secondary-report_2414",
+        "detail": "Return rate secondary metric performance for ad_124."
+      }
+    ],
+    "rationale": "Ad_124 yields higher net contribution ($3,709.92 vs $3,229.92) based on the $25 per qualifying unit contribution compared to ad_123's $18 contribution, while comfortably satisfying the 8.0% return rate service limit at 4.17%. Therefore, ad_124 should lead and receive the final $155 budget block."
+  }
+}

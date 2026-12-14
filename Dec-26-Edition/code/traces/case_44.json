@@ -1,0 +1,150 @@
+{
+  "case_id": "case_44",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:53:38.000792+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_44"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_44"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_44"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_44",
+        "custom_unit_values": [
+          {
+            "ad_id": "ad_50",
+            "unit_value_usd": 22
+          },
+          {
+            "ad_id": "ad_51",
+            "unit_value_usd": 25
+          }
+        ]
+      }
+    }
+  ],
+  "valid_source_ids_count": 77,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 12954,
+      "candidates_tokens": 68,
+      "thoughts_tokens": 0,
+      "output_tokens": 68,
+      "total_tokens": 13022,
+      "latency_ms": 1489
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_2",
+      "prompt_tokens": 14884,
+      "candidates_tokens": 644,
+      "thoughts_tokens": 0,
+      "output_tokens": 644,
+      "total_tokens": 15528,
+      "latency_ms": 2110
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 15391,
+      "candidates_tokens": 594,
+      "thoughts_tokens": 0,
+      "output_tokens": 594,
+      "total_tokens": 15985,
+      "latency_ms": 2077
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "evidence_refs_json[1].source_id 'compute_performance' does not exist or is not visible at as_of=2026-12-16."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_51', 'scope_1380'), 125.0)] vs baseline=[(('ad_50', 'scope_1380'), 125.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1380"
+        },
+        "spend_usd": 775.1,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "net_value",
+          "value": 3224.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_458",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Arm B (ad_159) showed higher qualifying outcomes (161 vs 98) while maintaining a similar late delivery rate (7.08% vs 7.14%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_44",
+        "detail": "Budget and secondary limit rules."
+      }
+    ],
+    "rationale": "While ad_50 has a higher historical net value, ad_51 provides a higher contribution per qualifying unit ($25 vs $22). Given the objective to maximize contribution, ad_51 is the optimal choice for the final $125 block, as it remains well within the 8% late delivery service limit."
+  }
+}

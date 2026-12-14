@@ -1,0 +1,137 @@
+{
+  "case_id": "case_365",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-06",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:05:10.849659+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_365"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_365"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_365"
+      }
+    }
+  ],
+  "valid_source_ids_count": 71,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13101,
+      "candidates_tokens": 805,
+      "thoughts_tokens": 0,
+      "output_tokens": 805,
+      "total_tokens": 13906,
+      "latency_ms": 2465
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_877"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_877"
+        },
+        "spend_usd": 1609.58,
+        "qualifying_outcomes": 336,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_878"
+        },
+        "spend_usd": 1609.58,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.39,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_251",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_183) achieved a lower CPO ($3.70 vs $6.09) while maintaining a secondary substitution rate below the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_365",
+        "detail": "Campaign budget, scope definitions, and ad variant parameters."
+      }
+    ],
+    "rationale": "Allocated the full $160 budget to ad_127 in scope_877 in accordance with the baseline greedy allocation, as it fully meets the secondary substitution rate limit and adheres to active ad limits."
+  }
+}

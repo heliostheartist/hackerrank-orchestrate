@@ -1,0 +1,164 @@
+{
+  "case_id": "case_236",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:00:35.854432+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_236"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_236"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_236"
+      }
+    }
+  ],
+  "valid_source_ids_count": 162,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 23821,
+      "candidates_tokens": 1233,
+      "thoughts_tokens": 0,
+      "output_tokens": 1233,
+      "total_tokens": 25054,
+      "latency_ms": 3468
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "spend_usd": 666.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_1179"
+        },
+        "spend_usp": 666.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.41,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video opening",
+        "proposed_change": "Bring the smartphone app ordering interface/shot from the 00:03–00:04 segment into the opening of a later test.",
+        "reference": "00:03–00:04",
+        "source_id": "video-segment_02",
+        "reason": "This segment achieves the highest retention (84.06%) and CTA click rate (5.22 per 100 starts) compared to the initial introductory frame."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_01",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "video vs text"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Arm A (video ad_13) yielded a CPO of $6.00 with a 12.0% uninstall rate (failing the <=10% secondary limit), whereas Arm B (text ad_12) yielded a CPO of $9.00 with a 4.0% uninstall rate (meeting the limit)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current video opening",
+          "phone ordering shot first"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Adopt the smartphone order-ahead preview earlier in future video variants if it reduces overall CPO while maintaining the 7-day uninstall rate within the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_629",
+        "detail": "Seattle mobile video clearance for ad_12 approving up to USD 130.0 spend under the requested placement."
+      },
+      {
+        "source_id": "video-segment_02",
+        "detail": "High engagement (84.06% retention, 5.22 CTA clicks per 100 starts) during the 00:03–00:04 smartphone ordering shot."
+      }
+    ],
+    "rationale": "Under the latest placement approval for Seattle (ad-limit_629), ad_12 is fully cleared and eligible for the remaining USD 130.0 budget, successfully meeting secondary uninstall limits. Video segment analysis of ad_13 demonstrates that the smartphone ordering shot (00:03–00:04, video-segment_02) outperforms the introductory frame in engagement and CTA click rate, making it an ideal element to bring into the opening of subsequent creative tests."
+  }
+}

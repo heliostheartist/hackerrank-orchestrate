@@ -1,0 +1,172 @@
+{
+  "case_id": "case_272",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:01:49.113243+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_272"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_272"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_272"
+      }
+    }
+  ],
+  "valid_source_ids_count": 54,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10145,
+      "candidates_tokens": 1147,
+      "thoughts_tokens": 0,
+      "output_tokens": 1147,
+      "total_tokens": 11292,
+      "latency_ms": 3128
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_463"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_463"
+        },
+        "spend_usd": 1718.73,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 195,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_463"
+        },
+        "spend_usd": 1718.73,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 143,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_145",
+        "element": "ad copy opening line",
+        "proposed_change": "Incorporate pickup availability verification in ad copy headers.",
+        "reference": null,
+        "source_id": "ab-test_128",
+        "reason": "Demonstrated higher qualifying outcomes in completed A/B tests (ab-test_128, ab-test_550)."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_128",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_145) generated 154 qualifying outcomes compared to 91 for Arm A (ad_09)."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_550",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_145) achieved 154 qualifying outcomes with a 5.36% late fulfillment rate versus 91 outcomes and 5.49% for Arm A (ad_09)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_463",
+        "detail": "Eligible campaign placement in Twin Cities meeting all secondary fulfillment limits."
+      },
+      {
+        "source_id": "ab-test_128",
+        "detail": "Completed A/B test demonstrating superiority of pickup-availability-focused ad copy."
+      }
+    ],
+    "rationale": "Following the baseline greedy allocation for active and eligible placements in scope_463, the next $125 should be allocated entirely to ad_11 as it yields the highest confirmed qualifying outcomes while fully respecting the late gift fulfillment rate limit of 6.0%."
+  }
+}

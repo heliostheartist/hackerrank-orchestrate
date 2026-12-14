@@ -1,0 +1,125 @@
+{
+  "case_id": "case_330",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-10",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:03:57.234543+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_330"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_330"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_330"
+      }
+    }
+  ],
+  "valid_source_ids_count": 142,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 22160,
+      "candidates_tokens": 767,
+      "thoughts_tokens": 0,
+      "output_tokens": 767,
+      "total_tokens": 22927,
+      "latency_ms": 2449
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_848"
+        },
+        "allocation_usd": 67.0
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_849"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 33,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_848"
+        },
+        "spend_usd": 905.5,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_849"
+        },
+        "spend_usd": 962.1,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 19.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_848",
+        "detail": "Approved client scope for Greater London supporting ad_21 up to max spend limit."
+      },
+      {
+        "source_id": "scope_849",
+        "detail": "Approved client scope for West Midlands supporting ad_23 up to max spend limit."
+      }
+    ],
+    "rationale": "Allocated available budget across approved market scopes where delivery results are confirmed and meet secondary limits. Ad variant ad_21 is funded in Greater London (scope_848) up to its maximum spend limit of USD 67.0, and ad_23 is funded in West Midlands (scope_849) up to its maximum spend limit of USD 35.0, leaving USD 33.0 unallocated."
+  }
+}

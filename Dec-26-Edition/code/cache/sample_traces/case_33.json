@@ -1,0 +1,136 @@
+{
+  "case_id": "case_33",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-18",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:53:07.798354+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_33"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_33"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_33"
+      }
+    }
+  ],
+  "valid_source_ids_count": 101,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 15649,
+      "candidates_tokens": 798,
+      "thoughts_tokens": 0,
+      "output_tokens": 798,
+      "total_tokens": 16447,
+      "latency_ms": 2778
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 16288,
+      "candidates_tokens": 800,
+      "thoughts_tokens": 0,
+      "output_tokens": 800,
+      "total_tokens": 17088,
+      "latency_ms": 2385
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "comparisons_json[0] proposed must include non-empty 'decision_rule'."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_124"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_124"
+        },
+        "spend_usd": 40.0,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "element": "delivery messaging",
+        "proposed_change": "Incorporate free delivery and cash-on-delivery (COD) incentives into the first-order ad copy to match peer benchmark angles.",
+        "reference": "ad_91",
+        "source_id": "ad_91",
+        "reason": "Peer ad ad_91 bundles free delivery, cash-on-delivery, and easy returns alongside first-order discounts, providing a comprehensive value proposition for new shoppers."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_85 (control)",
+          "ad_85 variant with free delivery & COD messaging"
+        ],
+        "varied": [
+          "delivery and incentive messaging"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA",
+          "budget"
+        ],
+        "decision_rule": "Switch to the delivery-messaging variant if cost per qualifying outcome drops and the secondary delivery failure rate remains within the 10.0% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_33",
+        "detail": "Campaign brief, scope_124 details, and Hyderabad Flipkart buyer request."
+      },
+      {
+        "source_id": "ad_91",
+        "detail": "Peer ad mentioning free delivery, cash-on-delivery, and easy returns."
+      }
+    ],
+    "rationale": "The peer performance (e.g. ad_91) cannot set a fair benchmark because peer scopes differ in audience definition, targeting, and platform delivery context, leading to incomparable primary outcomes. Ad_85 is allocated the full $50 budget for scope_124 as it meets all secondary delivery failure rate limits and provides a confirmed cost per outcome of $4.00. A delivery-message test is proposed to evaluate the effect of incorporating bundled free delivery and COD angles."
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "case_id": "case_588",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:18:51.805722+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_588"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_588"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_588"
+      }
+    }
+  ],
+  "valid_source_ids_count": 48,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10352,
+      "candidates_tokens": 934,
+      "thoughts_tokens": 0,
+      "output_tokens": 934,
+      "total_tokens": 11286,
+      "latency_ms": 2889
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_218', 'scope_1353'), 125.0)] vs baseline=[(('ad_219', 'scope_1353'), 125.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_218",
+        "scope": {
+          "scope_id": "scope_1353"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_218",
+        "scope": {
+          "scope_id": "scope_1353"
+        },
+        "spend_usd": 518.14,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_218",
+        "element": "copy",
+        "proposed_change": "Update copy to emphasize 'everyday trainer' utility to align with the black SKU's work-ready positioning.",
+        "reference": "ad_218",
+        "source_id": "ad_218",
+        "reason": "The black SKU is the only approved asset for this placement; aligning copy to its 'work' positioning will improve relevance."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_588",
+        "arms": [
+          "ad_218",
+          "ad_219"
+        ],
+        "varied": [
+          "SKU color (black vs white)"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "offer",
+          "destination"
+        ],
+        "finding": "The white SKU (ad_219) outperformed the black SKU (ad_218) in CPO (5.57 vs 7.51). However, the black SKU is the only one permitted for this specific retailer inventory reservation."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current black SKU copy",
+          "utility-focused black SKU copy"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "SKU",
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "CTA"
+        ],
+        "decision_rule": "Switch if CPO improves while maintaining return rate below 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_933",
+        "detail": "The black SKU placement is reserved for the all-black shoe; the white SKU cannot be used in this booking."
+      },
+      {
+        "source_id": "ab-test_588",
+        "detail": "Completed test results for California scope."
+      }
+    ],
+    "rationale": "The retailer inventory reservation strictly mandates the use of the black SKU (ad_218) for this placement, despite the white SKU (ad_219) showing better historical efficiency in the pilot. I have allocated the full budget to ad_218 and proposed a copy-focused A/B test to improve its performance while adhering to the SKU constraint."
+  }
+}

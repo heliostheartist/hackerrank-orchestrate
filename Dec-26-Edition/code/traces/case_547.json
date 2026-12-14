@@ -1,0 +1,123 @@
+{
+  "case_id": "case_547",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:16:38.608537+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_547"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_547"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_547"
+      }
+    }
+  ],
+  "valid_source_ids_count": 53,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 9402,
+      "candidates_tokens": 755,
+      "thoughts_tokens": 0,
+      "output_tokens": 755,
+      "total_tokens": 10157,
+      "latency_ms": 3093
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1011"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_1011"
+        },
+        "spend_usd": 673.28,
+        "qualifying_outcomes": 208,
+        "primary": {
+          "name": "net_value",
+          "value": 8062.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_182",
+        "element": "ad copy",
+        "proposed_change": "Adopt the 'Check availability... first' opening line across other ad variants.",
+        "reference": "N/A",
+        "source_id": "ab-test_399",
+        "reason": "A/B testing consistently shows that adding an opening line directing users to check availability first significantly increases qualifying outcomes."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_399",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "The treatment (ad_182) with the 'Check availability... first' opening line outperformed the control (ad_123) in qualifying outcomes (110 vs 65)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1011",
+        "detail": "Only eligible scope with remaining budget capacity."
+      },
+      {
+        "source_id": "ab-test_399",
+        "detail": "Evidence that the copy change in ad_182 improves performance."
+      }
+    ],
+    "rationale": "Scope 1011 is the only eligible scope with available budget. Ad 124 is the most efficient performer in this scope, delivering a higher net value per outcome compared to ad 123. The breakdown by scope and ad variant is critical to ensure we maximize net contribution while respecting the return rate limit of 8%."
+  }
+}

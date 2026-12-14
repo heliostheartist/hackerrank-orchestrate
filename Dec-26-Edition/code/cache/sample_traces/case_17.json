@@ -1,0 +1,129 @@
+{
+  "case_id": "case_17",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-10",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:52:10.347642+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_17"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_17"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_17"
+      }
+    }
+  ],
+  "valid_source_ids_count": 78,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 12970,
+      "candidates_tokens": 800,
+      "thoughts_tokens": 0,
+      "output_tokens": 800,
+      "total_tokens": 13770,
+      "latency_ms": 2468
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_73",
+        "scope": {
+          "scope_id": "scope_114"
+        },
+        "allocation_usd": 69.0
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_63"
+        },
+        "allocation_usd": 59.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_73",
+        "scope": {
+          "scope_id": "scope_114"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_63"
+        },
+        "spend_usd": 68.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "parlour_code_rejection_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_02",
+        "detail": "Hard stop: ad_71 in scope_114 names the wrong parlour."
+      },
+      {
+        "source_id": "ad-limit_03",
+        "detail": "Hard stop: ad_74 in scope_114 names the wrong parlour."
+      },
+      {
+        "source_id": "ad-limit_04",
+        "detail": "Hard stop: ad_72 in scope_63 names the wrong parlour."
+      }
+    ],
+    "rationale": "Ads that explicitly name a parlour in a different market (Nashik vs Parbhani) have been assigned hard stops (active_ad_limit = 0) and are ineligible for further spend. The allocation focuses on the highest-performing, eligible, and compliant creative (ad_73 for Parbhani and ad_71 for Nashik) within the remaining budget and scope limits."
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "case_id": "case_438",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:07:55.409817+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_438"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_438"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_438"
+      }
+    }
+  ],
+  "valid_source_ids_count": 33,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7242,
+      "candidates_tokens": 762,
+      "thoughts_tokens": 0,
+      "output_tokens": 762,
+      "total_tokens": 8004,
+      "latency_ms": 4293
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_438'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_163",
+        "scope": {
+          "scope_id": "scope_179"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_163",
+        "scope": {
+          "scope_id": "scope_179"
+        },
+        "spend_usd": 597.9,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.81,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_163",
+        "element": "ad copy opening",
+        "proposed_change": "Use the opening line: 'Open the preview and check both publishing destinations.'",
+        "reference": "N/A",
+        "source_id": "ab-test_438",
+        "reason": "This specific copy addition significantly improved performance in US Eastern, reducing CPO from 8.30 to 3.83 USD."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_438",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Adding the opening line 'Open the preview and check both publishing destinations.' improved CPO from 8.30 to 3.83 USD while maintaining a failure rate below the 12% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_438",
+        "detail": "Evidence that the copy edit improved performance in US Eastern."
+      },
+      {
+        "source_id": "ab-test_47",
+        "detail": "Evidence confirming the copy edit's effectiveness independently of the CTA change."
+      }
+    ],
+    "rationale": "The account team can claim that adding the specific opening line 'Open the preview and check both publishing destinations.' is the primary driver of improved performance. Evidence from ab-test_47 confirms this copy edit improves CPO even when the CTA remains constant. We recommend repeating this copy edit across all future workspace home prompt ads."
+  }
+}

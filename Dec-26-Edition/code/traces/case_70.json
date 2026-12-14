@@ -1,0 +1,95 @@
+{
+  "case_id": "case_70",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:54:37.563998+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_70"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_70"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_70"
+      }
+    }
+  ],
+  "valid_source_ids_count": 31,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7900,
+      "candidates_tokens": 483,
+      "thoughts_tokens": 0,
+      "output_tokens": 483,
+      "total_tokens": 8383,
+      "latency_ms": 1837
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_92",
+        "scope": {
+          "scope_id": "scope_351"
+        },
+        "spend_usd": 79.45,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_70",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "delivery_846",
+        "detail": "Performance data for ad_92."
+      }
+    ],
+    "rationale": "Ad_92 has demonstrated 19 confirmed outcomes, exceeding the minimum requirement of 8, and maintains a return rate of 7.89%, well within the 10% limit. Given its superior efficiency compared to ad_93 (which is also constrained by an active ad limit), the full remaining $125 budget is allocated to ad_92."
+  }
+}

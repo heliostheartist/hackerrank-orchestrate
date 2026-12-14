@@ -1,0 +1,144 @@
+{
+  "case_id": "case_343",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:04:38.392550+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_343"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_343"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_343"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "custom_unit_values": [
+          {
+            "ad_id": "ad_81",
+            "unit_value_usd": 6.1
+          },
+          {
+            "ad_id": "ad_82",
+            "unit_value_usd": 9.4
+          }
+        ],
+        "case_id": "case_343"
+      }
+    }
+  ],
+  "valid_source_ids_count": 128,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 18878,
+      "candidates_tokens": 73,
+      "thoughts_tokens": 0,
+      "output_tokens": 73,
+      "total_tokens": 18951,
+      "latency_ms": 1269
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_2",
+      "prompt_tokens": 23517,
+      "candidates_tokens": 737,
+      "thoughts_tokens": 0,
+      "output_tokens": 737,
+      "total_tokens": 24254,
+      "latency_ms": 2208
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "spend_usd": 683.04,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "net_value",
+          "value": 417.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.23,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_500"
+        },
+        "spend_usd": 683.04,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "value": 249.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_757",
+        "detail": "Signed account finance terms for ad_82 full $160 booking yielding $9.40 per-basket contribution."
+      },
+      {
+        "source_id": "ad-limit_755",
+        "detail": "Signed account finance terms for ad_81 full $160 booking yielding $6.10 per-basket contribution."
+      }
+    ],
+    "rationale": "Both ad_81 and ad_82 meet the secondary substitution rate limit (<10%) and offer positive net value when evaluated with their respective signed contribution terms ($6.10 and $9.40) minus the $0.80 per-order incentive. Because reservations are full-budget alternatives and ad_82 yields higher net value ($417.76 vs $249.76), the full $160 budget is allocated to ad_82."
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "case_id": "case_355",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:04:55.520969+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_355"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_355"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_355"
+      }
+    }
+  ],
+  "valid_source_ids_count": 74,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13352,
+      "candidates_tokens": 794,
+      "thoughts_tokens": 0,
+      "output_tokens": 794,
+      "total_tokens": 14146,
+      "latency_ms": 3804
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_248"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_187",
+        "scope": {
+          "scope_id": "scope_248"
+        },
+        "spend_usd": 425.85,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.48,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_187",
+        "element": "video opening",
+        "proposed_change": "If results were inconclusive, test shifting the focus to the final output generation (00:08–00:12) to emphasize the verification goal.",
+        "reference": "00:08–00:12",
+        "source_id": "video-segment_569",
+        "reason": "The current experiment shows the added caption significantly improves CPO (3.55 vs 6.55). If performance stalls, emphasizing the 'result' phase of the workflow aligns with the verification success criteria."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_355",
+        "arms": [
+          "ad_139",
+          "ad_187"
+        ],
+        "varied": [
+          "caption"
+        ],
+        "held_fixed": [
+          "offer",
+          "CTA",
+          "media",
+          "body copy",
+          "market",
+          "channel"
+        ],
+        "finding": "The treatment (ad_187) with the added verification caption significantly improved CPO to 3.55 USD (vs 6.55 USD for control) while maintaining a secondary failure rate of 10.48% (within the 12% limit)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_355",
+        "detail": "Comparison of ad_139 (control) and ad_187 (treatment) in scope_248."
+      }
+    ],
+    "rationale": "The opening-line experiment (ab-test_355) is conclusive: adding the verification instruction to the caption significantly improved performance. Ad_187 is the clear winner, meeting all secondary limits and providing the lowest CPO. The entire remaining budget is allocated to this ad."
+  }
+}

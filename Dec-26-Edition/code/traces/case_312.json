@@ -1,0 +1,127 @@
+{
+  "case_id": "case_312",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:03:17.402065+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_312"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_312"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_312"
+      }
+    }
+  ],
+  "valid_source_ids_count": 89,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13670,
+      "candidates_tokens": 741,
+      "thoughts_tokens": 0,
+      "output_tokens": 741,
+      "total_tokens": 14411,
+      "latency_ms": 2286
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_67', 'scope_838'), 73.0), (('ad_68', 'scope_839'), 72.0)] vs baseline=[(('ad_67', 'scope_838'), 145.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_838"
+        },
+        "allocation_usd": 73.0
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_839"
+        },
+        "allocation_usd": 72.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_838"
+        },
+        "spend_usd": 941.05,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_839"
+        },
+        "spend_usd": 941.05,
+        "qualifying_outcomes": 132,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_269",
+        "detail": "Active ad limit for scope_838."
+      },
+      {
+        "source_id": "ad-limit_271",
+        "detail": "Active ad limit for scope_839."
+      }
+    ],
+    "rationale": "The total budget of 145 USD is allocated to maximize outcomes across eligible scopes. Scope 839 is capped at 72 USD, which is fully allocated. The remaining 73 USD is allocated to scope 838, which has a higher efficiency (4.75 CPO vs 7.13 CPO) and sufficient capacity."
+  }
+}

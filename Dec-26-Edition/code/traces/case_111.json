@@ -1,0 +1,123 @@
+{
+  "case_id": "case_111",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-15",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:55:57.188760+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_111"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_111"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_111"
+      }
+    }
+  ],
+  "valid_source_ids_count": 83,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13310,
+      "candidates_tokens": 761,
+      "thoughts_tokens": 0,
+      "output_tokens": 761,
+      "total_tokens": 14071,
+      "latency_ms": 3264
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_370"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_370"
+        },
+        "spend_usd": 440.05,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_187",
+        "element": "ad copy",
+        "proposed_change": "Incorporate the explicit verification instruction used in ad_187 into other high-performing creatives.",
+        "reference": "ab-test_355",
+        "source_id": "secondary-report_806",
+        "reason": "Adding the verification instruction significantly improved CPO (3.55 USD vs 6.55 USD) while maintaining the secondary limit."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_355",
+        "arms": [
+          "ad_139",
+          "ad_187"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding verification instructions to the copy (ad_187) reduced CPO from 6.55 to 3.55 USD while keeping the failure rate within the 12% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_111",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "secondary-report_947",
+        "detail": "Performance metrics for ad_140 in scope_370."
+      }
+    ],
+    "rationale": "Ad_140 is the only eligible ad in scope_370 that meets the secondary workflow verification failure rate limit (10% <= 12%). Ad_139 failed the secondary limit (13%). Therefore, the entire remaining budget of 130 USD is allocated to ad_140."
+  }
+}

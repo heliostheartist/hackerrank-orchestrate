@@ -1,0 +1,145 @@
+{
+  "case_id": "case_318",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-07",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:03:34.605672+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_318"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_318"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_318"
+      }
+    }
+  ],
+  "valid_source_ids_count": 54,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10090,
+      "candidates_tokens": 985,
+      "thoughts_tokens": 0,
+      "output_tokens": 985,
+      "total_tokens": 11075,
+      "latency_ms": 2820
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_154",
+        "scope": {
+          "scope_id": "scope_156"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_154",
+        "scope": {
+          "scope_id": "scope_156"
+        },
+        "spend_usd": 574.98,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.9,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_154",
+        "element": "ad copy opening line",
+        "proposed_change": "Open with qualifying criteria check prompt ('Check whether your Android model qualifies before starting an estimate.').",
+        "reference": "ab-test_318",
+        "source_id": "ab-test_318",
+        "reason": "Adding this opening line significantly improved cost per outcome from $8.71 (ad_37) to $3.83 (ad_154) while maintaining secondary rate limits."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_318",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_154, with the qualifying opening line) achieved a superior CPO of $3.83 versus $8.71 for Arm A (ad_37), with both meeting the secondary invalid estimate rate limit of <= 8.0%."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_154",
+          "ad_155"
+        ],
+        "varied": [
+          "CTA label"
+        ],
+        "held_fixed": [
+          "ad copy",
+          "audience eligibility",
+          "platform and placement",
+          "media asset"
+        ],
+        "decision_rule": "Test CTA variation ('Check trade-in value' vs 'Learn More') with the winning opening copy to further optimize conversion efficiency."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_318",
+        "detail": "Completed A/B test demonstrating the effectiveness of adding the qualifying opening line to ad copy."
+      },
+      {
+        "source_id": "delivery_568",
+        "detail": "Performance metrics for ad_154 in California showing confirmed primary and secondary compliance."
+      }
+    ],
+    "rationale": "We can claim that adding the qualifying opening line ('Check whether your Android model qualifies before starting an estimate.') successfully improved trade-in estimate efficiency, lowering CPO from $8.71 to $3.83. This creative edit can be repeated across Android-targeting placements in eligible regions. Budget is allocated fully to ad_154 in scope_156 as per the baseline greedy strategy."
+  }
+}

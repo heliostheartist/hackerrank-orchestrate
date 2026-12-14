@@ -1,0 +1,160 @@
+{
+  "case_id": "case_114",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:56:03.872475+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_114"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_114"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_114"
+      }
+    }
+  ],
+  "valid_source_ids_count": 80,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13627,
+      "candidates_tokens": 1089,
+      "thoughts_tokens": 0,
+      "output_tokens": 1089,
+      "total_tokens": 14716,
+      "latency_ms": 2861
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_81', 'scope_372'), 80.0), (('ad_82', 'scope_372'), 80.0)] vs baseline=[(('ad_81', 'scope_372'), 160.0)]",
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_196'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_372"
+        },
+        "allocation_usd": 80.0
+      },
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_372"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_372"
+        },
+        "spend_usd": 114.08,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_372"
+        },
+        "spend_usd": 114.08,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.51,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "element": "video opening",
+        "proposed_change": "Open with the smartphone app interface shot.",
+        "reference": "00:02.7–00:05.3",
+        "source_id": "video-segment_204",
+        "reason": "Higher viewer retention (71.63%) compared to the opening segment."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_196",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_81) achieved a CPO of $8.63 with an 8.85% substitution rate, while Arm B (ad_170) achieved a CPO of $5.10 with a 9.09% substitution rate. Both met the secondary limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_114",
+        "detail": "Campaign budget of $160.00 and requirement of at least 10 confirmed outcomes."
+      },
+      {
+        "source_id": "ad-limit_80",
+        "detail": "Active ad limit cap of $80.00 on ad_82."
+      }
+    ],
+    "rationale": "Ad_82 is capped at $80.00 by its active ad limit (`ad-limit_80`), fulfilling part of the $160.00 budget while exceeding the required 10 confirmed outcomes (12 outcomes at $9.51 CPO). The remaining $80.00 is allocated to ad_81, which delivers strong efficiency ($5.43 CPO, 21 outcomes) and satisfies the secondary substitution rate limit."
+  }
+}

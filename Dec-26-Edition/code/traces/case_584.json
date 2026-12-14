@@ -1,0 +1,129 @@
+{
+  "case_id": "case_584",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:18:35.864735+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_584"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_584"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_584"
+      }
+    }
+  ],
+  "valid_source_ids_count": 122,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 19244,
+      "candidates_tokens": 787,
+      "thoughts_tokens": 0,
+      "output_tokens": 787,
+      "total_tokens": 20031,
+      "latency_ms": 5348
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1033"
+        },
+        "allocation_usd": 80.0
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1034"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 45,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1033"
+        },
+        "spend_usd": 948.09,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1034"
+        },
+        "spend_usd": 1007.38,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 18.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_584",
+        "detail": "Campaign budget and success criteria."
+      },
+      {
+        "source_id": "outcome-report_3958",
+        "detail": "Performance data for ad_42 in scope_1033."
+      },
+      {
+        "source_id": "outcome-report_3960",
+        "detail": "Performance data for ad_42 in scope_1034."
+      }
+    ],
+    "rationale": "Ad_42 is the most efficient creative for driving retained Fold8 switcher orders while maintaining a return rate well below the 10% limit. We are allocating the full available capacity for this variant in both California (scope_1033) and Texas (scope_1034) as supported by the delivery-level results."
+  }
+}

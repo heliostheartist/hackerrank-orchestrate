@@ -1,0 +1,348 @@
+{
+  "case_id": "case_20",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-27",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:52:25.055851+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_20"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_20"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_20"
+      }
+    }
+  ],
+  "valid_source_ids_count": 168,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 24049,
+      "candidates_tokens": 2383,
+      "thoughts_tokens": 0,
+      "output_tokens": 2383,
+      "total_tokens": 26432,
+      "latency_ms": 5642
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_34"
+        },
+        "allocation_usd": 94.0
+      },
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_09"
+        },
+        "allocation_usd": 74.0
+      }
+    ],
+    "unallocated_budget_usd": 23,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_34"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_87",
+        "scope": {
+          "scope_id": "scope_09"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_89",
+        "scope": {
+          "scope_id": "scope_09"
+        },
+        "spend_usd": 56.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_89",
+        "scope": {
+          "scope_id": "scope_34"
+        },
+        "spend_usd": 68.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_34"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_09"
+        },
+        "spend_usd": 70.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_delivery_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 11.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_112",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening",
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "media asset",
+          "offer",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_85) achieved CPO $7.71 with delivery failure rate unavailable; Arm B (ad_172) achieved CPO $3.85 with delivery failure rate unavailable."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_388",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption language"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "Arm A (ad_217) CPO $7.38; Arm B (ad_216) CPO $5.47."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_411",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_85) CPO $7.63; Arm B (ad_171) CPO $3.81."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_455",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption language"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "Arm A (ad_216) CPO $5.47; Arm B (ad_217) CPO $7.38."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_640",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption language"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "destination",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_85) CPO $7.21; Arm B (ad_189) CPO $3.61."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_641",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption language",
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "destination",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_85) CPO $6.46; Arm B (ad_190) CPO $3.23."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_318",
+        "detail": "Ad ad_87 on scope_34 (Hyderabad): 37 order starts, 20 qualifying outcomes, delivery failure rate 4.76%."
+      },
+      {
+        "source_id": "delivery_328",
+        "detail": "Ad ad_87 on scope_09 (Pune): 52 order starts, 18 qualifying outcomes, delivery failure rate 5.26%."
+      }
+    ],
+    "rationale": "In approved eligible scopes (scope_34 in Hyderabad and scope_09 in Pune), ad_87 successfully met the secondary delivery failure rate limit of <=11.0% with strong performance and low CPO ($2.80 and $3.56 respectively). Baseline allocations fully fund ad_87 up to the maximum spend limits for both approved scopes while respecting the total budget of USD 191.0."
+  }
+}

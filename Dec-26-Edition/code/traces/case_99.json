@@ -1,0 +1,123 @@
+{
+  "case_id": "case_99",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:55:33.574613+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_99"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_99"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_99"
+      }
+    }
+  ],
+  "valid_source_ids_count": 97,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 14460,
+      "candidates_tokens": 795,
+      "thoughts_tokens": 0,
+      "output_tokens": 795,
+      "total_tokens": 15255,
+      "latency_ms": 2620
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1111"
+        },
+        "spend_usd": 1406.72,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.44,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "element": "video closing",
+        "proposed_change": "Focus on the reindeer close-up segment.",
+        "reference": "00:02.7–00:04.3",
+        "source_id": "video-segment_176",
+        "reason": "Highest CTA click rate (6.02 per 100 starts) in the ad."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_415",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding an opening line to the copy (Arm B) significantly improved CPO (4.24 USD vs 6.96 USD) while maintaining secondary limits."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2004",
+        "detail": "Reference extract for campaign performance review."
+      },
+      {
+        "source_id": "ab-test_415",
+        "detail": "Evidence that modified ad copy improves CPO."
+      }
+    ],
+    "rationale": "Ad 67 is the only eligible ad variant in the active scope (scope_1111) that meets the secondary cancellation rate limit. While past A/B tests (ab-test_415, ab-test_561) demonstrate that adding an opening line to the copy (as seen in ad_166) improves CPO, ad_166 is not currently active in the eligible scope. Therefore, we allocate the full budget to ad_67 and recommend updating its copy to match the successful treatment tested in ab-test_415."
+  }
+}

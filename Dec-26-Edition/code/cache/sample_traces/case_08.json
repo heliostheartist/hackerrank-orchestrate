@@ -1,0 +1,97 @@
+{
+  "case_id": "case_08",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-07",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:51:42.287230+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_08"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_08"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_08"
+      }
+    }
+  ],
+  "valid_source_ids_count": 115,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 19514,
+      "candidates_tokens": 517,
+      "thoughts_tokens": 0,
+      "output_tokens": 517,
+      "total_tokens": 20031,
+      "latency_ms": 2007
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_36', 'scope_119'), 31.0)] vs baseline=[(('ad_36', 'scope_119'), 82.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_36",
+        "scope": {
+          "scope_id": "scope_119"
+        },
+        "allocation_usd": 31.0
+      }
+    ],
+    "unallocated_budget_usd": 100,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_36",
+        "scope": {
+          "scope_id": "scope_119"
+        },
+        "spend_usd": 51.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "compatible_case_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_08",
+        "detail": "Mumbai has one Stack Leatherette buy left before the stock refresh."
+      },
+      {
+        "source_id": "delivery_118",
+        "detail": "Performance data for ad_36 in Mumbai (scope_119)."
+      }
+    ],
+    "rationale": "The current return rate for ad_36 in Mumbai is 6.25% (1 return out of 16 orders). If one additional return occurs, the rate becomes 12.5% (2/16), which exceeds the 9% limit, potentially jeopardizing future release approval. I have allocated the remaining USD 31.0 of the Mumbai budget to this variant to complete the final buy, leaving USD 100.0 unallocated from the total campaign budget."
+  }
+}

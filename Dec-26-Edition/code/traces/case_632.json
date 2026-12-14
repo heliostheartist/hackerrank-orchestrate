@@ -1,0 +1,123 @@
+{
+  "case_id": "case_632",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-25",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:22:29.008421+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_632"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_632"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_632"
+      }
+    }
+  ],
+  "valid_source_ids_count": 49,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10697,
+      "candidates_tokens": 804,
+      "thoughts_tokens": 0,
+      "output_tokens": 804,
+      "total_tokens": 11501,
+      "latency_ms": 3892
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_168",
+        "scope": {
+          "scope_id": "scope_194"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_168",
+        "scope": {
+          "scope_id": "scope_194"
+        },
+        "spend_usd": 461.32,
+        "qualifying_outcomes": 104,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 17.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_168",
+        "element": "ad copy",
+        "proposed_change": "Include the opening line: 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.'",
+        "reference": "N/A",
+        "source_id": "ab-test_632",
+        "reason": "The addition of this specific opening line significantly improved CPO from 9.61 to 4.44 in the Greater London scope."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_632",
+        "arms": [
+          "ad_75",
+          "ad_168"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA label",
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding the opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive' reduced CPO from 9.61 to 4.44 while maintaining a dealer no-show rate below the 18% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_632",
+        "detail": "Confirmed performance improvement from adding the opening line to ad copy."
+      },
+      {
+        "source_id": "case_632",
+        "detail": "Budget and secondary limit rules."
+      }
+    ],
+    "rationale": "The account team can claim that adding the specific opening line 'Ask a participating dealer to book a Kangoo E-Tech electric test drive' to the ad copy is responsible for the improved performance. This edit was validated in ab-test_632, where it reduced CPO by over 50% while keeping the dealer no-show rate within the 18% limit. We recommend repeating this copy edit across all future Renault Kangoo E-Tech creative assets."
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "case_id": "case_240",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:00:41.641349+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_240"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_240"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_240"
+      }
+    }
+  ],
+  "valid_source_ids_count": 80,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13961,
+      "candidates_tokens": 635,
+      "thoughts_tokens": 0,
+      "output_tokens": 635,
+      "total_tokens": 14596,
+      "latency_ms": 2516
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1184"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1184"
+        },
+        "spend_usd": 425.6,
+        "qualifying_outcomes": 76,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_427",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Adding an opening line about running starter tests significantly improved CPO (2.72 USD vs 5.90 USD) while maintaining secondary metric compliance."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2106",
+        "detail": "Reference extract for review."
+      },
+      {
+        "source_id": "ab-test_427",
+        "detail": "Evidence for effective ad copy changes."
+      }
+    ],
+    "rationale": "The Northeast scope (scope_1184) is the only eligible placement for this campaign. Ad 135 is currently performing within secondary limits and is the most efficient fundable option. Historical A/B tests (ab-test_427, ab-test_503) demonstrate that copy emphasizing 'running starter tests' improves performance; future creative iterations should incorporate this messaging."
+  }
+}

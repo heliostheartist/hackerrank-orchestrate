@@ -1,0 +1,148 @@
+{
+  "case_id": "case_332",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:04:03.844041+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_332"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_332"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_332"
+      }
+    }
+  ],
+  "valid_source_ids_count": 40,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7890,
+      "candidates_tokens": 965,
+      "thoughts_tokens": 0,
+      "output_tokens": 965,
+      "total_tokens": 8855,
+      "latency_ms": 2726
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1411"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1412"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1411"
+        },
+        "spend_usd": 464.12,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 3.03,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_1412"
+        },
+        "spend_usd": 464.12,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_47 (current)",
+          "ad_48 (variant)"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Test if ad_48 (which highlights predictable costs/performance) improves CPO over ad_47 (which focuses on sizing/capacity) while maintaining the secondary failure rate below 8%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_332",
+        "detail": "Budget of $120 allocated to current active ad limits for ad_46 and ad_47."
+      },
+      {
+        "source_id": "ad-limit_546",
+        "detail": "Effective cap for ad_46 is $70."
+      },
+      {
+        "source_id": "ad-limit_547",
+        "detail": "Effective cap for ad_47 is $50."
+      }
+    ],
+    "rationale": "The full $120 budget is allocated to the current active ad limits ($70 for ad_46 and $50 for ad_47) as both are performing within secondary limits. To address the client's question about testing, I proposed a comparison between ad_47 and ad_48, as both share the same media asset and CTA, allowing for an isolated test of the copy's focus on 'sizing' versus 'predictable costs'."
+  }
+}

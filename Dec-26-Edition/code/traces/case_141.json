@@ -1,0 +1,125 @@
+{
+  "case_id": "case_141",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:57:10.097660+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_141"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_141"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_141"
+      }
+    }
+  ],
+  "valid_source_ids_count": 59,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11570,
+      "candidates_tokens": 824,
+      "thoughts_tokens": 0,
+      "output_tokens": 824,
+      "total_tokens": 12394,
+      "latency_ms": 2572
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_123'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_387"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_387"
+        },
+        "spend_usd": 898.7,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_176",
+        "element": "ad copy and CTA",
+        "proposed_change": "Adopt the copy and CTA structure from ad_176, which demonstrated superior performance in A/B testing.",
+        "reference": "N/A",
+        "source_id": "ab-test_123",
+        "reason": "A/B testing (ab-test_123) showed that adding an opening question and a 'Learn More' CTA significantly improved cost per outcome compared to the control."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_123",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "media asset",
+          "audience",
+          "placement"
+        ],
+        "finding": "Arm B (ad_176) achieved a lower CPO (3.74 USD) compared to Arm A (7.77 USD) while maintaining a cancellation rate within the 8% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_123",
+        "detail": "Performance comparison between ad_102 (control) and ad_176 (treatment) in Los Angeles."
+      },
+      {
+        "source_id": "outcome-report_1836",
+        "detail": "Performance data for ad_101 in scope_387."
+      }
+    ],
+    "rationale": "Ad_101 is the only fundable ad variant in the eligible Los Angeles scope (scope_387) that meets the secondary cancellation rate limit of 8%. Ad_102 in the same scope failed the secondary limit (9%). While ad_176 showed strong performance in past A/B tests, it is not currently active in the eligible scope; therefore, the budget is allocated to the highest-performing eligible ad, ad_101."
+  }
+}

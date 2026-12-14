@@ -1,0 +1,149 @@
+{
+  "case_id": "case_383",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:05:43.642543+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_383"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_383"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_383"
+      }
+    }
+  ],
+  "valid_source_ids_count": 89,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 15170,
+      "candidates_tokens": 975,
+      "thoughts_tokens": 0,
+      "output_tokens": 975,
+      "total_tokens": 16145,
+      "latency_ms": 3055
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1417"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1418"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1417"
+        },
+        "spend_usd": 456.88,
+        "qualifying_outcomes": 216,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_1418"
+        },
+        "spend_usd": 456.88,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.79,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_171",
+        "element": "ad copy opening",
+        "proposed_change": "State PIN-code eligibility upfront in the caption.",
+        "reference": "ad_171",
+        "source_id": "case_383",
+        "reason": "Addresses whether stating PIN-code eligibility reduces mismatched clicks."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_85",
+          "ad_171"
+        ],
+        "varied": [
+          "ad copy opening regarding PIN-code eligibility"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "decision_rule": "Test the draft creative variant comparing control copy against PIN-code eligibility framing to measure its impact on CPO and delivery failure rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_383",
+        "detail": "Client budget of $120, shared cap of $120 effective on 2026-11-16, and active ad limits of $70 and $50."
+      }
+    ],
+    "rationale": "Allocated the remaining $120 budget fully across the two eligible placements (ad_85 in Hyderabad with $70 and ad_86 in Pune with $50) in accordance with the current signed active ad limits and baseline suggestion. The draft creative testing PIN-code eligibility is currently awaiting approval and can be tested against the control variant once active."
+  }
+}

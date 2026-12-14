@@ -1,0 +1,131 @@
+{
+  "case_id": "case_638",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:22:42.261851+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_638"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_638"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_638"
+      }
+    }
+  ],
+  "valid_source_ids_count": 69,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10205,
+      "candidates_tokens": 820,
+      "thoughts_tokens": 0,
+      "output_tokens": 820,
+      "total_tokens": 11025,
+      "latency_ms": 3320
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[] vs baseline=[(('ad_188', 'scope_1453'), 150.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [],
+    "unallocated_budget_usd": 150,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_188",
+        "scope": {
+          "scope_id": "scope_1453"
+        },
+        "spend_usd": 115.62,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.28,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1453"
+        },
+        "spend_usd": 115.62,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_638",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Primary ad copy language"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "destination",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (Marathi copy) outperformed Arm A (English copy) with a lower CPO (4.28 vs 7.23) while maintaining secondary metric compliance."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_638",
+        "detail": "Production rule: Ads must show the correct location or display no other store address. All current Nashik assets (ad_167, ad_188, ad_71, ad_74) display an incorrect address (Sambhajinagar)."
+      }
+    ],
+    "rationale": "No spend is authorized for the Panchvati, Nashik rollout because all available assets (ad_167, ad_188, ad_71, ad_74) violate the production rule by displaying an incorrect address (Sambhajinagar). The creative team must ship the approved placement crop (top 76% of the image) to remove the incorrect address before any budget can be allocated."
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "case_id": "case_624",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:21:43.285623+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_624"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_624"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_624"
+      }
+    }
+  ],
+  "valid_source_ids_count": 125,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 19582,
+      "candidates_tokens": 836,
+      "thoughts_tokens": 0,
+      "output_tokens": 836,
+      "total_tokens": 20418,
+      "latency_ms": 4168
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "timestamp_not_exact_vsm_segment: ad_117 ref=00:03–00:28.9"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1074"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1074"
+        },
+        "spend_usd": 1059.12,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "element": "video opening",
+        "proposed_change": "Incorporate the 'fit' focus seen in the successful ad_181 treatment.",
+        "reference": "00:03–00:28.9",
+        "source_id": "video-segment_304",
+        "reason": "A/B testing (ab-test_302, ab-test_479) consistently shows that explicitly highlighting the fit in the opening line significantly improves CPO compared to the current ad_117 control."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_302",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Adding 'See how the clip sits around your ear' (Arm B) reduced CPO from 10.67 to 6.10 compared to the control (Arm A)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_624",
+        "detail": "Budget and secondary limit rules for retained Soundgear Clips orders."
+      },
+      {
+        "source_id": "outcome-report_4096",
+        "detail": "Performance data for ad_117 in scope_1074."
+      }
+    ],
+    "rationale": "The most efficient qualified delivery for retained Soundgear Clips orders is currently ad_117 in scope_1074 (CPO 5.88 USD). The breakdown that matters is the 'eligible_soundgear_clips_return_rate', which ensures we are optimizing for orders that customers actually keep. I have allocated the full 150 USD budget to ad_117 in scope_1074 as it is the only eligible, fundable placement that meets the secondary return rate limit."
+  }
+}

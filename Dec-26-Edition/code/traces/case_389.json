@@ -1,0 +1,143 @@
+{
+  "case_id": "case_389",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:05:58.995918+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_389"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_389"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_389"
+      }
+    }
+  ],
+  "valid_source_ids_count": 36,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8267,
+      "candidates_tokens": 921,
+      "thoughts_tokens": 0,
+      "output_tokens": 921,
+      "total_tokens": 9188,
+      "latency_ms": 2880
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_250'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_527"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_527"
+        },
+        "spend_usd": 187.77,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "target_company_share_of_booked_demos",
+          "value": 75.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 75.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_160",
+        "element": "ad copy",
+        "proposed_change": "Use the 'See which team owns a charge...' opening line tested in ab-test_48.",
+        "reference": "ab-test_48",
+        "source_id": "ab-test_48",
+        "reason": "A/B testing shows this opening line significantly improves performance (CPO 3.42 vs 7.78)."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_250",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Arm B (ad_161) outperformed Arm A (ad_54) with a CPO of 3.88 vs 8.82."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_48",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Arm B (ad_160) outperformed Arm A (ad_54) with a CPO of 3.42 vs 7.78."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_389",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_48",
+        "detail": "Performance uplift from optimized opening line."
+      }
+    ],
+    "rationale": "Ad 54 is the only eligible ad in the Northeast scope that meets the 75% secondary audit rate requirement. While other ads exist, they either failed the secondary limit (ad 55) or lack sufficient performance data in this scope. Historical A/B tests (ab-test_48) suggest that adding the 'See which team owns a charge...' opening line (as seen in ad 160) improves performance, and should be considered for future creative iterations."
+  }
+}

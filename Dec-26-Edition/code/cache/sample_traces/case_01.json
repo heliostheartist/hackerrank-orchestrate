@@ -1,0 +1,227 @@
+{
+  "case_id": "case_01",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:51:37.348991+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_01"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_01"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_01"
+      }
+    }
+  ],
+  "valid_source_ids_count": 185,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 25637,
+      "candidates_tokens": 1442,
+      "thoughts_tokens": 0,
+      "output_tokens": 1442,
+      "total_tokens": 27079,
+      "latency_ms": 3908
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_29"
+        },
+        "allocation_usd": 110.0
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_110"
+        },
+        "allocation_usd": 55.0
+      }
+    ],
+    "unallocated_budget_usd": 15,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_29"
+        },
+        "spend_usd": 90.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 3.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_110"
+        },
+        "spend_usd": 72.0,
+        "qualifying_outcomes": 8,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_29"
+        },
+        "spend_usd": 90.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_110"
+        },
+        "spend_usd": 72.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 12.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video opening",
+        "proposed_change": "Open with the phone/app ordering interface shot.",
+        "reference": "00:03–00:04",
+        "source_id": "video-segment_02",
+        "reason": "Highest CTA click rate (5.22 per 100 starts) and strong retention (84.06%) in the segment."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_01",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "video vs text attachment"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement",
+          "delivery dates",
+          "spend"
+        ],
+        "finding": "Arm A (video ad_13 in Boston) achieved $6 CPO but failed the secondary uninstall limit (12.0% > 10.0%), whereas Arm B (text ad_12 in Boston) passed the secondary limit (4.0%) at a higher $9 CPO."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current video opening",
+          "phone-shot first opening"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Adopt the opening shot change if primary CPO improves while maintaining secondary uninstall rates within the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_01",
+        "detail": "Budget ($180) and secondary limit rules."
+      },
+      {
+        "source_id": "video-segment_02",
+        "detail": "Timestamp 00:03–00:04 highest CTA click rate for ad_13 in Seattle."
+      },
+      {
+        "source_id": "outcome-report_07",
+        "detail": "Pending Seattle text result settling on 2026-06-08."
+      },
+      {
+        "source_id": "ab-test_01",
+        "detail": "Boston completed comparison between video and text variants."
+      }
+    ],
+    "rationale": "Allocations fund the eligible and fundable placements that satisfy secondary uninstall limits: $110 to Seattle video ad_13 and $55 to Boston text ad_12 (respecting its $55 active ad limit). The pending Seattle text result (delivery_04) cannot be used for today's booking because its secondary uninstall rate metric is pending and does not settle until 2026-06-08, past the cutoff. Based on video segment analytics for ad_13, opening with the phone shot at 00:03–00:04 yields the highest CTA engagement."
+  }
+}

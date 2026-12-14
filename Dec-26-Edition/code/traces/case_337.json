@@ -1,0 +1,150 @@
+{
+  "case_id": "case_337",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:04:16.290525+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_337"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_337"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_337"
+      }
+    }
+  ],
+  "valid_source_ids_count": 54,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10535,
+      "candidates_tokens": 1050,
+      "thoughts_tokens": 0,
+      "output_tokens": 1050,
+      "total_tokens": 11585,
+      "latency_ms": 3105
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_149",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_149",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "spend_usd": 525.42,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_144"
+        },
+        "spend_usd": 525.42,
+        "qualifying_outcomes": 72,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_149",
+        "element": "headline copy opening",
+        "proposed_change": "Use the opening line 'Find out who owns each API before your next platform review.'",
+        "reference": null,
+        "source_id": "ab-test_337",
+        "reason": "Successfully isolates the improved caption opening, reducing cost per unique confirmed guide download from USD 7.30 to USD 3.37 while maintaining the secondary delivery failure rate below the 8.0% limit."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_337",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_149) achieved a superior cost per outcome of USD 3.37 compared to Arm A (ad_24) at USD 7.30, with both meeting the secondary delivery failure rate limit of <= 8.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_337",
+        "detail": "Completed A/B test isolating the creative copy edit improvement for unique confirmed guide downloads."
+      },
+      {
+        "source_id": "scope_144",
+        "detail": "Eligible US campaign placement matching budget and max spend constraints."
+      }
+    ],
+    "rationale": "We can claim that adding the opening line ('Find out who owns each API before your next platform review.') significantly improves performance, dropping the cost per unique confirmed guide download from USD 7.30 to USD 3.37 as demonstrated in completed test ab-test_337. This creative edit can be repeated across eligible US mobile feeds (scope_144) using ad_149, which is fully allocated within the USD 140.00 budget."
+  }
+}

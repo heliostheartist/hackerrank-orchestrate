@@ -1,0 +1,95 @@
+{
+  "case_id": "case_554",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:16:24.064796+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_554"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_554"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_554"
+      }
+    }
+  ],
+  "valid_source_ids_count": 97,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16148,
+      "candidates_tokens": 504,
+      "thoughts_tokens": 0,
+      "output_tokens": 504,
+      "total_tokens": 16652,
+      "latency_ms": 2348
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_617"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_617"
+        },
+        "spend_usd": 689.76,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_554",
+        "detail": "Budget and success criteria for first-time builders in the US Northeast."
+      },
+      {
+        "source_id": "delivery_1255",
+        "detail": "Performance data for ad_114 in scope_617."
+      }
+    ],
+    "rationale": "Ad 114 is the most efficient performer in the eligible Northeast scope (scope_617) with a CPO of $4.79, significantly outperforming ad 113 ($7.18). The remaining $145 budget is allocated to ad 114 to maximize verified project outcomes while maintaining a verification failure rate well within the 10% limit."
+  }
+}

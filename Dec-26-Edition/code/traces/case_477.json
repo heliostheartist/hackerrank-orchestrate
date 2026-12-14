@@ -1,0 +1,106 @@
+{
+  "case_id": "case_477",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:10:39.097598+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_477"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_477"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_477"
+      }
+    }
+  ],
+  "valid_source_ids_count": 164,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 23899,
+      "candidates_tokens": 654,
+      "thoughts_tokens": 0,
+      "output_tokens": 654,
+      "total_tokens": 24553,
+      "latency_ms": 2380
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_13', 'scope_568'), 57.0)] vs baseline=[(('ad_12', 'scope_568'), 73.0), (('ad_13', 'scope_568'), 57.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_568"
+        },
+        "allocation_usd": 57.0
+      }
+    ],
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_568"
+        },
+        "spend_usd": 1183.49,
+        "qualifying_outcomes": 253,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 253,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video opening",
+        "proposed_change": "Ensure the 00:03–00:04 segment is prioritized in creative iterations.",
+        "reference": "00:03–00:04",
+        "source_id": "video-segment_02",
+        "reason": "This segment demonstrates the highest CTA click rate (5.22 per 100 starts) across the campaign."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_477",
+        "detail": "Seattle has two fixed Starbucks pickup bookings; only one can be reserved. Ad 13 is the most efficient eligible block."
+      },
+      {
+        "source_id": "ad-limit_721",
+        "detail": "Signed indivisible booking for the next flight: $57 total."
+      }
+    ],
+    "rationale": "Ad 13 is the most efficient eligible placement in Seattle (scope_568) with 253 qualifying outcomes and a 7.89% uninstall rate, well within the 10% ceiling. Per the instructions to book at most one complete block at its signed amount, I have allocated the full $57 for ad_13. Ad 12 was excluded as it is a separate indivisible block and the budget constraint only allows for one."
+  }
+}

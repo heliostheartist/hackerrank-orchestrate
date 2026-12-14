@@ -1,0 +1,164 @@
+{
+  "case_id": "case_142",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-09",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:57:12.975936+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_142"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_142"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_142"
+      }
+    }
+  ],
+  "valid_source_ids_count": 78,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13891,
+      "candidates_tokens": 1072,
+      "thoughts_tokens": 0,
+      "output_tokens": 1072,
+      "total_tokens": 14963,
+      "latency_ms": 2991
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1136"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1136"
+        },
+        "spend_usd": 1563.3,
+        "qualifying_outcomes": 330,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1136"
+        },
+        "spend_usd": 1563.3,
+        "qualifying_outcomes": 270,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.81,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1135"
+        },
+        "spend_usd": 1476.6,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_251",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_127) achieved CPO USD 6.09 with 8.79% substitution rate; Arm B (ad_183) achieved CPO USD 3.70 with 8.77% substitution rate, both meeting the secondary limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2039",
+        "detail": "Reference extract for review in ineligible scope scope_1135 showing unavailable performance metrics."
+      },
+      {
+        "source_id": "scope_1136",
+        "detail": "Eligible scope in Northeast with confirmed fundable performance and max spend USD 160.0."
+      }
+    ],
+    "rationale": "Reference extract delivery_2039 covers ineligible scope scope_1135 where outcomes and primary metrics are unavailable, meaning past campaign reports from different scopes or ineligible regions do not serve as usable direct benchmarks for current allocation. Budget is allocated entirely to fundable ad_127 in eligible scope scope_1136, which successfully meets the CPO objective and secondary substitution limit."
+  }
+}

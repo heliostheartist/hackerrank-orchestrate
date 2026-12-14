@@ -1,0 +1,119 @@
+{
+  "case_id": "case_298",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:02:45.949271+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_298"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_298"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_298"
+      }
+    }
+  ],
+  "valid_source_ids_count": 55,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11509,
+      "candidates_tokens": 710,
+      "thoughts_tokens": 0,
+      "output_tokens": 710,
+      "total_tokens": 12219,
+      "latency_ms": 3033
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_477"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 75,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_477"
+        },
+        "spend_usd": 115.66,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_471",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "offer",
+          "CTA"
+        ],
+        "finding": "The treatment (ad_153) significantly outperformed the control (ad_33) with a CPO of 5.33 USD vs 8.76 USD, while maintaining a return rate within the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_298",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "outcome-report_2150",
+        "detail": "Confirmed outcomes for ad_34."
+      },
+      {
+        "source_id": "secondary-report_1110",
+        "detail": "Confirmed return rate for ad_34."
+      }
+    ],
+    "rationale": "We are allocating the remaining $75 to ad_34, which is the only fundable ad currently meeting the secondary return rate limit (8.0% <= 10%). Ad_33 is excluded as it is pending outcome settlement (scheduled for 2026-05-16) and does not meet the 11-outcome threshold for unproven options. The remaining $75 is unallocated as no other ads are currently eligible for funding."
+  }
+}

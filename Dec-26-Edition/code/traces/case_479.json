@@ -1,0 +1,114 @@
+{
+  "case_id": "case_479",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:10:48.107354+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_479"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_479"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_479"
+      }
+    }
+  ],
+  "valid_source_ids_count": 103,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 18052,
+      "candidates_tokens": 673,
+      "thoughts_tokens": 0,
+      "output_tokens": 673,
+      "total_tokens": 18725,
+      "latency_ms": 2187
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_181",
+        "scope": {
+          "scope_id": "scope_227"
+        },
+        "spend_usd": 1109.88,
+        "qualifying_outcomes": 189,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.87,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_479",
+        "arms": [
+          "ad_117",
+          "ad_181"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "The treatment (ad_181) significantly outperformed the control (ad_117) with a CPO of 5.87 USD vs 10.28 USD, while maintaining a return rate below the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_479",
+        "detail": "Confirmed performance improvement for the creative edit in California."
+      },
+      {
+        "source_id": "case_479",
+        "detail": "Budget and secondary limit rules."
+      }
+    ],
+    "rationale": "The A/B test (ab-test_479) confirms that the creative edit (ad_181) is highly effective in California, reducing CPO to 5.87 USD while keeping the return rate at 8.74% (within the 10% limit). The team should proceed with this version for the upcoming flight, allocating the full 150 USD budget to ad_181."
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "case_id": "case_216",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:59:54.433697+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_216"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_216"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_216"
+      }
+    }
+  ],
+  "valid_source_ids_count": 112,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 19455,
+      "candidates_tokens": 1286,
+      "thoughts_tokens": 0,
+      "output_tokens": 1286,
+      "total_tokens": 20741,
+      "latency_ms": 3448
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_195",
+        "scope": {
+          "scope_id": "scope_1169"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_195",
+        "scope": {
+          "scope_id": "scope_1169"
+        },
+        "spend_usd": 775.44,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_194",
+        "scope": {
+          "scope_id": "scope_1169"
+        },
+        "spend_usd": 775.44,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_195",
+        "element": "video opening",
+        "proposed_change": "Maintain the cast-led opening with the 'SAMSUNG presents' introduction visible in the served window.",
+        "reference": "00:00–00:01.7",
+        "source_id": "video-segment_522",
+        "reason": "Outperforms alternative edit ad_194 with a lower CPO ($8.34 vs $11.24) and lower return rate (6.56% vs 7.46%)."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_216",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening scene / cast-led presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "Arm 02 (ad_195) achieved a lower CPO ($8.34) and return rate (6.56%) compared to Arm 01 (ad_194) at $11.24 CPO and 7.46% return rate, both passing the <=10% secondary return rate limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current cast-led opening",
+          "alternative hook timing"
+        ],
+        "varied": [
+          "opening scene duration"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if CPO drops further and secondary return rate stays within the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "video-segment_522",
+        "detail": "Timestamp range 00:00–00:01.7 showing the cast-led opening and 'SAMSUNG presents' text."
+      },
+      {
+        "source_id": "scope_1169",
+        "detail": "Eligible California scope for ad_195 with max spend USD 160.0."
+      },
+      {
+        "source_id": "ab-test_216",
+        "detail": "Completed AB test comparing ad_194 (arm_01) and ad_195 (arm_02)."
+      }
+    ],
+    "rationale": "Ad_195 (`scope_1169`) outperformed ad_194 in the completed A/B test (`ab-test_216`), delivering a superior cost per outcome ($8.34 vs $11.24) and a lower return rate (6.56% vs 7.46%) while successfully meeting the secondary limit. The full remaining budget of USD 160.0 is allocated to ad_195, keeping all other campaign elements fixed."
+  }
+}

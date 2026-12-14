@@ -1,0 +1,114 @@
+{
+  "case_id": "case_288",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-15",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:02:23.015479+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_288"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_288"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_288"
+      }
+    }
+  ],
+  "valid_source_ids_count": 108,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16852,
+      "candidates_tokens": 666,
+      "thoughts_tokens": 0,
+      "output_tokens": 666,
+      "total_tokens": 17518,
+      "latency_ms": 3099
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1220"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1220"
+        },
+        "spend_usd": 566.5,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_294",
+        "arms": [
+          "ad_28",
+          "ad_152"
+        ],
+        "varied": [
+          "copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Ad 152 (Learn More) significantly outperformed Ad 28 (Shop Now) in CPO (3.84 vs 7.97) while maintaining secondary metric compliance."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1220",
+        "detail": "Only eligible scope for current campaign spend."
+      },
+      {
+        "source_id": "ab-test_294",
+        "detail": "Evidence that 'Learn More' CTA and specific opening copy improves performance."
+      }
+    ],
+    "rationale": "Scope 1220 is the only eligible scope for the current campaign. Ad 28 is currently the most efficient fundable ad in this scope (CPO 5.40). While A/B test 294 suggests Ad 152 (Learn More) is superior, Ad 28 is the current baseline performer in the active scope; I have allocated the full budget to Ad 28 to maximize outcomes within the $145 limit."
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "case_id": "case_89",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-16",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:55:19.578018+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_89"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_89"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_89"
+      }
+    }
+  ],
+  "valid_source_ids_count": 60,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 12788,
+      "candidates_tokens": 715,
+      "thoughts_tokens": 0,
+      "output_tokens": 715,
+      "total_tokens": 13503,
+      "latency_ms": 2453
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_154"
+        },
+        "spend_usd": 686.16,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_89",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "media asset",
+          "offer",
+          "CTA",
+          "total spend"
+        ],
+        "finding": "Arm B (ad_153) achieved a lower CPO (4.97 USD) compared to Arm A (ad_33, 8.17 USD). However, Arm B's secondary metric (return rate) is currently pending settlement (as of 2026-05-16) and cannot be confirmed as meeting the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_89",
+        "detail": "Campaign success criteria and budget rules."
+      },
+      {
+        "source_id": "ab-test_89",
+        "detail": "A/B test results for Mumbai scope."
+      }
+    ],
+    "rationale": "While the creative edit in ad_153 shows a lower CPO, its secondary metric (return rate) is pending settlement until 2026-05-19, which is past the decision deadline of 2026-05-18. Therefore, the team cannot confirm it meets the return rate limit and should not apply the edit yet. Budget is allocated to the confirmed-performing control ad (ad_33) in the eligible Mumbai scope."
+  }
+}

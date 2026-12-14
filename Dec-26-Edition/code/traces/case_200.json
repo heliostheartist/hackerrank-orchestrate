@@ -1,0 +1,114 @@
+{
+  "case_id": "case_200",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:59:23.653179+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_200"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_200"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_200"
+      }
+    }
+  ],
+  "valid_source_ids_count": 117,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 18563,
+      "candidates_tokens": 719,
+      "thoughts_tokens": 0,
+      "output_tokens": 719,
+      "total_tokens": 19282,
+      "latency_ms": 2728
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_200"
+        },
+        "spend_usd": 790.32,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_200",
+        "arms": [
+          "ad_81",
+          "ad_170"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Arm B (ad_170) significantly outperformed Arm A (ad_81) in CPO (5.99 vs 10.13). However, ad_170's secondary metric is pending settlement until 2026-07-09, which is after the decision deadline."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_200",
+        "detail": "A/B test comparing ad_81 and ad_170 in Atlanta."
+      },
+      {
+        "source_id": "case_200",
+        "detail": "Decision deadline is 2026-07-08; ad_170 secondary metric settles 2026-07-09."
+      }
+    ],
+    "rationale": "While ad_170 showed superior performance in the A/B test, its secondary metric (substitution rate) is pending settlement until 2026-07-09, which falls after the required decision deadline of 2026-07-08. Therefore, the team cannot verify if the creative edit meets the secondary limit in time. Ad_81 remains the only fundable option that has confirmed performance within the secondary limit."
+  }
+}

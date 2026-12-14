@@ -1,0 +1,144 @@
+{
+  "case_id": "case_546",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-12",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:15:48.328848+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_546"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_546"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_546"
+      }
+    }
+  ],
+  "valid_source_ids_count": 106,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16559,
+      "candidates_tokens": 892,
+      "thoughts_tokens": 0,
+      "output_tokens": 892,
+      "total_tokens": 17451,
+      "latency_ms": 3412
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1008"
+        },
+        "allocation_usd": 72.0
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1009"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 38,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1008"
+        },
+        "spend_usd": 362.88,
+        "qualifying_outcomes": 88,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1009"
+        },
+        "spend_usd": 385.6,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_294",
+        "arms": [
+          "ad_28",
+          "ad_152"
+        ],
+        "varied": [
+          "copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Ad 152 (Learn More) significantly outperformed Ad 28 (Shop Now) in Dallas-Fort Worth with a CPO of 3.84 vs 7.97."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_546",
+        "detail": "Campaign success criteria and budget rules."
+      },
+      {
+        "source_id": "ab-test_294",
+        "detail": "Performance comparison between ad variants in Dallas-Fort Worth."
+      }
+    ],
+    "rationale": "Ad 29 is the most efficient performer across the eligible scopes (Dallas-Fort Worth and Houston) while maintaining a secondary transfer failure rate well below the 10% limit. I have allocated the maximum allowable spend to these placements based on the provided capacity limits. The remaining budget is unallocated as no other eligible placements currently meet the performance criteria for additional funding."
+  }
+}

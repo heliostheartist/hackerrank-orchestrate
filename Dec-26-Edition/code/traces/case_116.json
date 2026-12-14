@@ -1,0 +1,125 @@
+{
+  "case_id": "case_116",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-23",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:56:12.054425+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_116"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_116"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_116"
+      }
+    }
+  ],
+  "valid_source_ids_count": 79,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10195,
+      "candidates_tokens": 785,
+      "thoughts_tokens": 0,
+      "output_tokens": 785,
+      "total_tokens": 10980,
+      "latency_ms": 4330
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_638'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_373"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_373"
+        },
+        "spend_usd": 586.98,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_188",
+        "element": "ad_copy",
+        "proposed_change": "Use Marathi language copy for Nashik audiences.",
+        "reference": "ab-test_638",
+        "source_id": "ab-test_638",
+        "reason": "A/B testing shows Marathi copy (ad_188) significantly outperforms English copy (ad_71) in Nashik (CPO 4.28 vs 7.23)."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_638",
+        "arms": [
+          "ad_71",
+          "ad_188"
+        ],
+        "varied": [
+          "language"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media",
+          "offer"
+        ],
+        "finding": "Marathi copy (ad_188) achieved a lower CPO (4.28 USD) compared to English copy (ad_71) (7.23 USD) while maintaining secondary metric compliance."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_116",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_638",
+        "detail": "Performance comparison between English and Marathi ad copy in Nashik."
+      }
+    ],
+    "rationale": "Ad 72 in scope 373 (Parbhani) is the most efficient eligible placement (CPO 6.52 USD) that meets the secondary limit of 10%. While Nashik placements are eligible, the current best-performing ad for Nashik (ad_188) is not currently assigned to an eligible scope in the provided context, and ad 72 remains the optimal choice for the remaining budget."
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "case_id": "case_538",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:15:12.125529+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_538"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_538"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_538"
+      }
+    }
+  ],
+  "valid_source_ids_count": 152,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 23362,
+      "candidates_tokens": 719,
+      "thoughts_tokens": 0,
+      "output_tokens": 719,
+      "total_tokens": 24081,
+      "latency_ms": 3761
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_134'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_999"
+        },
+        "spend_usd": 533.84,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.18,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 3.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "video closing",
+        "proposed_change": "Maintain the shushing Santa gesture.",
+        "reference": "00:04–00:10.0",
+        "source_id": "video-segment_477",
+        "reason": "Highest CTA click rate (4.28 per 100 starts) in the segment."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Treatment (ad_148) significantly outperformed control (ad_21) with a CPO of 3.37 vs 7.67."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_538",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "video-segment_477",
+        "detail": "High CTA performance for shushing Santa segment."
+      }
+    ],
+    "rationale": "Ad 23 in scope 999 is the most efficient fundable placement with a CPO of 3.18 USD, well within the secondary limit. The allocation utilizes the full remaining budget of 135 USD on this high-performing variant."
+  }
+}

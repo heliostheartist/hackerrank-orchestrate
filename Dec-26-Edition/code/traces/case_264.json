@@ -1,0 +1,148 @@
+{
+  "case_id": "case_264",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-18",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:01:32.267770+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_264"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_264"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_264"
+      }
+    }
+  ],
+  "valid_source_ids_count": 42,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 9006,
+      "candidates_tokens": 930,
+      "thoughts_tokens": 0,
+      "output_tokens": 930,
+      "total_tokens": 9936,
+      "latency_ms": 2543
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1400"
+        },
+        "allocation_usd": 80.0
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_1401"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_1400"
+        },
+        "spend_usd": 336.12,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.6,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_25",
+        "scope": {
+          "scope_id": "scope_1401"
+        },
+        "spend_usd": 336.12,
+        "qualifying_outcomes": 42,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.68,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_25 (General FinServ)",
+          "ad_26 (Finance-specific examples)"
+        ],
+        "varied": [
+          "ad copy"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Test ad_26 against ad_25 to determine if finance-specific examples improve guide recognition and download efficiency."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_264",
+        "detail": "Budget of $140 and secondary limit of 8%."
+      },
+      {
+        "source_id": "ad-limit_526",
+        "detail": "Effective cap of $80 for ad_24."
+      },
+      {
+        "source_id": "ad-limit_527",
+        "detail": "Effective cap of $60 for ad_25."
+      }
+    ],
+    "rationale": "The remaining $140 budget is fully allocated to the current high-performing ads (ad_24 and ad_25) based on their respective effective caps of $80 and $60. To address the draft creative question regarding finance-specific examples, I propose a comparison between ad_25 and ad_26, as both utilize the FinServ media asset but vary in copy focus."
+  }
+}

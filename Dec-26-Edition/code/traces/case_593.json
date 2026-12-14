@@ -1,0 +1,95 @@
+{
+  "case_id": "case_593",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:19:14.779174+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_593"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_593"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_593"
+      }
+    }
+  ],
+  "valid_source_ids_count": 96,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 14822,
+      "candidates_tokens": 496,
+      "thoughts_tokens": 0,
+      "output_tokens": 496,
+      "total_tokens": 15318,
+      "latency_ms": 2863
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1041"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1041"
+        },
+        "spend_usd": 248.28,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.76,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.22,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_593",
+        "detail": "Campaign budget and success criteria."
+      },
+      {
+        "source_id": "delivery_1893",
+        "detail": "Performance data for ad_139 in scope_1041."
+      }
+    ],
+    "rationale": "Ad_139 in scope_1041 is the most efficient eligible placement with a confirmed CPO of 3.76 USD and a workflow verification failure rate of 10.22%, which is well within the 12% limit. Other eligible placements were either less efficient or ineligible for further funding. The budget is fully allocated to this high-performing segment."
+  }
+}

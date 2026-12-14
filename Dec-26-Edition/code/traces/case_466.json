@@ -1,0 +1,124 @@
+{
+  "case_id": "case_466",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:09:58.528839+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_466"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_466"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_466"
+      }
+    }
+  ],
+  "valid_source_ids_count": 54,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10105,
+      "candidates_tokens": 741,
+      "thoughts_tokens": 0,
+      "output_tokens": 741,
+      "total_tokens": 10846,
+      "latency_ms": 3211
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_562"
+        },
+        "spend_usd": 809.28,
+        "qualifying_outcomes": 153,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 153,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_145",
+        "element": "ad copy",
+        "proposed_change": "Incorporate the 'Check holiday pickup availability' opening line into other high-performing Apple Watch ads.",
+        "reference": "ab-test_128",
+        "source_id": "ab-test_128",
+        "reason": "A/B testing shows that adding the pickup availability opening line significantly increases qualifying outcomes compared to the control."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_128",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "offer",
+          "CTA"
+        ],
+        "finding": "Arm B (ad_145) outperformed Arm A (ad_09) in qualifying outcomes (154 vs 91) while maintaining a passing secondary metric."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_466",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_128",
+        "detail": "Performance comparison of ad copy variations for Apple Watch."
+      }
+    ],
+    "rationale": "Ad 'ad_11' is the only eligible, fundable placement that meets the secondary limit of 6% late gift fulfillment. Other placements were either ineligible or failed the secondary limit. The budget of $125 is fully allocated to 'ad_11' to maximize confirmed outcomes."
+  }
+}

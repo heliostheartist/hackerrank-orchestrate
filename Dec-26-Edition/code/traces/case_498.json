@@ -1,0 +1,123 @@
+{
+  "case_id": "case_498",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:12:02.465999+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_498"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_498"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_498"
+      }
+    }
+  ],
+  "valid_source_ids_count": 78,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 12563,
+      "candidates_tokens": 781,
+      "thoughts_tokens": 0,
+      "output_tokens": 781,
+      "total_tokens": 13344,
+      "latency_ms": 2950
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_583"
+        },
+        "allocation_usd": 72.0
+      }
+    ],
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_583"
+        },
+        "spend_usd": 111.76,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "element": "video closing",
+        "proposed_change": "Focus on the reindeer close-up scene.",
+        "reference": "00:02.7–00:04.3",
+        "source_id": "video-segment_172",
+        "reason": "This segment demonstrated the highest CTA click rate (4.22 per 100 starts) for this ad variant."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_415",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "The treatment (Arm B) significantly outperformed the control (Arm A) with a CPO of 4.24 USD vs 6.96 USD, both meeting the secondary cancellation limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_498",
+        "detail": "Budget and success criteria for fulfilled multipack orders."
+      },
+      {
+        "source_id": "ad-limit_115",
+        "detail": "Active ad limit of 72.0 USD for ad_68."
+      }
+    ],
+    "rationale": "We are allocating the maximum allowed 72.0 USD to ad_68, which has confirmed 13 outcomes (exceeding the 11-outcome requirement) and maintains a healthy cancellation rate of 5.41%. Ad_67 is excluded as it is not currently fundable (pending outcomes). The remaining 73.0 USD is unallocated as no other ads currently meet the eligibility and performance criteria for immediate funding."
+  }
+}

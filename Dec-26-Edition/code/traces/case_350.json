@@ -1,0 +1,114 @@
+{
+  "case_id": "case_350",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:04:40.129462+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_350"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_350"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_350"
+      }
+    }
+  ],
+  "valid_source_ids_count": 130,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 19149,
+      "candidates_tokens": 653,
+      "thoughts_tokens": 0,
+      "output_tokens": 653,
+      "total_tokens": 19802,
+      "latency_ms": 2213
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1249"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_1249"
+        },
+        "spend_usd": 960.57,
+        "qualifying_outcomes": 273,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.52,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_196",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Treatment (ad_170) outperformed control (ad_81) in Atlanta, reducing CPO from 8.63 to 5.10 USD."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2195",
+        "detail": "Reference extract for benchmark review."
+      },
+      {
+        "source_id": "scope_1249",
+        "detail": "Only eligible scope for current budget allocation."
+      }
+    ],
+    "rationale": "The past campaign report (delivery_2195) is not a usable benchmark for the current case because it corresponds to an ineligible scope (scope_1248). Based on current performance in the only eligible scope (scope_1249), ad_81 is the most efficient performer (CPO 3.52 USD) and meets the secondary substitution rate limit. Therefore, the full budget is allocated to ad_81 in scope_1249."
+  }
+}

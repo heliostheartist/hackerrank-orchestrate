@@ -1,0 +1,106 @@
+{
+  "case_id": "case_188",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:58:55.580314+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_188"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_188"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_188"
+      }
+    }
+  ],
+  "valid_source_ids_count": 71,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13080,
+      "candidates_tokens": 648,
+      "thoughts_tokens": 0,
+      "output_tokens": 648,
+      "total_tokens": 13728,
+      "latency_ms": 2255
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_34', 'scope_1156'), 118.0)] vs baseline=[(('ad_33', 'scope_1156'), 150.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "allocation_usd": 118.0
+      }
+    ],
+    "unallocated_budget_usd": 32,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_1156"
+        },
+        "spend_usd": 539.52,
+        "qualifying_outcomes": 128,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_34",
+        "element": "still image",
+        "proposed_change": "Ensure the new still image features a real hand holding the dark-red case with the camera cutout clearly visible.",
+        "reference": "ad-limit_662",
+        "source_id": "ad-limit_662",
+        "reason": "Required by active ad limit for the Mumbai placement to ensure compliance with the accepted render."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_662",
+        "detail": "Active ad limit for ad_34 in Mumbai scope, specifying the requirement for a real hand holding the dark-red case and visible camera cutout."
+      },
+      {
+        "source_id": "case_188",
+        "detail": "Budget and success criteria for Mumbai placement."
+      }
+    ],
+    "rationale": "Ad_34 is the most efficient eligible creative for the Mumbai scope (scope_1156) with a return rate of 7.55%, well within the 10% limit. I have allocated the full available capacity of USD 118.0 as per the active ad limit (ad-limit_662). The remaining USD 32.0 of the budget is unallocated as no other eligible ads meet the specific creative requirements for this placement."
+  }
+}

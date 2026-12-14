@@ -1,0 +1,148 @@
+{
+  "case_id": "case_249",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:01:05.109084+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_249"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_249"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_249"
+      }
+    }
+  ],
+  "valid_source_ids_count": 197,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 27064,
+      "candidates_tokens": 960,
+      "thoughts_tokens": 0,
+      "output_tokens": 960,
+      "total_tokens": 28024,
+      "latency_ms": 2981
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "timestamp_not_exact_vsm_segment: ad_193 ref=00:03–00:04"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_193",
+        "scope": {
+          "scope_id": "scope_792"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_193",
+        "scope": {
+          "scope_id": "scope_792"
+        },
+        "spend_usd": 593.44,
+        "qualifying_outcomes": 38,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_193",
+        "element": "video opening",
+        "proposed_change": "Incorporate the high-retention phone shot from the 00:03–00:04 segment of the scheduled-pickup creative.",
+        "reference": "00:03–00:04",
+        "source_id": "video-segment_02",
+        "reason": "This segment consistently demonstrates the highest CTA click rate and retention across multiple Starbucks video assets."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_249",
+        "arms": [
+          "ad_192",
+          "ad_193"
+        ],
+        "varied": [
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "offer",
+          "destination"
+        ],
+        "finding": "Ad 193 (Install Now) outperformed Ad 192 (Learn More) with a lower CPO (15.62 USD vs 21.19 USD) while maintaining a safe uninstall rate."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current ad_193",
+          "ad_193 with phone shot opening"
+        ],
+        "varied": [
+          "opening scene"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch to the new opening if the CPO decreases and the seven-day uninstall rate remains below 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_249",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_249",
+        "detail": "Comparison between ad_192 and ad_193 in Seattle."
+      },
+      {
+        "source_id": "video-segment_02",
+        "detail": "High-performing segment for CTA clicks."
+      }
+    ],
+    "rationale": "Ad 193 is the clear winner in the Seattle pickup placement, delivering a significantly lower CPO than Ad 192 while remaining well within the 10% uninstall limit. The full budget is allocated to Ad 193 to maximize outcomes. A follow-up test is proposed to optimize the video opening by leveraging the high-performing phone-shot segment identified in creative analytics."
+  }
+}

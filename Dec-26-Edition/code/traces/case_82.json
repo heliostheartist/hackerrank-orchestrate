@@ -1,0 +1,148 @@
+{
+  "case_id": "case_82",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:55:05.997006+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_82"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_82"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_82"
+      }
+    }
+  ],
+  "valid_source_ids_count": 42,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 9674,
+      "candidates_tokens": 936,
+      "thoughts_tokens": 0,
+      "output_tokens": 936,
+      "total_tokens": 10610,
+      "latency_ms": 2668
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1381"
+        },
+        "allocation_usd": 72.0
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1382"
+        },
+        "allocation_usd": 53.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1381"
+        },
+        "spend_usd": 407.45,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1382"
+        },
+        "spend_usd": 407.45,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current ad (demo preview first)",
+          "treatment (passing test result first)"
+        ],
+        "varied": [
+          "opening scene content"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch to the variant that shows a passing test result first if it achieves a lower cost per outcome while maintaining a first_exercise_test_failure_rate <= 12%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_82",
+        "detail": "Budget constraints and campaign objectives."
+      },
+      {
+        "source_id": "ad-limit_490",
+        "detail": "Effective spend cap for ad_135."
+      },
+      {
+        "source_id": "ad-limit_491",
+        "detail": "Effective spend cap for ad_136."
+      }
+    ],
+    "rationale": "The total budget of $125 is fully allocated to the current high-performing ads (ad_135 and ad_136) based on their respective effective spend caps of $72 and $53. A future A/B test is proposed to evaluate the impact of showing a passing test result before the demo preview, which aligns with the client's draft creative question."
+  }
+}

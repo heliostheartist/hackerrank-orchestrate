@@ -1,0 +1,137 @@
+{
+  "case_id": "case_242",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-16",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:01:00.974080+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_242"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_242"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_242"
+      }
+    }
+  ],
+  "valid_source_ids_count": 40,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7563,
+      "candidates_tokens": 816,
+      "thoughts_tokens": 0,
+      "output_tokens": 816,
+      "total_tokens": 8379,
+      "latency_ms": 5848
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 8246,
+      "candidates_tokens": 818,
+      "thoughts_tokens": 0,
+      "output_tokens": 818,
+      "total_tokens": 9064,
+      "latency_ms": 3450
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "allocations_json[0] funds ('ad_174', 'scope_1188') which has no historical delivery by as_of=2026-10-16."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_98', 'scope_1188'), 130.0)] vs baseline=[(('ad_97', 'scope_1188'), 130.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1188"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1188"
+        },
+        "spend_usd": 567.63,
+        "qualifying_outcomes": 133,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "element": "ad copy",
+        "proposed_change": "Incorporate the early-access drop wording found in ad_174 into the current high-performing ad_98.",
+        "reference": "N/A",
+        "source_id": "ab-test_528",
+        "reason": "Ad 98 is currently the most efficient fundable ad in the eligible scope (scope_1188), but ad_174's copy structure is proven to lower CPO."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_528",
+        "arms": [
+          "ad_97",
+          "ad_174"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Ad 174 (treatment) achieved a lower CPO (3.31 USD) compared to Ad 97 (5.80 USD) while keeping the uninstall rate (8.85%) below the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_528",
+        "detail": "A/B test results confirming the effectiveness of the early-access drop wording."
+      },
+      {
+        "source_id": "scope_1188",
+        "detail": "Eligible scope for Colorado mobile iOS users."
+      }
+    ],
+    "rationale": "Ad 98 is the most efficient fundable ad currently active in the eligible scope (scope_1188) with a confirmed CPO of 4.27 USD and a secondary uninstall rate of 7.02%. While ad_174's copy is superior, ad_98 is the only ad with confirmed delivery in the eligible scope that meets all performance criteria; therefore, it is allocated the full budget."
+  }
+}

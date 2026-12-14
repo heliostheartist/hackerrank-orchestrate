@@ -1,0 +1,123 @@
+{
+  "case_id": "case_581",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:18:27.114559+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_581"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_581"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_581"
+      }
+    }
+  ],
+  "valid_source_ids_count": 92,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13893,
+      "candidates_tokens": 827,
+      "thoughts_tokens": 0,
+      "output_tokens": 827,
+      "total_tokens": 14720,
+      "latency_ms": 5799
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1344"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_1344"
+        },
+        "spend_usd": 609.76,
+        "qualifying_outcomes": 136,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "element": "video sequence",
+        "proposed_change": "Keep the retailer availability call-to-action visible in the final segment (00:02.7–00:04.3) as it drives significantly higher CTA clicks compared to the opening festive montage.",
+        "reference": "00:02.7–00:04.3",
+        "source_id": "video-segment_176",
+        "reason": "The closing segment shows a 6.02 CTA clicks per 100 starts rate, outperforming the opening segment."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_415",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding an opening line to the ad copy (Arm B, ad_166) improved CPO (4.24 USD) compared to the control (Arm A, ad_67, 6.96 USD)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_581",
+        "detail": "Budget and secondary limit rules for campaign_15."
+      },
+      {
+        "source_id": "video-segment_176",
+        "detail": "Performance metrics for ad_67 closing segment."
+      }
+    ],
+    "rationale": "Ad_67 is the only eligible ad for the Greater London scope (scope_1344) that meets the secondary cancellation rate limit. While ad_166 showed better performance in historical A/B tests, ad_67 is the current active variant for this scope. Creative analysis confirms the retailer availability segment (00:02.7–00:04.3) is the most effective part of the video and should remain visible."
+  }
+}

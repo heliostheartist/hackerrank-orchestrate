@@ -1,0 +1,201 @@
+{
+  "case_id": "case_328",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:03:53.759632+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_328"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_328"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_328"
+      }
+    }
+  ],
+  "valid_source_ids_count": 55,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 12110,
+      "candidates_tokens": 1582,
+      "thoughts_tokens": 0,
+      "output_tokens": 1582,
+      "total_tokens": 13692,
+      "latency_ms": 3574
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1409"
+        },
+        "allocation_usd": 90.0
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1410"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1409"
+        },
+        "spend_usd": 751.77,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1410"
+        },
+        "spend_usd": 751.77,
+        "qualifying_outcomes": 135,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_121",
+        "scope": {
+          "scope_id": "scope_1409"
+        },
+        "spend_usd": 751.77,
+        "qualifying_outcomes": 270,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 14.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_181",
+        "element": "copy and opening visual",
+        "proposed_change": "Incorporate the ear fit headline and visual focus while holding use case fixed.",
+        "reference": "ab-test_479",
+        "source_id": "ab-test_479",
+        "reason": "Completed historical testing (ab-test_479) demonstrates that emphasizing ear fit improves primary cost-per-outcome ($5.87 vs $10.28) while keeping return rates within limits."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_479",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line emphasizing ear fit"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_181 with ear fit opening line) achieved a lower CPO ($5.87 vs $10.28) and a compliant secondary return rate (8.74% <= 10.0%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current rollout creatives",
+          "ear-fit focused creative variant"
+        ],
+        "varied": [
+          "first shot / opening copy highlighting ear fit"
+        ],
+        "held_fixed": [
+          "use case",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Approve the draft creative comparison for future testing, but do not affect today's spend as the test is currently awaiting approval."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_542",
+        "detail": "Active spend clearance for ad_117 on scope_1409 is $90.0."
+      },
+      {
+        "source_id": "ad-limit_543",
+        "detail": "Active spend clearance for ad_118 on scope_1410 is $85.0 (capped at $60.0 by remaining $150 budget after allocating $90.0 to ad_117)."
+      },
+      {
+        "source_id": "ab-test_479",
+        "detail": "Completed A/B test demonstrating effectiveness of ear-fit copy adjustments."
+      }
+    ],
+    "rationale": "The $150 budget is split across the two approved markets and fundable, limit-compliant placements: $90.0 is allocated to ad_117 in California (scope_1409) up to its active ad limit, and $60.0 is allocated to ad_118 in Florida (scope_1410). Ad_121 is excluded due to failing the secondary return rate limit. The proposed creative comparison regarding ear fit should not affect today's spend because the test is still awaiting approval, though historical A/B test evidence (ab-test_479) supports its future potential."
+  }
+}

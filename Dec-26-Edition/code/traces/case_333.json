@@ -1,0 +1,148 @@
+{
+  "case_id": "case_333",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:04:06.697243+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_333"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_333"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_333"
+      }
+    }
+  ],
+  "valid_source_ids_count": 20,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 6675,
+      "candidates_tokens": 967,
+      "thoughts_tokens": 0,
+      "output_tokens": 967,
+      "total_tokens": 7642,
+      "latency_ms": 2713
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1413"
+        },
+        "allocation_usd": 85.0
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1414"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1413"
+        },
+        "spend_usd": 677.65,
+        "qualifying_outcomes": 130,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_1414"
+        },
+        "spend_usd": 677.65,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.78,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current variant (ad_71)",
+          "second variant (ad_188 / alternative copy showing correct parlour name first)"
+        ],
+        "varied": [
+          "parlour name positioning and language/copy"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "creative media"
+        ],
+        "decision_rule": "Switch to the second variant if it reduces location errors and invalid campaign code rates while maintaining a lower cost per outcome."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_333",
+        "detail": "Client budget of $150 and campaign parameters."
+      },
+      {
+        "source_id": "ad-limit_550",
+        "detail": "Active ad limit max spend $85 for ad_72 on scope_1413."
+      },
+      {
+        "source_id": "ad-limit_551",
+        "detail": "Active ad limit max spend $65 for ad_71 on scope_1414."
+      }
+    ],
+    "rationale": "With $150 remaining in the budget, the full amount is allocated across the active limits for ad_72 ($85) and ad_71 ($65), fully utilizing the available budget. Both placements meet their respective secondary limits for invalid campaign code rates. To address whether showing the correct parlour name first reduces location errors for the second variant (awaiting approval), a controlled comparison is proposed holding audience and media fixed."
+  }
+}

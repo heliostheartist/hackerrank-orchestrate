@@ -1,0 +1,125 @@
+{
+  "case_id": "case_497",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-08",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:11:58.717528+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_497"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_497"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_497"
+      }
+    }
+  ],
+  "valid_source_ids_count": 127,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 19634,
+      "candidates_tokens": 779,
+      "thoughts_tokens": 0,
+      "output_tokens": 779,
+      "total_tokens": 20413,
+      "latency_ms": 3800
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_613'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_581"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_581"
+        },
+        "spend_usd": 680.48,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_116",
+        "element": "video opening",
+        "proposed_change": "Incorporate the high-performing prompt-typing scene from the end of the video (00:01–00:05.7) earlier in the creative.",
+        "reference": "00:01–00:05.7",
+        "source_id": "video-segment_272",
+        "reason": "This segment demonstrated a high CTA click rate (1.33 per 100 starts) compared to other segments in the same ad."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_613",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Adding an opening line and a 'Learn More' CTA significantly improved CPO from 10.17 USD to 4.48 USD while maintaining the verification failure rate limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_497",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "video-segment_272",
+        "detail": "High CTA click rate segment for ad_116."
+      }
+    ],
+    "rationale": "Ad 113 is the most efficient fundable ad in the eligible Northeast scope (scope_581) with a CPO of 4.48 USD, meeting the secondary verification failure rate limit of 10%. The budget of 145 USD is fully allocated to this ad to maximize outcomes."
+  }
+}

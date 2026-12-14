@@ -1,0 +1,152 @@
+{
+  "case_id": "case_160",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-13",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:58:05.210006+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_160"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_160"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_160"
+      }
+    }
+  ],
+  "valid_source_ids_count": 140,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 21937,
+      "candidates_tokens": 918,
+      "thoughts_tokens": 0,
+      "output_tokens": 918,
+      "total_tokens": 22855,
+      "latency_ms": 3737
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 22774,
+      "candidates_tokens": 894,
+      "thoughts_tokens": 0,
+      "output_tokens": 894,
+      "total_tokens": 23668,
+      "latency_ms": 2484
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "creative_recommendations_json[0].source_id 'media/lindt/christmas-gifts-delivered-1155160400293009.jpg' is not a valid ID at as_of.",
+    "evidence_refs_json[1].source_id 'cadbury.md' does not exist or is not visible at as_of=2026-12-13."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1144"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1144"
+        },
+        "spend_usd": 1135.4,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.11,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "visual composition",
+        "proposed_change": "Incorporate a clear 'delivered to your door' value proposition similar to the Lindt peer ad.",
+        "reference": "Lindt Christmas ad visual analysis",
+        "source_id": "ad_20",
+        "reason": "The Lindt peer ad effectively communicates the convenience of home delivery, which could improve conversion for the Cadbury Secret Santa gift claim."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Treatment (ad_148) significantly outperformed control (ad_21) with a CPO of 3.37 USD vs 7.67 USD."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current ad_21",
+          "new creative with delivery messaging"
+        ],
+        "varied": [
+          "copy/value proposition"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if the new creative achieves a CPO below 8.11 USD while maintaining a rejected claim rate under 8%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2050",
+        "detail": "Reference extract for peer Lindt ad performance."
+      },
+      {
+        "source_id": "case_160",
+        "detail": "Campaign success criteria and budget rules."
+      }
+    ],
+    "rationale": "The current budget is fully allocated to ad_21 in Greater London, which is performing within the secondary metric limit. While Lindt's ad does not provide a direct CPO target due to different objectives, its focus on 'delivered to your door' is a strong creative benchmark for the next test. Future spend should prioritize the treatment identified in ab-test_134 (ad_148) if inventory allows, as it demonstrated superior efficiency."
+  }
+}

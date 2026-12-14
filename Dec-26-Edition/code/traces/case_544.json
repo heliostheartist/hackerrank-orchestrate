@@ -1,0 +1,127 @@
+{
+  "case_id": "case_544",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:15:34.842536+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_544"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_544"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_544"
+      }
+    }
+  ],
+  "valid_source_ids_count": 91,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16079,
+      "candidates_tokens": 763,
+      "thoughts_tokens": 0,
+      "output_tokens": 763,
+      "total_tokens": 16842,
+      "latency_ms": 3725
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_117', 'scope_1006'), 75.0), (('ad_118', 'scope_1007'), 75.0)] vs baseline=[(('ad_117', 'scope_1006'), 150.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1006"
+        },
+        "allocation_usd": 75.0
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1007"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1006"
+        },
+        "spend_usd": 689.5,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.69,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_1007"
+        },
+        "spend_usd": 689.5,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_419",
+        "detail": "Active limit for scope_1006 (California) allows up to 150 USD."
+      },
+      {
+        "source_id": "ad-limit_421",
+        "detail": "Active limit for scope_1007 (Florida) allows up to 75 USD."
+      }
+    ],
+    "rationale": "The budget of 150 USD is allocated to maximize outcomes across eligible scopes. We fully utilize the 75 USD capacity in Florida (scope_1007) and allocate the remaining 75 USD to California (scope_1006), which has a lower cost per outcome and sufficient capacity."
+  }
+}

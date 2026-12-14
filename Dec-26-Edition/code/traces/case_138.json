@@ -1,0 +1,143 @@
+{
+  "case_id": "case_138",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:57:01.608121+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_138"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_138"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_138"
+      }
+    }
+  ],
+  "valid_source_ids_count": 140,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 22082,
+      "candidates_tokens": 948,
+      "thoughts_tokens": 0,
+      "output_tokens": 948,
+      "total_tokens": 23030,
+      "latency_ms": 3281
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "allocation_usd": 58.0
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_296"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 46,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_295"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 24,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_296"
+        },
+        "spend_usd": 112.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.22,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current booth cut",
+          "new London overlay"
+        ],
+        "varied": [
+          "creative overlay"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer"
+        ],
+        "decision_rule": "The London video experiment (new overlay) can be priced at $23 per arm. With a start date of 2026-12-10, full delivery (1 day) and review (2 days) means the experiment will settle on 2026-12-13, which meets the deadline."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_22",
+        "detail": "London talent clearance for new overlay begins 2026-12-10; media cost $23/arm."
+      },
+      {
+        "source_id": "case_138",
+        "detail": "Promotion closes 2026-12-20; decision deadline 2026-12-11."
+      }
+    ],
+    "rationale": "The baseline allocation is maintained for the supported London and West Midlands rollouts as they pass secondary metrics. The London video experiment is priced at $23 per arm; starting on 2026-12-10, it will settle on 2026-12-13, which is acceptable given the campaign closes on 2026-12-20."
+  }
+}

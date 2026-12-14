@@ -1,0 +1,122 @@
+{
+  "case_id": "case_244",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:00:53.850154+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_244"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_244"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_244"
+      }
+    }
+  ],
+  "valid_source_ids_count": 54,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10534,
+      "candidates_tokens": 784,
+      "thoughts_tokens": 0,
+      "output_tokens": 784,
+      "total_tokens": 11318,
+      "latency_ms": 5525
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_244'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_150",
+        "scope": {
+          "scope_id": "scope_146"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_150",
+        "scope": {
+          "scope_id": "scope_146"
+        },
+        "spend_usd": 484.32,
+        "qualifying_outcomes": 156,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 6.84,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_150",
+        "element": "CTA and opening line",
+        "proposed_change": "Use 'Learn More' CTA and the opening line 'Find out who owns each API before your next platform review.'",
+        "reference": "N/A",
+        "source_id": "ab-test_244",
+        "reason": "This combination significantly outperformed the control (ad_24) in cost per outcome (3.10 USD vs 6.73 USD) while maintaining a safe failed delivery rate."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_244",
+        "arms": [
+          "ad_24",
+          "ad_150"
+        ],
+        "varied": [
+          "opening line",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "body copy"
+        ],
+        "finding": "The treatment (ad_150) achieved a lower CPO of 3.10 USD compared to the control (ad_24) at 6.73 USD, with both passing the secondary delivery failure limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_244",
+        "detail": "Performance comparison between ad_24 and ad_150 in scope_146."
+      }
+    ],
+    "rationale": "The account team can claim that updating the ad opening line to focus on API ownership and changing the CTA to 'Learn More' (as seen in ad_150) significantly improved performance. This creative strategy should be repeated across other US-based platform engineering audiences, as it demonstrated a superior cost per outcome of 3.10 USD compared to the control's 6.73 USD while remaining well within the 8% failed delivery limit."
+  }
+}

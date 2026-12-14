@@ -1,0 +1,173 @@
+{
+  "case_id": "case_552",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-16",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:16:11.965458+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_552"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_552"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_552"
+      }
+    }
+  ],
+  "valid_source_ids_count": 44,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8995,
+      "candidates_tokens": 1158,
+      "thoughts_tokens": 0,
+      "output_tokens": 1158,
+      "total_tokens": 10153,
+      "latency_ms": 4049
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_486', 'ab-test_501'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1013"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1014"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 35,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1013"
+        },
+        "spend_usd": 1118.74,
+        "qualifying_outcomes": 210,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1014"
+        },
+        "spend_usd": 1188.6,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 1.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_164",
+        "element": "ad copy",
+        "proposed_change": "Use the copy from ad_164 in place of ad_63/ad_64 based on A/B test results.",
+        "reference": "ab-test_501",
+        "source_id": "ab-test_501",
+        "reason": "A/B test 501 demonstrated that adding the specific opening line used in ad_164 significantly improved CPO compared to the control (ad_63)."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_486",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Arm B (ad_165) outperformed Arm A (ad_63) with a CPO of 3.25 vs 6.75."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_501",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Arm B (ad_164) outperformed Arm A (ad_63) with a CPO of 3.19 vs 6.63."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_552",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_501",
+        "detail": "Performance comparison between ad_63 and ad_164."
+      }
+    ],
+    "rationale": "Allocations follow the baseline greedy strategy for confirmed eligible placements. While ad_164 and ad_165 showed superior performance in A/B tests, the current budget is allocated to the highest-performing available variants within the specified scope limits."
+  }
+}

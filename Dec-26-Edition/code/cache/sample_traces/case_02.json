@@ -1,0 +1,121 @@
+{
+  "case_id": "case_02",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-17",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:51:31.069656+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_02"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_02"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_02"
+      }
+    }
+  ],
+  "valid_source_ids_count": 110,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16680,
+      "candidates_tokens": 701,
+      "thoughts_tokens": 0,
+      "output_tokens": 701,
+      "total_tokens": 17381,
+      "latency_ms": 2258
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_54"
+        },
+        "allocation_usd": 77.0
+      },
+      {
+        "ad_variant_id": "ad_04",
+        "scope": {
+          "scope_id": "scope_40"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 17,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_54"
+        },
+        "spend_usd": 52.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.74,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_request_rejection_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_04",
+        "scope": {
+          "scope_id": "scope_40"
+        },
+        "spend_usd": 75.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_request_rejection_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_02",
+        "detail": "Campaign brief, client scopes, and budget rules for IKEA wall-anchoring kit requests."
+      }
+    ],
+    "rationale": "Allocated the available $171 budget across confirmed eligible placements in New York City (scope_54) and Chicago (scope_40) that met secondary rejection rate limits. Relying solely on city names is misleading because ineligible age bands or unverified deliveries (such as scope_35 in Chicago) can distort performance metrics. Each kit request is counted strictly once after fulfillment confirmation."
+  }
+}

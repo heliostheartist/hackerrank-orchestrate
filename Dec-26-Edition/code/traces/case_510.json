@@ -1,0 +1,115 @@
+{
+  "case_id": "case_510",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:12:47.996261+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_510"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_510"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_510"
+      }
+    }
+  ],
+  "valid_source_ids_count": 50,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7494,
+      "candidates_tokens": 641,
+      "thoughts_tokens": 0,
+      "output_tokens": 641,
+      "total_tokens": 8135,
+      "latency_ms": 2481
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_590"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_590"
+        },
+        "spend_usd": 272.1,
+        "qualifying_outcomes": 45,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.05,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_565",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy"
+        ],
+        "held_fixed": [
+          "offer",
+          "CTA",
+          "media",
+          "market",
+          "channel"
+        ],
+        "finding": "Ad 184 (arm_02) outperformed Ad 131 (arm_01) with a lower CPO (5.6 vs 11.2) while maintaining a similar failure rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_510",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "outcome-report_2537",
+        "detail": "Performance data for ad_132 in scope_590."
+      }
+    ],
+    "rationale": "Ad 132 is the only eligible ad variant in scope 590 that meets the secondary failure rate limit of 10%. Ad 131 failed the secondary limit (11%) in this scope. Therefore, the full $120 budget is allocated to ad 132."
+  }
+}

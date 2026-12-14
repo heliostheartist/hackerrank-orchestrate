@@ -1,0 +1,148 @@
+{
+  "case_id": "case_165",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:58:09.897367+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_165"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_165"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_165"
+      }
+    }
+  ],
+  "valid_source_ids_count": 42,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 9680,
+      "candidates_tokens": 904,
+      "thoughts_tokens": 0,
+      "output_tokens": 904,
+      "total_tokens": 10584,
+      "latency_ms": 2572
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1388"
+        },
+        "allocation_usd": 72.0
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1389"
+        },
+        "allocation_usd": 53.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_1388"
+        },
+        "spend_usd": 438.06,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_136",
+        "scope": {
+          "scope_id": "scope_1389"
+        },
+        "spend_usd": 438.06,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current ad",
+          "ad showing passing test result before demo"
+        ],
+        "varied": [
+          "visual content"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if CPO drops and secondary rate stays within limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_165",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ad-limit_502",
+        "detail": "Current signed spend clearance for ad_135."
+      },
+      {
+        "source_id": "ad-limit_503",
+        "detail": "Current signed spend clearance for ad_136."
+      }
+    ],
+    "rationale": "The remaining $125 budget is fully allocated to the current high-performing ads (ad_135 and ad_136) based on their respective signed spend clearances of $72 and $53. A future A/B test comparing the current creative against a variant showing a passing test result is proposed to address the client's draft creative question."
+  }
+}

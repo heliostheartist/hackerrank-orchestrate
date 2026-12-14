@@ -1,0 +1,152 @@
+{
+  "case_id": "case_91",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:31:11.502961+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_91"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_91"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_91"
+      }
+    }
+  ],
+  "valid_source_ids_count": 43,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7422,
+      "candidates_tokens": 958,
+      "thoughts_tokens": 0,
+      "output_tokens": 958,
+      "total_tokens": 8380,
+      "latency_ms": 4572
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_313"
+        },
+        "allocation_usd": 83.0
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_314"
+        },
+        "allocation_usd": 64.0
+      }
+    ],
+    "unallocated_budget_usd": 27,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_313"
+        },
+        "spend_usd": 109.0,
+        "qualifying_outcomes": 26,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.43,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_314"
+        },
+        "spend_usd": 109.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_162",
+        "element": "ad copy",
+        "proposed_change": "Use the 'Open the preview and check both publishing destinations' opening line.",
+        "reference": null,
+        "source_id": "ab-test_47",
+        "reason": "Historical A/B tests show this opening line significantly improves CPO compared to the control."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_58",
+          "ad_162"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch to ad_162 if CPO drops and the two-channel publication failure rate remains <= 12%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_91",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_47",
+        "detail": "Evidence for ad copy improvement."
+      }
+    ],
+    "rationale": "Allocated budget to the highest-performing eligible placements in US Eastern and US Pacific. The remaining $27 is sufficient to fund a $24/arm text-only A/B test in US Eastern, comparing the current control (ad_58) against the proven copy variant (ad_162) to optimize the workspace prompt."
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "case_id": "case_495",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:11:56.432947+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_495"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_495"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_495"
+      }
+    }
+  ],
+  "valid_source_ids_count": 19,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 5887,
+      "candidates_tokens": 920,
+      "thoughts_tokens": 0,
+      "output_tokens": 920,
+      "total_tokens": 6807,
+      "latency_ms": 6109
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1433"
+        },
+        "allocation_usd": 70.0
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1434"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1433"
+        },
+        "spend_usd": 546.0,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1434"
+        },
+        "spend_usd": 546.0,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current copy",
+          "draft-to-publish step first"
+        ],
+        "varied": [
+          "copy structure"
+        ],
+        "held_fixed": [
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Test the draft-to-publish step order against the current benefit-led copy to see if it improves conversion efficiency while maintaining the secondary failure rate limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_495",
+        "detail": "Budget constraints and campaign objectives."
+      },
+      {
+        "source_id": "ad-limit_590",
+        "detail": "Effective cap for ad_131."
+      },
+      {
+        "source_id": "ad-limit_591",
+        "detail": "Effective cap for ad_132."
+      }
+    ],
+    "rationale": "The $120 budget is fully allocated to the two active placements based on their current effective caps ($70 for ad_131 and $50 for ad_132). Both ads are performing within the secondary failure rate limit of 10%. A comparison is proposed to test the draft-to-publish copy structure against the current benefit-led copy to address the client's draft creative question."
+  }
+}

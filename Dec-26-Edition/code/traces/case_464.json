@@ -1,0 +1,115 @@
+{
+  "case_id": "case_464",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:09:43.877261+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_464"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_464"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_464"
+      }
+    }
+  ],
+  "valid_source_ids_count": 67,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11569,
+      "candidates_tokens": 669,
+      "thoughts_tokens": 0,
+      "output_tokens": 669,
+      "total_tokens": 12238,
+      "latency_ms": 2361
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_943"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_943"
+        },
+        "spend_usd": 388.4,
+        "qualifying_outcomes": 92,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 92,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_550",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "offer",
+          "CTA"
+        ],
+        "finding": "Adding 'Check holiday pickup availability' to the ad copy (ad_145) significantly increased outcomes (154 vs 91) compared to the control (ad_09) while maintaining a safe late fulfillment rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_464",
+        "detail": "Budget and success criteria for net fulfilled Apple units."
+      },
+      {
+        "source_id": "ab-test_550",
+        "detail": "Evidence that adding pickup availability copy improves performance."
+      }
+    ],
+    "rationale": "The most efficient delivery for net fulfilled units is within scope_943 (Twin Cities desktop). While ad_145 (the treatment from the A/B test) showed superior performance, it is not currently active in the eligible scope_943. Therefore, the budget is allocated to the highest-performing eligible ad (ad_11) in that scope. The breakdown by region and device is critical as only Twin Cities desktop is currently eligible for spend."
+  }
+}

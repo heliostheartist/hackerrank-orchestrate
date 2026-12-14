@@ -1,0 +1,226 @@
+{
+  "case_id": "case_16",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:52:31.715845+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_16"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_16"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_16"
+      }
+    }
+  ],
+  "valid_source_ids_count": 123,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 19961,
+      "candidates_tokens": 1324,
+      "thoughts_tokens": 0,
+      "output_tokens": 1324,
+      "total_tokens": 21285,
+      "latency_ms": 3510
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "json_format_followup",
+      "prompt_tokens": 21118,
+      "candidates_tokens": 1324,
+      "thoughts_tokens": 0,
+      "output_tokens": 1324,
+      "total_tokens": 22442,
+      "latency_ms": 3466
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 21276,
+      "candidates_tokens": 1284,
+      "thoughts_tokens": 0,
+      "output_tokens": 1284,
+      "total_tokens": 22560,
+      "latency_ms": 3105
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "Missing required field 'allocations_json'.",
+    "Missing required field 'unallocated_budget_usd'.",
+    "Missing required field 'decision_metrics_json'.",
+    "Missing required field 'creative_recommendations_json'.",
+    "Missing required field 'comparisons_json'.",
+    "Missing required field 'evidence_refs_json'.",
+    "Missing required field 'rationale'.",
+    "allocations_json must be a JSON array.",
+    "unallocated_budget_usd must be numeric.",
+    "decision_metrics_json must be a JSON array.",
+    "creative_recommendations_json must be a JSON array.",
+    "comparisons_json must be a JSON array.",
+    "evidence_refs_json must be a non-empty JSON array.",
+    "rationale must be a non-empty string."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_69",
+        "scope": {
+          "scope_id": "scope_93"
+        },
+        "allocation_usd": 30.0
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_121"
+        },
+        "allocation_usd": 89.0
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_93"
+        },
+        "allocation_usd": 45.0
+      }
+    ],
+    "unallocated_budget_usd": 36,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_69",
+        "scope": {
+          "scope_id": "scope_93"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "multipack_stock_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_121"
+        },
+        "spend_usd": 82.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "multipack_stock_cancellation_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_70",
+        "scope": {
+          "scope_id": "scope_93"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 11,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "multipack_stock_cancellation_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_166",
+        "element": "ad copy",
+        "proposed_change": "Add the opening caption line about participating retailers.",
+        "reference": "ab-test_415",
+        "source_id": "ab-test_415",
+        "reason": "Significantly lowers cost per outcome compared to baseline copy."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_415",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm 2 (ad_166) achieved a lower cost per outcome than the control arm_01 / ad_67."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_93",
+        "detail": "Greater London eligible mobile iOS placement for ad_69 and ad_70."
+      },
+      {
+        "source_id": "scope_121",
+        "detail": "West Midlands eligible mobile Android placement for ad_70."
+      },
+      {
+        "source_id": "ad-limit_05",
+        "detail": "Stock capacity limit supports up to $30 of additional spend for ad_69 in scope_93."
+      }
+    ],
+    "rationale": "Allocations adhere strictly to eligible placements meeting the secondary cancellation rate limit and respect active ad limits such as the $30 capacity cap for ad_69 in Greater London. The remaining budget is unallocated according to baseline greedy suggestions."
+  }
+}

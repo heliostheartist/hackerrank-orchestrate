@@ -1,0 +1,126 @@
+{
+  "case_id": "case_85",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-17",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:55:23.715358+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_85"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_85"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_85"
+      }
+    }
+  ],
+  "valid_source_ids_count": 31,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7514,
+      "candidates_tokens": 654,
+      "thoughts_tokens": 0,
+      "output_tokens": 654,
+      "total_tokens": 8168,
+      "latency_ms": 2075
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 8025,
+      "candidates_tokens": 599,
+      "thoughts_tokens": 0,
+      "output_tokens": 599,
+      "total_tokens": 8624,
+      "latency_ms": 1990
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "allocations_json[0] funds ('ad_174', 'scope_213') with secondary status='pending', meets_limit=None."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_213"
+        },
+        "spend_usd": 476.84,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 9.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_85",
+        "arms": [
+          "ad_97",
+          "ad_174"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Ad 174 showed lower CPO but has a pending secondary metric. Ad 97 is the only variant with confirmed secondary metric compliance."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_85",
+        "detail": "A/B test results for Colorado."
+      },
+      {
+        "source_id": "scope_213",
+        "detail": "Eligible scope for Colorado."
+      }
+    ],
+    "rationale": "Ad 174 cannot be funded because its secondary metric status is 'pending' and 'meets_limit' is null. Ad 97 is the only variant in the Colorado scope with confirmed secondary metric compliance, so it is allocated the remaining budget."
+  }
+}

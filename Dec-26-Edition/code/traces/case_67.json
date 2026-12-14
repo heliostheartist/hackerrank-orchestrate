@@ -1,0 +1,125 @@
+{
+  "case_id": "case_67",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:54:33.484448+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_67"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_67"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_67"
+      }
+    }
+  ],
+  "valid_source_ids_count": 40,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7863,
+      "candidates_tokens": 737,
+      "thoughts_tokens": 0,
+      "output_tokens": 737,
+      "total_tokens": 8600,
+      "latency_ms": 2360
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_123', 'scope_349'), 155.0)] vs baseline=[(('ad_124', 'scope_349'), 155.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_349"
+        },
+        "spend_usd": 958.08,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "net_value",
+          "value": 2401.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_182",
+        "element": "ad copy",
+        "proposed_change": "Adopt the 'Check availability... first' opening line used in ad_182.",
+        "reference": "ab-test_399",
+        "source_id": "ab-test_399",
+        "reason": "A/B testing confirms that adding this specific opening line significantly increases qualifying outcomes compared to the control (ad_123)."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_399",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "The treatment (ad_182) outperformed the control (ad_123) in qualifying outcomes while maintaining secondary metric compliance."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_67",
+        "detail": "Budget and objective constraints."
+      },
+      {
+        "source_id": "ab-test_399",
+        "detail": "Performance evidence for ad copy variation."
+      }
+    ],
+    "rationale": "The discrepancy between orders placed and final results is accounted for by returns. Ad_123 is selected for the $155 allocation because it is a proven performer in the target scope (New York) and aligns with the successful copy strategy identified in ab-test_399, which consistently drives higher qualifying outcomes than the control."
+  }
+}

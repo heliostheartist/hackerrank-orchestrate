@@ -1,0 +1,132 @@
+{
+  "case_id": "case_571",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:17:34.159135+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_571"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_571"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_571"
+      }
+    }
+  ],
+  "valid_source_ids_count": 141,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 22007,
+      "candidates_tokens": 812,
+      "thoughts_tokens": 0,
+      "output_tokens": 812,
+      "total_tokens": 22819,
+      "latency_ms": 3442
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_628"
+        },
+        "allocation_usd": 67.0
+      }
+    ],
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_628"
+        },
+        "spend_usd": 528.0,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Treatment (ad_148) significantly outperformed control (ad_21) with a CPO of 3.37 USD vs 7.67 USD."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_21",
+          "ad_148"
+        ],
+        "varied": [
+          "copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "decision_rule": "Follow-up test for ad_21 is not recommended as the current cohort has a settled count of zero outcomes, and previous tests (ab-test_134, ab-test_41) already demonstrate that the ad_148/ad_147 creative variations are superior."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_571",
+        "detail": "Campaign brief and budget constraints."
+      },
+      {
+        "source_id": "ab-test_134",
+        "detail": "Performance comparison between ad_21 and ad_148."
+      }
+    ],
+    "rationale": "We are committing the remaining active ad limit of 67 USD to ad_23, which is currently performing within secondary limits. A follow-up test for ad_21 is not recommended because the current cohort has zero confirmed outcomes and previous A/B tests have already established that the creative variations (ad_147/ad_148) are more efficient than the control (ad_21)."
+  }
+}

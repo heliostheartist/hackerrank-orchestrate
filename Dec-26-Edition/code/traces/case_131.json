@@ -1,0 +1,154 @@
+{
+  "case_id": "case_131",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:56:56.179346+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_131"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_131"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_131"
+      }
+    }
+  ],
+  "valid_source_ids_count": 55,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10150,
+      "candidates_tokens": 906,
+      "thoughts_tokens": 0,
+      "output_tokens": 906,
+      "total_tokens": 11056,
+      "latency_ms": 3159
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 10920,
+      "candidates_tokens": 916,
+      "thoughts_tokens": 0,
+      "output_tokens": 916,
+      "total_tokens": 11836,
+      "latency_ms": 2454
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "evidence_refs_json[0].source_id 'campaign_02' does not exist or is not visible at as_of=2026-12-20."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1125"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1125"
+        },
+        "spend_usd": 815.2,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 200.0,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.7,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_10",
+        "element": "offer",
+        "proposed_change": "Incorporate a clear, specific savings value (e.g., 'Save $X') into the ad copy.",
+        "reference": "media/best-buy/garmin-holiday-smartwatch-gift-2496253980905304.jpg",
+        "source_id": "ad_10",
+        "reason": "The Best Buy peer ad successfully uses a prominent 'Save $250' callout to drive engagement."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_550",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "offer",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding 'Check holiday pickup availability...' to the opening line significantly increased outcomes (154 vs 91) while maintaining a safe late fulfillment rate (5.36%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current copy",
+          "copy with explicit savings amount"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Test if adding a specific dollar-off amount (inspired by Best Buy) improves engagement and conversion without increasing late fulfillment rates."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_4245",
+        "detail": "Confirmed outcome data for ad_09 in scope_1125."
+      },
+      {
+        "source_id": "ab-test_550",
+        "detail": "Confirmed performance of the 'Check holiday pickup' copy variation."
+      }
+    ],
+    "rationale": "Ad 09 is the most efficient fundable asset in the eligible scope (Twin Cities). The Best Buy peer ad (ad_10) demonstrates the effectiveness of highlighting a specific savings amount, which is recommended for future testing. The 'Check holiday pickup' copy variation is confirmed to drive higher outcomes and should be prioritized."
+  }
+}

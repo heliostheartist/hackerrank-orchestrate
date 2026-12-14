@@ -1,0 +1,95 @@
+{
+  "case_id": "case_03",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-11",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:51:40.301424+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_03"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_03"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_03"
+      }
+    }
+  ],
+  "valid_source_ids_count": 104,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 15853,
+      "candidates_tokens": 535,
+      "thoughts_tokens": 0,
+      "output_tokens": 535,
+      "total_tokens": 16388,
+      "latency_ms": 2291
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_06",
+        "scope": {
+          "scope_id": "scope_76"
+        },
+        "allocation_usd": 73.0
+      }
+    ],
+    "unallocated_budget_usd": 112,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_06",
+        "scope": {
+          "scope_id": "scope_76"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 15,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_36",
+        "detail": "Ad 06 in Chicago scope_76 delivered 15 qualifying outcomes with a late gift fulfillment rate of 4.17% (meeting the 6.0% limit)."
+      },
+      {
+        "source_id": "scope_76",
+        "detail": "Chicago scope_76 is eligible and has a max spend limit of USD 73.0."
+      }
+    ],
+    "rationale": "Ad 06 in the Chicago scope (scope_76) is the only eligible placement that successfully met the secondary late gift fulfillment rate limit (4.17% <= 6.0%) and generated confirmed outcomes. Following the baseline greedy allocation, USD 73.0 is allocated to scope_76 from the total budget of USD 185.0, leaving USD 112.0 unallocated."
+  }
+}

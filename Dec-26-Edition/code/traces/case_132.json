@@ -1,0 +1,134 @@
+{
+  "case_id": "case_132",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:56:53.719403+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_132"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_132"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_132"
+      }
+    }
+  ],
+  "valid_source_ids_count": 54,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10131,
+      "candidates_tokens": 777,
+      "thoughts_tokens": 0,
+      "output_tokens": 777,
+      "total_tokens": 10908,
+      "latency_ms": 2374
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 10775,
+      "candidates_tokens": 693,
+      "thoughts_tokens": 0,
+      "output_tokens": 693,
+      "total_tokens": 11468,
+      "latency_ms": 2134
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "allocations_json[0] funds ('ad_145', 'scope_1127') which has no historical delivery by as_of=2026-12-18."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1127"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1127"
+        },
+        "spend_usd": 790.8,
+        "qualifying_outcomes": 170,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 170,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 4.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_145",
+        "element": "ad copy opening",
+        "proposed_change": "Lead the ad copy with holiday pickup availability.",
+        "reference": null,
+        "source_id": "case_132",
+        "reason": "Answers the campaign requirement to lead with holiday pickup availability while featuring the Apple Watch close-up visual."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_128",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "added opening line about holiday pickup availability"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label"
+        ],
+        "finding": "Arm 2 (ad_145) achieved higher qualifying outcomes than Arm 1 (ad_09)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_132",
+        "detail": "Campaign requirements and scope delivery limits."
+      }
+    ],
+    "rationale": "Ad_09 is funded for scope_1127 because it has confirmed historical delivery by the as_of cutoff of 2026-12-18 and meets all secondary limits. Ad_145 is kept visible with holiday pickup availability per the creative recommendation."
+  }
+}

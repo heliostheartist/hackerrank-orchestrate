@@ -1,0 +1,136 @@
+{
+  "case_id": "case_101",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:55:52.535274+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_101"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_101"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_101"
+      }
+    }
+  ],
+  "valid_source_ids_count": 61,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11856,
+      "candidates_tokens": 732,
+      "thoughts_tokens": 0,
+      "output_tokens": 732,
+      "total_tokens": 12588,
+      "latency_ms": 2368
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 12455,
+      "candidates_tokens": 747,
+      "thoughts_tokens": 0,
+      "output_tokens": 747,
+      "total_tokens": 13202,
+      "latency_ms": 3210
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "allocations_json[0] funds ('ad_176', 'scope_1113') which has no historical delivery by as_of=2026-07-24."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_32'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1113"
+        },
+        "spend_usd": 709.17,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "element": "visual composition",
+        "proposed_change": "Refresh to a single served cocoa-topped cup (Da Hong Pao).",
+        "reference": "ad-limit_653",
+        "source_id": "ad-limit_653",
+        "reason": "Store ops requires a single served cocoa-topped cup; matcha hero imagery is outside placement compliance."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_32",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "product image"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "caption"
+        ],
+        "finding": "Arm A (Da Hong Pao) outperformed Arm B (Matcha) in CPO (2.0 USD vs 3.0 USD) while maintaining low cancellation rates."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_653",
+        "detail": "Placement compliance requires a single served cocoa-topped cup; matcha hero imagery is excluded."
+      },
+      {
+        "source_id": "ab-test_32",
+        "detail": "Da Hong Pao imagery outperformed Matcha imagery in Los Angeles."
+      }
+    ],
+    "rationale": "Ad 101 is the only fundable, compliant ad variant with historical delivery. Per store ops, the refresh must transition to a single served cocoa-topped cup (Da Hong Pao), which is supported by the performance evidence in ab-test_32 showing Da Hong Pao imagery outperforms matcha."
+  }
+}

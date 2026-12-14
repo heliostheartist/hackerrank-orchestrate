@@ -1,0 +1,114 @@
+{
+  "case_id": "case_447",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:08:25.181183+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_447"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_447"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_447"
+      }
+    }
+  ],
+  "valid_source_ids_count": 77,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 12184,
+      "candidates_tokens": 630,
+      "thoughts_tokens": 0,
+      "output_tokens": 630,
+      "total_tokens": 12814,
+      "latency_ms": 6459
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_930"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_05",
+        "scope": {
+          "scope_id": "scope_930"
+        },
+        "spend_usd": 259.88,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 10.47,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_393",
+        "arms": [
+          "ad_01",
+          "ad_144"
+        ],
+        "varied": [
+          "copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Adding a model-check reminder to the opening copy and changing CTA to 'See Details' significantly improved CPO (3.57 vs 7.74) while maintaining eligibility rates."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_447",
+        "detail": "Campaign budget and eligibility rules."
+      },
+      {
+        "source_id": "delivery_1736",
+        "detail": "Performance data for ad_05 in scope_930."
+      }
+    ],
+    "rationale": "Scope 930 is the only eligible scope for the campaign. Ad 05 is the most efficient performer in this scope with a CPO of 3.09 USD, well within the secondary limit of 12%. The entire remaining budget of 120 USD is allocated to this ad variant."
+  }
+}

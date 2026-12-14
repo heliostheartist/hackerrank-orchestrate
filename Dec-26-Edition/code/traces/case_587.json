@@ -1,0 +1,138 @@
+{
+  "case_id": "case_587",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-11",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:18:48.630109+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_587"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_587"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_587"
+      }
+    }
+  ],
+  "valid_source_ids_count": 47,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7819,
+      "candidates_tokens": 899,
+      "thoughts_tokens": 0,
+      "output_tokens": 899,
+      "total_tokens": 8718,
+      "latency_ms": 4314
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1351"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1351"
+        },
+        "spend_usd": 338.94,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.77,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.42,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_438",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "media asset"
+        ],
+        "finding": "Adding an opening line and changing CTA to 'Learn More' (ad_163) significantly improved CPO (3.83 vs 8.30) while maintaining secondary metric limits."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_47",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Adding an opening line (ad_162) improved CPO (4.36 vs 9.44) compared to the control (ad_58) while maintaining secondary metric limits."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2335",
+        "detail": "Reference extract for campaign performance review."
+      },
+      {
+        "source_id": "ab-test_438",
+        "detail": "Benchmark showing effectiveness of adding an opening line and updating CTA."
+      },
+      {
+        "source_id": "ab-test_47",
+        "detail": "Benchmark showing effectiveness of adding an opening line."
+      }
+    ],
+    "rationale": "Past A/B tests (ab-test_438, ab-test_47) provide a strong benchmark: adding an opening line to the ad copy consistently improves performance. While ad_58 is currently the most efficient performer in the eligible scope (scope_1351) with a CPO of 3.77, the historical data suggests that updating the copy to include an opening line (as seen in ad_162/ad_163) is a proven strategy for this client. I have allocated the full budget to scope_1351, as it is the only eligible scope."
+  }
+}

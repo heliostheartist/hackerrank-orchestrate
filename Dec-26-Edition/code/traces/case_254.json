@@ -1,0 +1,114 @@
+{
+  "case_id": "case_254",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:01:13.395165+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_254"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_254"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_254"
+      }
+    }
+  ],
+  "valid_source_ids_count": 28,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8308,
+      "candidates_tokens": 653,
+      "thoughts_tokens": 0,
+      "output_tokens": 653,
+      "total_tokens": 8961,
+      "latency_ms": 2070
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_454"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_454"
+        },
+        "spend_usd": 81.74,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.11,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_251",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Arm B (ad_183) outperformed the control (ad_127) with a lower CPO (3.70 USD vs 6.09 USD) while maintaining a similar substitution rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_254",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ad-limit_97",
+        "detail": "Active ad limit for ad_128."
+      }
+    ],
+    "rationale": "We are allocating the remaining $80 to ad_128, which is the only fundable ad variant currently meeting the secondary substitution rate limit and having confirmed outcomes above the required threshold of 11. Ad_127 is excluded as it is not fundable at the cutoff. The remaining $80 of the $160 request is unallocated due to the lack of other eligible, fundable ad variants."
+  }
+}

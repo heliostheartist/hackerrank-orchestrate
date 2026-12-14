@@ -1,0 +1,143 @@
+{
+  "case_id": "case_325",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-23",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:03:45.341279+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_325"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_325"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_325"
+      }
+    }
+  ],
+  "valid_source_ids_count": 46,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8474,
+      "candidates_tokens": 919,
+      "thoughts_tokens": 0,
+      "output_tokens": 919,
+      "total_tokens": 9393,
+      "latency_ms": 2625
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_424', 'ab-test_77'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1238"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1238"
+        },
+        "spend_usd": 291.36,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_157",
+        "element": "ad copy",
+        "proposed_change": "Adopt the 'Start here if you are planning AI factory infrastructure' opening line.",
+        "reference": "ab-test_424",
+        "source_id": "ab-test_424",
+        "reason": "Historical A/B testing (ab-test_424) showed this opening line significantly improved CPO (5.04 USD vs 10.47 USD) compared to the control."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_424",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Adding 'Start here if you are planning AI factory infrastructure' reduced CPO from 10.47 USD to 5.04 USD while maintaining secondary metric compliance."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_77",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Combined change of opening line and CTA ('See Details') reduced CPO from 9.23 USD to 4.45 USD."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_424",
+        "detail": "Historical performance benchmark for ad copy optimization."
+      },
+      {
+        "source_id": "ab-test_77",
+        "detail": "Historical performance benchmark for CTA and copy optimization."
+      }
+    ],
+    "rationale": "Past campaign reports provide a strong benchmark: adding a direct 'Start here' opening line and using a 'See Details' CTA consistently lowers CPO. Ad 46 is the most efficient currently eligible ad in the Northeast scope (CPO 4.86 USD) and is allocated the full remaining budget. Ad 47 is also eligible but less efficient (CPO 6.07 USD)."
+  }
+}

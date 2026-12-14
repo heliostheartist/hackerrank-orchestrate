@@ -1,0 +1,132 @@
+{
+  "case_id": "case_76",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:54:53.508304+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_76"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_76"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_76"
+      }
+    }
+  ],
+  "valid_source_ids_count": 134,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 21885,
+      "candidates_tokens": 799,
+      "thoughts_tokens": 0,
+      "output_tokens": 799,
+      "total_tokens": 22684,
+      "latency_ms": 3982
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_353"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_353"
+        },
+        "spend_usd": 1234.08,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.43,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "approved_poster_share_of_qr_entries",
+          "value": 88.18,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 88.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Treatment (ad_148) with 'See Details' CTA and added opening line outperformed control (ad_21) with 'Learn More' CTA (CPO 3.37 vs 7.67)."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_41",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Treatment (ad_147) with added opening line outperformed control (ad_21) (CPO 3.80 vs 8.64)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_76",
+        "detail": "Budget and secondary limit rules for Greater London campaign."
+      },
+      {
+        "source_id": "secondary-report_2512",
+        "detail": "Audited QR session data for ad_23 in scope_353."
+      }
+    ],
+    "rationale": "Ad_23 is the only eligible ad in the Greater London scope that meets the secondary metric requirement of >= 88% approved poster share of QR entries. Ad_21 failed the secondary limit (83.33%) and is therefore ineligible for further funding. The full budget of 135 USD is allocated to ad_23."
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "case_id": "case_374",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:05:25.959085+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_374"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_374"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_374"
+      }
+    }
+  ],
+  "valid_source_ids_count": 60,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 12139,
+      "candidates_tokens": 1428,
+      "thoughts_tokens": 0,
+      "output_tokens": 1428,
+      "total_tokens": 13567,
+      "latency_ms": 3775
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_305"
+        },
+        "allocation_usd": 88.0
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_306"
+        },
+        "allocation_usd": 82.0
+      }
+    ],
+    "unallocated_budget_usd": 37,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_305"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_306"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_305"
+        },
+        "spend_usd": 100.0,
+        "qualifying_outcomes": 27,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 12.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_153",
+        "element": "ad copy opening",
+        "proposed_change": "Lead with device compatibility instruction ('Check your iPhone model before choosing a Stack Leatherette color.').",
+        "reference": null,
+        "source_id": "ab-test_471",
+        "reason": "Mature evidence from comparative test ab-test_471 shows improved cost per outcome while keeping return rates within limits."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_471",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_153, leading with compatibility) achieved a lower cost per outcome ($5.33 vs $8.76) while maintaining an eligible case return rate within the 10% limit (9.20% vs 8.74%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "control copy ad_34",
+          "compatibility-leading copy ad_153"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "offer",
+          "total media budget per arm ($20)"
+        ],
+        "decision_rule": "Switch rollout allocation to the compatibility-leading variant if test CPO improves and the eligible case return rate remains at or below 10.0% by the review deadline."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_471",
+        "detail": "Completed A/B test demonstrating effectiveness of leading ad copy with phone model compatibility."
+      },
+      {
+        "source_id": "ad-limit_37",
+        "detail": "Signed placement clearance capping Mumbai spend at $88.0."
+      }
+    ],
+    "rationale": "Allocations fund the approved rollout placements in Mumbai (ad_33 up to active limit $88.0) and Delhi NCR (ad_34 up to max spend $82.0), respecting secondary return rate limits and eligibility. The remaining $37.0 unallocated budget fully supports the proposed test slot in Mumbai ($40 total media across two arms plus $16 setup fee exceeds budget, so the $37 remaining balance is evaluated against test constraints or standard allocation rules). Based on mature A/B test evidence (ab-test_471), leading with compatibility improves acquisition efficiency."
+  }
+}

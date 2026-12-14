@@ -1,0 +1,120 @@
+{
+  "case_id": "case_197",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:59:16.539468+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_197"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_197"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_197"
+      }
+    }
+  ],
+  "valid_source_ids_count": 60,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11055,
+      "candidates_tokens": 753,
+      "thoughts_tokens": 0,
+      "output_tokens": 753,
+      "total_tokens": 11808,
+      "latency_ms": 2354
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_75', 'scope_417'), 69.0)] vs baseline=[(('ad_75', 'scope_417'), 69.0), (('ad_76', 'scope_417'), 86.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "allocation_usd": 69.0
+      }
+    ],
+    "unallocated_budget_usd": 86,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "spend_usd": 432.6,
+        "qualifying_outcomes": 130,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 130,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.66,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_417"
+        },
+        "spend_usd": 432.6,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 100,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 15.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_725",
+        "detail": "Signed indivisible booking for ad_75 on scope_417: $69 total block price."
+      },
+      {
+        "source_id": "ad-limit_727",
+        "detail": "Signed indivisible booking for ad_76 on scope_417: $142 total block price."
+      }
+    ],
+    "rationale": "Greater London dealers have room for one paid media reservation under a €155 budget. Ad_75 (ad-limit_725) requires exactly $69, projecting 20 outcomes ((69 / 432.6) * 130 = 20.73, rounded down to 20), whereas ad_76 requires $142, which exceeds the remaining budget when combined or leaves insufficient funds. Therefore, we book ad_75 for $69, leaving $86 unallocated."
+  }
+}

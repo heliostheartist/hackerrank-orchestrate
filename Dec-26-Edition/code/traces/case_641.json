@@ -1,0 +1,115 @@
+{
+  "case_id": "case_641",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:22:56.801094+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_641"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_641"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_641"
+      }
+    }
+  ],
+  "valid_source_ids_count": 101,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16710,
+      "candidates_tokens": 670,
+      "thoughts_tokens": 0,
+      "output_tokens": 670,
+      "total_tokens": 17380,
+      "latency_ms": 4082
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_190",
+        "scope": {
+          "scope_id": "scope_1460"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_190",
+        "scope": {
+          "scope_id": "scope_1460"
+        },
+        "spend_usd": 723.84,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_641",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "language",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "offer"
+        ],
+        "finding": "The Telugu version with 'Learn More' CTA (ad_190) significantly outperformed the English version with 'Shop Now' CTA (ad_85) in Hyderabad, achieving a CPO of 3.23 USD vs 6.46 USD while maintaining a delivery failure rate below the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_641",
+        "detail": "Comparison of Telugu vs English ad copy and CTA in Hyderabad."
+      },
+      {
+        "source_id": "case_641",
+        "detail": "Budget and secondary limit rules."
+      }
+    ],
+    "rationale": "The Telugu-language ad (ad_190) demonstrated superior efficiency in Hyderabad compared to the English control (ad_85), with a CPO of 3.23 USD. Given the campaign objective and the successful performance of the Telugu creative within the secondary metric limit, the remaining budget is allocated to ad_190."
+  }
+}

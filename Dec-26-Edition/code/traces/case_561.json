@@ -1,0 +1,122 @@
+{
+  "case_id": "case_561",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:17:17.731280+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_561"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_561"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_561"
+      }
+    }
+  ],
+  "valid_source_ids_count": 83,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13868,
+      "candidates_tokens": 632,
+      "thoughts_tokens": 0,
+      "output_tokens": 632,
+      "total_tokens": 14500,
+      "latency_ms": 3324
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 14357,
+      "candidates_tokens": 607,
+      "thoughts_tokens": 0,
+      "output_tokens": 607,
+      "total_tokens": 14964,
+      "latency_ms": 5415
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "allocations_json[0] funds ('ad_166', 'scope_187') with secondary status='pending', meets_limit=None."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_187"
+        },
+        "spend_usd": 641.41,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 7.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_561",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "The treatment (ad_166) showed lower CPO (3.98 USD) than the control (ad_67, 6.54 USD), but the treatment's secondary metric is pending. The control (ad_67) is the only variant with confirmed secondary metric compliance."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_561",
+        "detail": "A/B test results for ad_67 vs ad_166 in Greater London."
+      }
+    ],
+    "rationale": "Per the decision rules, I cannot fund ads with pending secondary metrics. Therefore, I have allocated the budget to the control ad_67, which has confirmed performance and meets the secondary limit of 8.0%."
+  }
+}

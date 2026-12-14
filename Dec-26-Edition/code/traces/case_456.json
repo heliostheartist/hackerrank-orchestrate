@@ -1,0 +1,143 @@
+{
+  "case_id": "case_456",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:09:09.976519+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_456"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_456"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_456"
+      }
+    }
+  ],
+  "valid_source_ids_count": 112,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 19447,
+      "candidates_tokens": 945,
+      "thoughts_tokens": 0,
+      "output_tokens": 945,
+      "total_tokens": 20392,
+      "latency_ms": 5259
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_195",
+        "scope": {
+          "scope_id": "scope_1303"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_195",
+        "scope": {
+          "scope_id": "scope_1303"
+        },
+        "spend_usd": 775.44,
+        "qualifying_outcomes": 93,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 6.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_195",
+        "element": "video opening",
+        "proposed_change": "Retain the current opening (00:00–00:01.7) as it is part of the high-performing variant.",
+        "reference": "00:00–00:01.7",
+        "source_id": "video-segment_528",
+        "reason": "This variant (ad_195) outperformed ad_194 in the California switcher pilot."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_456",
+        "arms": [
+          "ad_194",
+          "ad_195"
+        ],
+        "varied": [
+          "video edit"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "CTA"
+        ],
+        "finding": "ad_195 achieved a lower CPO (8.34 USD vs 11.24 USD) and lower return rate (6.56% vs 7.46%) compared to ad_194."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current ad_195",
+          "ad_195 with modified CTA placement"
+        ],
+        "varied": [
+          "CTA timing"
+        ],
+        "held_fixed": [
+          "creative",
+          "audience",
+          "placement",
+          "offer",
+          "destination"
+        ],
+        "decision_rule": "Isolate the impact of CTA timing on conversion rate to further optimize the CPO."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_456",
+        "detail": "Performance data for the California switcher pilot comparing ad_194 and ad_195."
+      },
+      {
+        "source_id": "ad-limit_789",
+        "detail": "Product support clearance for the how-it-works placement."
+      }
+    ],
+    "rationale": "Ad_195 is the clear winner of the California pilot, delivering a significantly lower cost per outcome (8.34 USD) and a return rate well within the 10% limit. Per the campaign brief and trafficking handoff, ad_195 is approved for the how-it-works placement. The full remaining budget is allocated to this variant to maximize performance."
+  }
+}

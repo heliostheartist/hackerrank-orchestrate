@@ -1,0 +1,166 @@
+{
+  "case_id": "case_529",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-24",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:14:20.664569+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_529"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_529"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_529"
+      }
+    }
+  ],
+  "valid_source_ids_count": 58,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10133,
+      "candidates_tokens": 1049,
+      "thoughts_tokens": 0,
+      "output_tokens": 1049,
+      "total_tokens": 11182,
+      "latency_ms": 3148
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_994"
+        },
+        "allocation_usd": 62.0
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_995"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 28,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_994"
+        },
+        "spend_usd": 637.0,
+        "qualifying_outcomes": 200,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 7.5,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_93",
+        "scope": {
+          "scope_id": "scope_995"
+        },
+        "spend_usd": 676.8,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_588",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "creative presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "destination"
+        ],
+        "finding": "No significant performance difference between ad_218 and ad_219."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_78",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "creative presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "destination"
+        ],
+        "finding": "No significant performance difference between ad_218 and ad_219."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_529",
+        "detail": "Budget and success criteria for Air Monarch IV campaign."
+      },
+      {
+        "source_id": "outcome-report_3838",
+        "detail": "Performance data for ad_93 in scope_994."
+      },
+      {
+        "source_id": "outcome-report_3840",
+        "detail": "Performance data for ad_93 in scope_995."
+      }
+    ],
+    "rationale": "Ad_93 is the most efficient creative for retained orders across both eligible scopes, maintaining a CPO of 3.19 USD in California and 6.15 USD in New York, both well within the secondary return rate limit of 10%. The allocation follows the baseline greedy strategy, maximizing spend in these high-performing placements up to their respective caps."
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "case_id": "case_427",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:07:29.017377+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_427"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_427"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_427"
+      }
+    }
+  ],
+  "valid_source_ids_count": 66,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13379,
+      "candidates_tokens": 767,
+      "thoughts_tokens": 0,
+      "output_tokens": 767,
+      "total_tokens": 14146,
+      "latency_ms": 5501
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_427'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_185",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_185",
+        "scope": {
+          "scope_id": "scope_244"
+        },
+        "spend_usd": 212.49,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_exercise_test_failure_rate",
+          "value": 10.87,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_185",
+        "element": "ad copy",
+        "proposed_change": "Include the instructional opening line: 'Run the starter tests before submitting your first agent-change review.'",
+        "reference": "N/A",
+        "source_id": "ab-test_427",
+        "reason": "This specific copy edit significantly improved performance compared to the control (ad_135) in the Northeast scope."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_427",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Adding the instructional opening line (Arm 02/ad_185) reduced CPO from 5.90 USD to 2.72 USD while maintaining a passing secondary test failure rate (10.87% <= 12.0%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_427",
+        "detail": "Confirmed performance improvement from the specific ad copy edit."
+      },
+      {
+        "source_id": "scope_244",
+        "detail": "Only eligible scope for funding in this case."
+      }
+    ],
+    "rationale": "The account team's improvement is attributed to the copy edit tested in ab-test_427, which added an instructional opening line. Ad_185 is the winning variant and is the only eligible ad for the Northeast scope (scope_244), so the full remaining budget is allocated to it."
+  }
+}

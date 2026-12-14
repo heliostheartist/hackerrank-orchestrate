@@ -1,0 +1,122 @@
+{
+  "case_id": "case_222",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:00:18.345107+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_222"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_222"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_222"
+      }
+    }
+  ],
+  "valid_source_ids_count": 83,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 14323,
+      "candidates_tokens": 667,
+      "thoughts_tokens": 0,
+      "output_tokens": 667,
+      "total_tokens": 14990,
+      "latency_ms": 2859
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 14847,
+      "candidates_tokens": 607,
+      "thoughts_tokens": 0,
+      "output_tokens": 607,
+      "total_tokens": 15454,
+      "latency_ms": 2221
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "allocations_json[0] funds ('ad_159', 'scope_171') with secondary status='pending', meets_limit=None."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_50",
+        "scope": {
+          "scope_id": "scope_171"
+        },
+        "spend_usd": 742.62,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "net_value",
+          "value": 1441.38,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_222",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Arm B (ad_159) outperformed the control (ad_50) in net value, but its secondary metric is currently pending. Arm A (ad_50) is the only fundable option at this time."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_222",
+        "detail": "A/B test results for ad_159 vs ad_50 in Northeast."
+      }
+    ],
+    "rationale": "While ad_159 showed superior net value, its secondary metric (late_gift_delivery_rate) is currently pending, making it ineligible for funding under strict safety rules. Ad_50 is the only confirmed, fundable ad variant that meets the secondary limit of 8.0%."
+  }
+}

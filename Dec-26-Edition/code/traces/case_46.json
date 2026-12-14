@@ -1,0 +1,268 @@
+{
+  "case_id": "case_46",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-11",
+  "model": "gemini-4-hydrogen",
+  "timestamp_utc": "2026-12-13T02:53:53.299540+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_46"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_46"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_46"
+      }
+    }
+  ],
+  "valid_source_ids_count": 46,
+  "llm_calls": [
+    {
+      "model": "gemini-4-hydrogen",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7771,
+      "candidates_tokens": 2555,
+      "thoughts_tokens": 1659,
+      "output_tokens": 4214,
+      "total_tokens": 11985,
+      "latency_ms": 15932
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "spend_usd": 310.15,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.42,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1082"
+        },
+        "spend_usd": 310.15,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_58",
+        "scope": {
+          "scope_id": "scope_1081"
+        },
+        "spend_usd": 292.9,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1083"
+        },
+        "spend_usd": 365.25,
+        "qualifying_outcomes": 125,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 9.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_58",
+        "element": "opening_copy",
+        "proposed_change": "Prepend the opening line 'Open the preview and check both publishing destinations.' (as in ad_162) while keeping the 'Schedule a test post' CTA fixed.",
+        "reference": "ab-test_47",
+        "source_id": "ab-test_47",
+        "reason": "In prior isolated test ab-test_47 (US Eastern, scope_177), adding this opening line alone cut cost_per_outcome from $9.44 to $4.36 and reduced publication failure rate from 11.24% to 10.75%."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_438",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line ('Open the preview and check both publishing destinations.')",
+          "CTA ('Schedule a test post' vs 'Learn More')"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Confounded test (two elements varied simultaneously) in scope_179 (not current case scope): arm_01 (ad_58) had CPO $8.30 and 11.24% failure rate (pass), while arm_02 (ad_163) had CPO $3.83 and 10.81% failure rate (pass). Because both opening line and CTA changed, gains cannot be credited to a single element from this test alone."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_47",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line ('Open the preview and check both publishing destinations.')"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label ('Schedule a test post')",
+          "total arm spend"
+        ],
+        "finding": "Isolated single-element test in scope_177 (not current case scope): arm_01 (ad_58) had CPO $9.44 and 11.24% failure rate (pass), while arm_02 (ad_162) improved CPO to $4.36 and lowered failure rate to 10.75% (pass). Isolates the opening line as an effective driver."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_58 (control)",
+          "ad_162 (with preview/destination opening line)"
+        ],
+        "varied": [
+          "opening line ('Open the preview and check both publishing destinations.')"
+        ],
+        "held_fixed": [
+          "scope_1082 (US Eastern)",
+          "CTA ('Schedule a test post')",
+          "original body copy",
+          "platform and placement"
+        ],
+        "decision_rule": "Adopt ad_162 in scope_1082 if confirmed cost_per_outcome is lower than ad_58 ($4.14) and two_channel_publication_failure_rate remains <= 12.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_46",
+        "detail": "Budget USD 135.0, as_of 2026-04-11, objective cost_per_outcome, secondary limit <= 12.0% two_channel_publication_failure_rate, and scope eligibility (only scope_1082 is eligible)."
+      },
+      {
+        "source_id": "delivery_1960",
+        "detail": "ad_58 in eligible scope_1082 (US Eastern) achieved 75 qualifying outcomes at $4.14 CPO and 10.42% failure rate (within 12.0% limit)."
+      },
+      {
+        "source_id": "outcome-report_4119",
+        "detail": "Confirmed primary outcome counts for ad_58 in scope_1082."
+      },
+      {
+        "source_id": "secondary-report_2029",
+        "detail": "Confirmed secondary failure rate (25/240 = 10.42%) for ad_58 in scope_1082."
+      },
+      {
+        "source_id": "delivery_1961",
+        "detail": "ad_61 in eligible scope_1082 (US Eastern) achieved 55 qualifying outcomes at $5.64 CPO and 9.8% failure rate (within 12.0% limit)."
+      },
+      {
+        "source_id": "delivery_1963",
+        "detail": "Reference extract (ad_58 in ineligible scope_1081, US Eastern): 1,415 outbound clicks only; qualifying_outcomes, primary CPO, and secondary failure rate are unavailable."
+      },
+      {
+        "source_id": "outcome-report_4126",
+        "detail": "Outcome report for delivery_1963 showing unavailable verified cross-post outcomes."
+      },
+      {
+        "source_id": "delivery_1962",
+        "detail": "Past report for ad_61 in ineligible scope_1083 (US Pacific, 2026-03-03): $2.92 CPO and 9.45% failure rate; ineligible for funding and in a different region (US Pacific vs US Eastern)."
+      },
+      {
+        "source_id": "ab-test_438",
+        "detail": "Prior US Eastern test (scope_179) confounding opening line and CTA changes."
+      },
+      {
+        "source_id": "ab-test_47",
+        "detail": "Prior US Eastern test (scope_177) isolating the opening line addition in ad_162 vs ad_58."
+      }
+    ],
+    "rationale": "Allocate the full $135.00 budget to ad_58 in eligible scope_1082 (US Eastern), which delivers the lowest confirmed cost per outcome ($4.14 vs. $5.64 for ad_61) while meeting the <=12.0% failure-rate limit (10.42%). Reference extract delivery_1963 (scope_1081) is ineligible and lacks verified cross-post outcome and failure-rate metrics, so it cannot guide allocation. Meanwhile, the stronger past report delivery_1962 ($2.92 CPO, 9.45% failure rate) ran in US Pacific (scope_1083), which is ineligible for current funding and represents a different regional market than US Eastern, making it directional context rather than a direct benchmark for scope_1082. Prior isolated testing (ab-test_47) suggests testing ad_162's preview/destination opening line against ad_58 in scope_1082 when additional budget is available."
+  }
+}

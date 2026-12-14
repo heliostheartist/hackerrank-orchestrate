@@ -1,0 +1,104 @@
+{
+  "case_id": "case_303",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:02:57.228119+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_303"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_303"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_303"
+      }
+    }
+  ],
+  "valid_source_ids_count": 71,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13098,
+      "candidates_tokens": 666,
+      "thoughts_tokens": 0,
+      "output_tokens": 666,
+      "total_tokens": 13764,
+      "latency_ms": 2243
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1225"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1225"
+        },
+        "spend_usd": 495.46,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.42,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "element": "carousel start card",
+        "proposed_change": "Start on the card showing several case colors as required by inventory sign-off, and keep a later dark-red in-hand frame.",
+        "reference": "media/dailyobjects/stack-leatherette-fit-and-finish-2566306807184176-01.jpg",
+        "source_id": "ad-limit_668",
+        "reason": "Swipe inventory is signed for the full Stack Leatherette gallery; stand-alone tiles cannot use this booking."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_668",
+        "detail": "Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame."
+      },
+      {
+        "source_id": "scope_1225",
+        "detail": "Mumbai scope eligible with max spend USD 150.0."
+      }
+    ],
+    "rationale": "The Mumbai placement (scope_1225) is fully funded with USD 150.0 allocated to ad_33, which meets all secondary return rate limits and conforms to the placement sign-off requiring the full Stack Leatherette gallery (starting on the color choices card and retaining the later dark-red in-hand frame)."
+  }
+}

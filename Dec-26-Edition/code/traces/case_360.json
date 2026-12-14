@@ -1,0 +1,136 @@
+{
+  "case_id": "case_360",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:05:01.674912+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_360"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_360"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_360"
+      }
+    }
+  ],
+  "valid_source_ids_count": 92,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13870,
+      "candidates_tokens": 756,
+      "thoughts_tokens": 0,
+      "output_tokens": 756,
+      "total_tokens": 14626,
+      "latency_ms": 2490
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_511"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_511"
+        },
+        "spend_usd": 786.76,
+        "qualifying_outcomes": 247,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_415",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_67) achieved CPO of $6.96 with 7.29% cancellation rate, while Arm B (ad_166) achieved CPO of $4.24 with 6.6% cancellation rate. Both met the <=8% secondary limit."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_561",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_67) achieved CPO of $6.54 with 7.29% cancellation rate (meeting limit), while Arm B (ad_166) achieved CPO of $3.98 with a pending cancellation rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_360",
+        "detail": "Campaign budget and secondary limit rules for fulfilled multipack orders."
+      }
+    ],
+    "rationale": "Ad ad_68 on scope_511 is the fundable placement at cutoff passing the 8% stock-related cancellation rate secondary limit (6.0% actual vs 8.0% limit), fully absorbing the $145.00 budget baseline allocation."
+  }
+}

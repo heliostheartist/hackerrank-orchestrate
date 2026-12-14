@@ -1,0 +1,137 @@
+{
+  "case_id": "case_157",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-16",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:57:56.710912+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_157"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_157"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_157"
+      }
+    }
+  ],
+  "valid_source_ids_count": 40,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7560,
+      "candidates_tokens": 834,
+      "thoughts_tokens": 0,
+      "output_tokens": 834,
+      "total_tokens": 8394,
+      "latency_ms": 2455
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 8261,
+      "candidates_tokens": 777,
+      "thoughts_tokens": 0,
+      "output_tokens": 777,
+      "total_tokens": 9038,
+      "latency_ms": 3187
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "allocations_json[0] funds ('ad_174', 'scope_1141') which has no historical delivery by as_of=2026-10-16."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_98', 'scope_1141'), 130.0)] vs baseline=[(('ad_97', 'scope_1141'), 130.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1141"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_1141"
+        },
+        "spend_usd": 513.18,
+        "qualifying_outcomes": 114,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.5,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.02,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "element": "ad copy",
+        "proposed_change": "Maintain current copy focusing on app browsing and first order placement.",
+        "reference": "ad_98",
+        "source_id": "delivery_2045",
+        "reason": "Ad 98 is the most efficient fundable ad in the eligible scope (scope_1141) with a 7.02% uninstall rate."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_85",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Moving the first-order cue earlier (Arm 02) improved CPO, but since Ad 174 lacks historical delivery in the current scope, we prioritize the best-performing active ad (Ad 98)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2045",
+        "detail": "Historical performance data for ad_98 in scope_1141."
+      },
+      {
+        "source_id": "scope_1141",
+        "detail": "Eligible scope for Colorado mobile iOS users."
+      }
+    ],
+    "rationale": "Ad 98 is the most efficient fundable ad currently active in the eligible scope (scope_1141). While Ad 174 showed promise in historical A/B tests, it lacks delivery data in the current scope as of the cutoff date, so we allocate the budget to the proven performer, Ad 98, which maintains a strong 7.02% uninstall rate."
+  }
+}

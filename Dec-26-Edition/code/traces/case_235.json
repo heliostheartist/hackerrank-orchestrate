@@ -1,0 +1,136 @@
+{
+  "case_id": "case_235",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:00:32.432877+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_235"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_235"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_235"
+      }
+    }
+  ],
+  "valid_source_ids_count": 43,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8413,
+      "candidates_tokens": 879,
+      "thoughts_tokens": 0,
+      "output_tokens": 879,
+      "total_tokens": 9292,
+      "latency_ms": 2507
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_442"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_442"
+        },
+        "spend_usd": 493.1,
+        "qualifying_outcomes": 50,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_250",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Arm B (ad_161) outperformed Arm A (ad_54) with a CPO of 3.88 USD vs 8.82 USD, both within secondary limits."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_48",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Arm B (ad_160) outperformed Arm A (ad_54) with a CPO of 3.42 USD vs 7.78 USD, both within secondary limits."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_235",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_250",
+        "detail": "Historical performance of ad_54 vs ad_161."
+      },
+      {
+        "source_id": "ab-test_48",
+        "detail": "Historical performance of ad_54 vs ad_160."
+      }
+    ],
+    "rationale": "Ad_54 currently has a pending outcome count of zero for the current cohort, meeting the condition to recommend a follow-up test. However, historical A/B tests (ab-test_250 and ab-test_48) consistently show that ad_54 underperforms compared to variants with updated copy openings (ad_160/ad_161). I have allocated the remaining capacity to the only fundable, high-performing ad (ad_55) and recommend testing ad_160 against ad_54 to improve future performance."
+  }
+}

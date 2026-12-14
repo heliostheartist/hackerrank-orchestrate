@@ -1,0 +1,115 @@
+{
+  "case_id": "case_550",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:16:02.037819+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_550"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_550"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_550"
+      }
+    }
+  ],
+  "valid_source_ids_count": 45,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10092,
+      "candidates_tokens": 669,
+      "thoughts_tokens": 0,
+      "output_tokens": 669,
+      "total_tokens": 10761,
+      "latency_ms": 3322
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_145",
+        "scope": {
+          "scope_id": "scope_131"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_145",
+        "scope": {
+          "scope_id": "scope_131"
+        },
+        "spend_usd": 864.64,
+        "qualifying_outcomes": 154,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 154,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 5.36,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_550",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "offer",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Arm B (ad_145) outperformed Arm A (ad_09) with 154 vs 91 outcomes, while maintaining a late fulfillment rate of 5.36% (below the 6% limit)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_550",
+        "detail": "A/B test results for ad_145 vs ad_09 in Twin Cities."
+      },
+      {
+        "source_id": "case_550",
+        "detail": "Budget and secondary limit rules."
+      }
+    ],
+    "rationale": "The A/B test (ab-test_550) confirms that the creative edit in ad_145 (adding pickup availability info) significantly increases outcomes (154 vs 91) while remaining within the 6% late fulfillment limit. As ad_145 is the winning variant and is eligible for the Twin Cities scope, the full remaining budget is allocated to it."
+  }
+}

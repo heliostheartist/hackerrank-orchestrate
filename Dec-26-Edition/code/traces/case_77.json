@@ -1,0 +1,129 @@
+{
+  "case_id": "case_77",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:54:54.630403+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_77"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_77"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_77"
+      }
+    }
+  ],
+  "valid_source_ids_count": 32,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7904,
+      "candidates_tokens": 893,
+      "thoughts_tokens": 0,
+      "output_tokens": 893,
+      "total_tokens": 8797,
+      "latency_ms": 2646
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_77'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_158",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_158",
+        "scope": {
+          "scope_id": "scope_167"
+        },
+        "spend_usd": 720.12,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_158",
+        "element": "headline copy and CTA",
+        "proposed_change": "Use the opening caption 'Start here if you are planning AI factory infrastructure.' and CTA 'See Details'.",
+        "reference": "ad_158",
+        "source_id": "ab-test_77",
+        "reason": "Successfully improved the cost per unique confirmed AI factory guide download from $9.23 (control ad_46) to $4.45 (treatment ad_158) while keeping the failed guide delivery rate well within the 8.0% limit."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_77",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening caption line",
+          "CTA button ('Learn more' vs 'See Details')"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_158) achieved a lower CPO ($4.45) compared to Arm A / control ad_46 ($9.23), successfully passing the secondary failed guide delivery rate limit (7.14% <= 8.0%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_77",
+        "detail": "Completed A/B test demonstrating the performance improvement of ad_158 over control ad_46 in scope_167."
+      },
+      {
+        "source_id": "case_77",
+        "detail": "Budget, eligible scope limits, and objective constraints."
+      }
+    ],
+    "rationale": "Ad_158 successfully improved the cost per unique confirmed AI factory guide download to $4.45 while meeting the secondary failed guide delivery rate limit of 7.14% (<= 8.0%). We can claim this performance improvement from adding the introductory caption and updating the CTA, and repeat it within the eligible Northeast scope (scope_167). The entire remaining budget of USD 120.0 is allocated to ad_158 in scope_167."
+  }
+}

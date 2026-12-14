@@ -1,0 +1,143 @@
+{
+  "case_id": "case_133",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:56:47.041935+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_133"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_133"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_133"
+      }
+    }
+  ],
+  "valid_source_ids_count": 46,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8858,
+      "candidates_tokens": 919,
+      "thoughts_tokens": 0,
+      "output_tokens": 919,
+      "total_tokens": 9777,
+      "latency_ms": 2517
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_250'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1130"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_1130"
+        },
+        "spend_usd": 276.24,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.42,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_160",
+        "element": "ad copy",
+        "proposed_change": "Use the 'See which team owns a charge...' opening line.",
+        "reference": "ab-test_48",
+        "source_id": "ab-test_48",
+        "reason": "Historical A/B tests (ab-test_250, ab-test_48) consistently show that adding an opening line regarding team ownership significantly improves performance compared to the control."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_250",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Treatment (ad_161) outperformed control (ad_54) with a CPO of 3.88 vs 8.82."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_48",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Treatment (ad_160) outperformed control (ad_54) with a CPO of 3.42 vs 7.78."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2031",
+        "detail": "Reference extract for campaign performance review."
+      },
+      {
+        "source_id": "ab-test_48",
+        "detail": "Benchmark evidence for ad copy optimization."
+      }
+    ],
+    "rationale": "Past campaign reports (ab-test_250, ab-test_48) serve as a strong benchmark, confirming that adding an opening line about team ownership significantly lowers CPO. I have allocated the full remaining budget to ad_54 in the only eligible scope (scope_1130) as it is currently the most efficient fundable ad variant, while recommending the adoption of the proven opening line copy from the successful A/B test arms."
+  }
+}

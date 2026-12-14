@@ -1,0 +1,114 @@
+{
+  "case_id": "case_474",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:10:34.290046+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_474"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_474"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_474"
+      }
+    }
+  ],
+  "valid_source_ids_count": 31,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7870,
+      "candidates_tokens": 690,
+      "thoughts_tokens": 0,
+      "output_tokens": 690,
+      "total_tokens": 8560,
+      "latency_ms": 2166
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_182",
+        "scope": {
+          "scope_id": "scope_231"
+        },
+        "spend_usd": 642.32,
+        "qualifying_outcomes": 176,
+        "primary": {
+          "name": "net_value",
+          "value": 6749.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 7.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_474",
+        "arms": [
+          "ad_123",
+          "ad_182"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "The treatment (ad_182) significantly outperformed the control (ad_123) in net value (6749.68 USD vs 3725.68 USD) while maintaining a return rate of 7.53%, which is within the 8.0% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_474",
+        "detail": "A/B test comparing ad_123 and ad_182 in New York (scope_231)."
+      },
+      {
+        "source_id": "case_474",
+        "detail": "Budget and secondary limit rules."
+      }
+    ],
+    "rationale": "The A/B test (ab-test_474) confirms that the creative edit in ad_182 is highly effective, yielding a significantly higher net value than the control while remaining within the secondary return rate limit. Given the positive performance and the campaign objective, we are allocating the full remaining budget of 155.0 USD to ad_182 in New York."
+  }
+}

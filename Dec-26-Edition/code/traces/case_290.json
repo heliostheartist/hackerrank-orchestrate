@@ -1,0 +1,95 @@
+{
+  "case_id": "case_290",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-06",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:02:27.811188+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_290"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_290"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_290"
+      }
+    }
+  ],
+  "valid_source_ids_count": 71,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13093,
+      "candidates_tokens": 508,
+      "thoughts_tokens": 0,
+      "output_tokens": 508,
+      "total_tokens": 13601,
+      "latency_ms": 3295
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_825"
+        },
+        "allocation_usd": 80.0
+      }
+    ],
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_825"
+        },
+        "spend_usd": 1167.48,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.59,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_255",
+        "detail": "Approved local backup capacity for scope_825."
+      },
+      {
+        "source_id": "ad-limit_253",
+        "detail": "Northeast scope_824 is currently ineligible due to retailer stock availability."
+      }
+    ],
+    "rationale": "Scope 824 (Northeast) is currently ineligible for spend due to retailer stock constraints. Scope 825 (Midwest) remains eligible and has an approved local backup capacity of $80.00, which is allocated here. The remaining $80.00 of the $160.00 budget is unallocated as no other eligible, fundable placements exist at this time."
+  }
+}

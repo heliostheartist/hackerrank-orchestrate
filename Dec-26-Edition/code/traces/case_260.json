@@ -1,0 +1,167 @@
+{
+  "case_id": "case_260",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:01:25.985484+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_260"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_260"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_260"
+      }
+    }
+  ],
+  "valid_source_ids_count": 43,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8058,
+      "candidates_tokens": 1160,
+      "thoughts_tokens": 0,
+      "output_tokens": 1160,
+      "total_tokens": 9218,
+      "latency_ms": 3001
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_457"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_47",
+        "scope": {
+          "scope_id": "scope_457"
+        },
+        "spend_usd": 190.41,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_457"
+        },
+        "spend_usd": 160.35,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "failed_guide_failed_guide_delivery_rate",
+          "value": 5.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_424",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "added opening line to copy"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_46) CPO was 10.47 USD with 7.14% failed delivery rate; Arm B (ad_157) CPO improved to 5.04 USD with 7.07% failed delivery rate."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_77",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "added opening line",
+          "CTA changed from 'Learn more' to 'See Details'"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_46) CPO was 9.23 USD with 7.14% failed delivery rate; Arm B (ad_158) CPO improved to 4.45 USD with 7.14% failed delivery rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_260",
+        "detail": "Campaign context, budget constraints, account notes, and decision deadline rules."
+      },
+      {
+        "source_id": "delivery_1011",
+        "detail": "Confirmed performance metrics for ad_47 in scope_457."
+      },
+      {
+        "source_id": "delivery_1010",
+        "detail": "Pending outcome status for ad_46 in scope_457."
+      }
+    ],
+    "rationale": "Commit the baseline allocation of USD 60.0 to the fundable and confirmed ad_47 in scope_457. Ad_46 has a pending outcome cohort settling on 2026-08-23 and its qualifying outcomes count is currently unsettled / null; per the account note, do not recommend a follow-up creative test unless the current cohort settles with a confirmed count of zero. Maintain the current test cohort through settlement before revising further."
+  }
+}

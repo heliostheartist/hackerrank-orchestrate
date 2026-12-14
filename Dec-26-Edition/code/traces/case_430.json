@@ -1,0 +1,144 @@
+{
+  "case_id": "case_430",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:07:31.361219+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_430"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_430"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_430"
+      }
+    }
+  ],
+  "valid_source_ids_count": 93,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 14116,
+      "candidates_tokens": 905,
+      "thoughts_tokens": 0,
+      "output_tokens": 905,
+      "total_tokens": 15021,
+      "latency_ms": 3245
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_913"
+        },
+        "allocation_usd": 72.0
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_914"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 38,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_67",
+        "scope": {
+          "scope_id": "scope_913"
+        },
+        "spend_usd": 1076.18,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 4.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_68",
+        "scope": {
+          "scope_id": "scope_914"
+        },
+        "spend_usd": 1143.38,
+        "qualifying_outcomes": 98,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "stock_related_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_415",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Arm B (ad_166) outperformed Arm A (ad_67) in cost per outcome (4.24 USD vs 6.96 USD) while maintaining secondary metric limits."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_430",
+        "detail": "Campaign budget and success criteria."
+      },
+      {
+        "source_id": "ab-test_415",
+        "detail": "Performance comparison of ad copy variations."
+      }
+    ],
+    "rationale": "Ad 67 is the most efficient performer in Greater London (scope 913) and is funded to its max capacity. Ad 68 is the only eligible variant for West Midlands (scope 914) and is funded to its max capacity. While ad 166 showed strong performance in A/B testing, it is not currently active in the specified scopes, so we maintain the baseline allocation for the confirmed active variants."
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "case_id": "case_434",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-18",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:07:52.442223+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_434"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_434"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_434"
+      }
+    }
+  ],
+  "valid_source_ids_count": 47,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 9392,
+      "candidates_tokens": 1137,
+      "thoughts_tokens": 0,
+      "output_tokens": 1137,
+      "total_tokens": 10529,
+      "latency_ms": 3075
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 10393,
+      "candidates_tokens": 1101,
+      "thoughts_tokens": 0,
+      "output_tokens": 1101,
+      "total_tokens": 11494,
+      "latency_ms": 3057
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "evidence_refs_json[0].source_id 'case_01' does not exist or is not visible at as_of=2026-09-18."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_486', 'ab-test_501'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_918"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_918"
+        },
+        "spend_usd": 1107.47,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.68,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_916"
+        },
+        "spend_usd": 1107.47,
+        "qualifying_outcomes": 117,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_164",
+        "element": "ad copy opening",
+        "proposed_change": "Open with 'Eligible adults can open the fantasy app to see the Battle Royale format.'",
+        "reference": null,
+        "source_id": "ab-test_501",
+        "reason": "Demonstrated significantly lower CPO (3.19 USD vs 6.63 USD) in completed A/B testing while maintaining secondary eligibility limits."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_486",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening",
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "total arm spend"
+        ],
+        "finding": "Arm 2 (ad_165) achieved a CPO of 3.25 USD with a 4.35% rejection rate, outperforming control Arm 1 (ad_63) at 6.75 USD."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_501",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm 2 (ad_164) achieved a CPO of 3.19 USD with a 3.74% rejection rate, outperforming control Arm 1 (ad_63) at 6.63 USD."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_1719",
+        "detail": "Placement performance for ad_64 in scope_918."
+      }
+    ],
+    "rationale": "Spend is allocated entirely to ad_64 in designated area B (scope_918) as it meets all eligibility and secondary limits with the most efficient qualified delivery among fundable placements. Breakdown by geographic region and device/OS matters because only desktop web placements in designated areas A and B are currently eligible and fundable at the cutoff. Completed A/B tests further confirm that updating ad copy openings significantly improves efficiency."
+  }
+}

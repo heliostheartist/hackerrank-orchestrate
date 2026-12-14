@@ -1,0 +1,142 @@
+{
+  "case_id": "case_532",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:14:51.766179+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_532"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_532"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_532"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "custom_unit_values": [
+          {
+            "ad_id": "ad_09",
+            "unit_value_usd": 18
+          },
+          {
+            "unit_value_usd": 25,
+            "ad_id": "ad_11"
+          }
+        ],
+        "case_id": "case_532"
+      }
+    }
+  ],
+  "valid_source_ids_count": 37,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8721,
+      "candidates_tokens": 69,
+      "thoughts_tokens": 0,
+      "output_tokens": 69,
+      "total_tokens": 8790,
+      "latency_ms": 1221
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_2",
+      "prompt_tokens": 11735,
+      "candidates_tokens": 628,
+      "thoughts_tokens": 0,
+      "output_tokens": 628,
+      "total_tokens": 12363,
+      "latency_ms": 2041
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1441"
+        },
+        "allocation_usd": 125
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1441"
+        },
+        "spend_usd": 1261.56,
+        "qualifying_outcomes": 192,
+        "primary": {
+          "name": "net_value",
+          "value": 3538.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_550",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "media asset",
+          "offer",
+          "CTA"
+        ],
+        "finding": "Arm B (ad_145) outperformed Arm A (ad_09) in qualifying outcomes (154 vs 91) when testing an opening line focused on pickup availability."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_532",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "outcome-report_5135",
+        "detail": "Performance data for ad_11."
+      }
+    ],
+    "rationale": "Ad_11 provides a higher net value contribution ($25/unit) compared to ad_09 ($18/unit). Both ads are within the service limit for late gift fulfillment, so the $125 block is allocated to ad_11 to maximize total net value."
+  }
+}

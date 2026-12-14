@@ -1,0 +1,141 @@
+{
+  "case_id": "case_359",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-18",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:04:59.279095+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_359"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_359"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_359"
+      }
+    }
+  ],
+  "valid_source_ids_count": 132,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 20233,
+      "candidates_tokens": 958,
+      "thoughts_tokens": 0,
+      "output_tokens": 958,
+      "total_tokens": 21191,
+      "latency_ms": 2962
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1255"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_1255"
+        },
+        "spend_usd": 779.13,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "element": "video opening",
+        "proposed_change": "Incorporate a close-up product-in-use shot similar to the Anker soundcore peer ad.",
+        "reference": "Anker soundcore ad (ad_122) shows a clear, close-up demonstration of the product being worn, which inspired this recommendation.",
+        "source_id": "ad_122",
+        "reason": "Peer benchmarks show high engagement with clear product-in-use visuals; current JBL ads rely more on lifestyle storytelling."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_302",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "offer"
+        ],
+        "finding": "The treatment (ad_181) with the opening line 'See how the clip sits around your ear...' significantly outperformed the control (ad_117) in CPO (6.10 vs 10.67)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current lifestyle focus",
+          "product-in-use focus"
+        ],
+        "varied": [
+          "visual focus"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if CPO drops below 4.72 and secondary return rate remains <= 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2203",
+        "detail": "Reference extract used for performance review."
+      },
+      {
+        "source_id": "secondary-report_2233",
+        "detail": "Return rate calculation for retained Soundgear Clips orders."
+      }
+    ],
+    "rationale": "Ad_117 remains the most efficient fundable ad in the California scope (scope_1255) with a CPO of 4.72 and a return rate of 8.33%, well within the 10% limit. While Anker soundcore ads (ad_122) provide a strong visual benchmark for product-in-use demonstrations, JBL's current campaign assets are performing reliably. We recommend testing a product-in-use visual shift to potentially improve engagement further."
+  }
+}

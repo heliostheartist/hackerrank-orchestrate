@@ -1,0 +1,132 @@
+{
+  "case_id": "case_93",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-06",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:55:29.008382+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_93"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_93"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_93"
+      }
+    }
+  ],
+  "valid_source_ids_count": 56,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10555,
+      "candidates_tokens": 806,
+      "thoughts_tokens": 0,
+      "output_tokens": 806,
+      "total_tokens": 11361,
+      "latency_ms": 2683
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_215",
+        "scope": {
+          "scope_id": "scope_1108"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_215",
+        "scope": {
+          "scope_id": "scope_1108"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_93",
+        "arms": [
+          "ad_214",
+          "ad_215"
+        ],
+        "varied": [
+          "device color (black vs silver)"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Ad 215 (silver device) outperformed Ad 214 (black device) with a CPO of 7.04 USD vs 9.51 USD, both within the 8% invalid estimate rate limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_215 (silver)",
+          "ad_214 (black)"
+        ],
+        "varied": [
+          "device color"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Continue with the silver device (ad_215) as it is the current top performer; test against a new lifestyle-focused creative if performance plateaus."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_93",
+        "detail": "Completed A/B test comparing device color variants in California."
+      },
+      {
+        "source_id": "ad-limit_904",
+        "detail": "Active ad limit and inventory restriction for California placement."
+      }
+    ],
+    "rationale": "Ad 215 (silver device) is the top-performing creative in the California placement, achieving a CPO of 7.04 USD while maintaining an invalid estimate rate of 5.97%, well within the 8% limit. Per the inventory restriction, the silver-device render is approved for this reservation, and it is allocated the full remaining budget of 155 USD."
+  }
+}

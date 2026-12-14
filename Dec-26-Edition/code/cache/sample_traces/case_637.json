@@ -1,0 +1,132 @@
+{
+  "case_id": "case_637",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-22",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:53:10.406404+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_637"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_637"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_637"
+      }
+    }
+  ],
+  "valid_source_ids_count": 131,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 18491,
+      "candidates_tokens": 806,
+      "thoughts_tokens": 0,
+      "output_tokens": 806,
+      "total_tokens": 19297,
+      "latency_ms": 2726
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_328"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 30,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_328"
+        },
+        "spend_usd": 80.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_355",
+        "arms": [
+          "ad_139",
+          "ad_187"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Ad 139 (incumbent) met the verification limit (5.0% <= 6.0%), while Ad 187 failed (10.48% > 6.0%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_139",
+          "ad_202"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Test Ad 139 vs Ad 202. Each arm requires $25 minimum. With $30 unallocated, the test is currently underfunded by $20 ($50 required - $30 available)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_637",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ad-limit_70",
+        "detail": "Signed Northeast rollout clearance for the workflow-led ad."
+      }
+    ],
+    "rationale": "The Northeast rollout is fully booked to the $120 cap for the eligible ad (ad_139). Ad 142 was excluded due to failing the secondary verification limit (8.33% > 6.0%). A two-arm verification-message test between ad_139 and ad_202 is proposed, but it is currently underfunded by $20 against the $50 minimum requirement."
+  }
+}

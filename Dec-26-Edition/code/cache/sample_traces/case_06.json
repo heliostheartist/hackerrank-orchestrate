@@ -1,0 +1,129 @@
+{
+  "case_id": "case_06",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-04",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:51:33.882538+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_06"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_06"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_06"
+      }
+    }
+  ],
+  "valid_source_ids_count": 93,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 14811,
+      "candidates_tokens": 805,
+      "thoughts_tokens": 0,
+      "output_tokens": 805,
+      "total_tokens": 15616,
+      "latency_ms": 2802
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_27",
+        "scope": {
+          "scope_id": "scope_02"
+        },
+        "allocation_usd": 74.0
+      },
+      {
+        "ad_variant_id": "ad_27",
+        "scope": {
+          "scope_id": "scope_104"
+        },
+        "allocation_usd": 86.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_27",
+        "scope": {
+          "scope_id": "scope_02"
+        },
+        "spend_usd": 51.0,
+        "qualifying_outcomes": 18,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "guide_delivery_failure_rate",
+          "value": 5.26,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_27",
+        "scope": {
+          "scope_id": "scope_104"
+        },
+        "spend_usd": 54.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 2.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "guide_delivery_failure_rate",
+          "value": 5.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_06",
+        "detail": "Campaign success criteria and budget rules."
+      },
+      {
+        "source_id": "delivery_86",
+        "detail": "US performance data for ad_27."
+      },
+      {
+        "source_id": "delivery_94",
+        "detail": "Canada performance data for ad_27."
+      }
+    ],
+    "rationale": "The combined cost-per-download for ad_27 across the US and Canada is $2.835 (total spend $105 / 37 total downloads). This differs from the form-submission story because it accounts only for confirmed guide deliveries, whereas form submissions are a top-of-funnel proxy that does not guarantee successful delivery. Ad_27 is the only ad that passed the secondary delivery failure rate limit in both eligible markets; therefore, the $160 budget is allocated to it, capped by the individual market limits (US: $74, CA: $86)."
+  }
+}

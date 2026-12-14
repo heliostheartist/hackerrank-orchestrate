@@ -1,0 +1,143 @@
+{
+  "case_id": "case_485",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-23",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:11:17.300290+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_485"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_485"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_485"
+      }
+    }
+  ],
+  "valid_source_ids_count": 45,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8453,
+      "candidates_tokens": 907,
+      "thoughts_tokens": 0,
+      "output_tokens": 907,
+      "total_tokens": 9360,
+      "latency_ms": 3784
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_424', 'ab-test_77'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1315"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_1315"
+        },
+        "spend_usd": 383.76,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.8,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 4.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_157",
+        "element": "ad copy",
+        "proposed_change": "Adopt the 'Start here if you are planning AI factory infrastructure.' opening line.",
+        "reference": "ab-test_424",
+        "source_id": "ab-test_424",
+        "reason": "Historical A/B testing (ab-test_424) demonstrated that adding this specific opening line significantly improved CPO (5.04 USD vs 10.47 USD)."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_424",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Adding the opening line 'Start here if you are planning AI factory infrastructure.' reduced CPO from 10.47 USD to 5.04 USD while maintaining secondary metrics."
+      },
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_77",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Combined change of opening line and CTA ('See Details') reduced CPO from 9.23 USD to 4.45 USD."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_485",
+        "detail": "Campaign brief and budget constraints."
+      },
+      {
+        "source_id": "ab-test_424",
+        "detail": "Historical performance of ad copy opening line."
+      }
+    ],
+    "rationale": "Ad 46 is the most efficient eligible ad in the Northeast scope (CPO 4.80 USD) and remains well within the secondary failed delivery limit. Historical A/B tests confirm that adding the 'Start here...' opening line significantly improves performance; therefore, we recommend updating the creative copy to incorporate this proven element while allocating the remaining budget to the top-performing ad."
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "case_id": "case_35",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-15",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:52:58.914369+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_35"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_35"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_35"
+      }
+    }
+  ],
+  "valid_source_ids_count": 46,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 9497,
+      "candidates_tokens": 931,
+      "thoughts_tokens": 0,
+      "output_tokens": 931,
+      "total_tokens": 10428,
+      "latency_ms": 2703
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_126"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 20,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_126"
+        },
+        "spend_usd": 60.0,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_126"
+        },
+        "spend_usd": 45.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rating",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_632",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_168) achieved a lower cost per outcome ($4.44) compared to Arm A control ad_75 ($9.61) while staying within the secondary dealer no-show rate limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_08",
+        "detail": "Active ad limit for ad_76 capping spend at $50.00."
+      },
+      {
+        "source_id": "ad-limit_07",
+        "detail": "Active ad limit for ad_75 indicating $0.00 allocatable due to no remaining appointments on that route."
+      }
+    ],
+    "rationale": "We allocated the maximum available $50.00 to ad_76 per its active ad limit (ad-limit_08), leaving $20.00 unallocated because ad_75's dealer route is currently out of appointments (ad-limit_07). Historically, ad_75 achieved a lower cost per attended drive ($3.00 CPO, 15 outcomes) than ad_76 ($5.00 CPO, 12 outcomes), so we recommend reopening the route for ad_75 to absorb the remaining budget."
+  }
+}

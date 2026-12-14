@@ -1,0 +1,151 @@
+{
+  "case_id": "case_367",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-03",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:05:15.928827+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_367"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_367"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_367"
+      }
+    }
+  ],
+  "valid_source_ids_count": 129,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 19698,
+      "candidates_tokens": 1022,
+      "thoughts_tokens": 0,
+      "output_tokens": 1022,
+      "total_tokens": 20720,
+      "latency_ms": 2943
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_01'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_880"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_12",
+        "scope": {
+          "scope_id": "scope_880"
+        },
+        "spend_usd": 742.91,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.16,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_879"
+        },
+        "spend_usd": 742.91,
+        "qualifying_outcomes": 133,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.59,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video segment 00:03–00:04",
+        "proposed_change": "Highlight smartphone ordering and pickup time UI early based on high retention and engagement.",
+        "reference": "00:03–00:04",
+        "source_id": "video-segment_02",
+        "reason": "Highest CTA click rate and strong viewer retention in this segment."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_01",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "video vs text"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "offer",
+          "audience",
+          "placement",
+          "delivery dates",
+          "total arm spend"
+        ],
+        "finding": "Arm A (video ad_13) achieved a lower CPO ($6.00 vs $9.00) but failed the secondary limit (12.0% uninstall rate vs 10% limit). Arm B (text ad_12) passed the secondary limit (4.0% uninstall rate) while meeting performance criteria."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_303",
+        "detail": "Approved local backup capacity max spend of USD 65.0 for scope_880 (Boston) on ad_12."
+      },
+      {
+        "source_id": "ad-limit_301",
+        "detail": "Seattle scope_879 max spend is USD 0.0 due to updated operations approval constraints."
+      }
+    ],
+    "rationale": "Budget is allocated strictly to eligible, fundable placements meeting secondary limits. Scope_879 in Seattle has zero available spend due to local operational limits, whereas scope_880 in Boston (ad_12) has active backup capacity up to USD 65.0 and meets all secondary limits."
+  }
+}

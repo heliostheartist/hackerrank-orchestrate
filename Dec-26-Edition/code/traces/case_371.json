@@ -1,0 +1,104 @@
+{
+  "case_id": "case_371",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:05:19.856401+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_371"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_371"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_371"
+      }
+    }
+  ],
+  "valid_source_ids_count": 59,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10770,
+      "candidates_tokens": 625,
+      "thoughts_tokens": 0,
+      "output_tokens": 625,
+      "total_tokens": 11395,
+      "latency_ms": 2271
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_1261"
+        },
+        "spend_usd": 600.88,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.01,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "element": "Ad copy and offer framing",
+        "proposed_change": "Incorporate a longer-duration or extended trial proposition inspired by peer offerings.",
+        "reference": "delivery_2211",
+        "source_id": "delivery_2211",
+        "reason": "Peer ad ad_78 (Ford Pro UK) highlights grant incentives and extended test drive propositions such as 72-hour test drives (ad_77), providing engagement angles for future creative tests."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2211",
+        "detail": "Reference extract used for review matching budget, scopes, and eligible test drives."
+      },
+      {
+        "source_id": "scope_1261",
+        "detail": "Eligible Greater London scope max spend and delivery metrics."
+      }
+    ],
+    "rationale": "Budget is allocated entirely to ad_75 on eligible scope scope_1261 in Greater London based on confirmed performance meeting secondary dealer no-show limits. Ford Pro UK peer ad delivery_2211 and ad_77/ad_78 demonstrate grant and extended test-drive messaging that can inform future creative engagement targets."
+  }
+}

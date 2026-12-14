@@ -1,0 +1,120 @@
+{
+  "case_id": "case_63",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:54:26.756913+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_63"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_63"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_63"
+      }
+    }
+  ],
+  "valid_source_ids_count": 105,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16640,
+      "candidates_tokens": 761,
+      "thoughts_tokens": 0,
+      "output_tokens": 761,
+      "total_tokens": 17401,
+      "latency_ms": 2372
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_28', 'scope_345'), 131.0)] vs baseline=[(('ad_28', 'scope_345'), 83.0), (('ad_29', 'scope_345'), 62.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "allocation_usd": 131.0
+      }
+    ],
+    "unallocated_budget_usd": 14,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 48,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_345"
+        },
+        "spend_usd": 414.16,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 64,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 7.46,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_707",
+        "detail": "Signed indivisible booking quote of $131 for ad_28 in Dallas–Fort Worth."
+      },
+      {
+        "source_id": "ad-limit_709",
+        "detail": "Signed indivisible booking quote of $62 for ad_29 in Dallas–Fort Worth."
+      }
+    ],
+    "rationale": "AT&T can book at most one complete activation block in Dallas–Fort Worth without partial blocks. Comparing the two eligible options: ad_28 projected count is (131.0 / 414.16) * 48 = 15.18 -> 15 households, whereas ad_29 projected count is (62.0 / 414.16) * 64 = 9.58 -> 9 households. Therefore, booking ad_28 produces more completed four-liine households (15 vs 9) within the USD 145 budget."
+  }
+}

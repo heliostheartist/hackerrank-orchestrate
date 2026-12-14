@@ -1,0 +1,1410 @@
+{
+  "model": "gemini-3-flash-preview, gemini-3.1-flash-lite, gemini-3.5-flash-lite",
+  "by_model": {
+    "gemini-3.5-flash-lite": {
+      "calls": 108,
+      "input_tokens": 284962,
+      "output_tokens": 30219,
+      "total_tokens": 315181
+    },
+    "gemini-3.1-flash-lite": {
+      "calls": 17,
+      "input_tokens": 109133,
+      "output_tokens": 9651,
+      "total_tokens": 118784
+    },
+    "gemini-3-flash-preview": {
+      "calls": 13,
+      "input_tokens": 103394,
+      "output_tokens": 33274,
+      "total_tokens": 136668
+    }
+  },
+  "call_count": 138,
+  "input_tokens": 497489,
+  "output_tokens": 73144,
+  "total_tokens": 570633,
+  "estimated_cost_usd": 0.169561,
+  "calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_01",
+      "prompt_tokens": 1196,
+      "candidates_tokens": 122,
+      "thoughts_tokens": 0,
+      "output_tokens": 122,
+      "total_tokens": 1318,
+      "latency_ms": 1162
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_06",
+      "prompt_tokens": 1193,
+      "candidates_tokens": 107,
+      "thoughts_tokens": 0,
+      "output_tokens": 107,
+      "total_tokens": 1300,
+      "latency_ms": 1159
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_07",
+      "prompt_tokens": 1174,
+      "candidates_tokens": 83,
+      "thoughts_tokens": 0,
+      "output_tokens": 83,
+      "total_tokens": 1257,
+      "latency_ms": 1196
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_08",
+      "prompt_tokens": 1203,
+      "candidates_tokens": 112,
+      "thoughts_tokens": 0,
+      "output_tokens": 112,
+      "total_tokens": 1315,
+      "latency_ms": 1255
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_04",
+      "prompt_tokens": 1193,
+      "candidates_tokens": 124,
+      "thoughts_tokens": 0,
+      "output_tokens": 124,
+      "total_tokens": 1317,
+      "latency_ms": 1264
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_02",
+      "prompt_tokens": 1183,
+      "candidates_tokens": 121,
+      "thoughts_tokens": 0,
+      "output_tokens": 121,
+      "total_tokens": 1304,
+      "latency_ms": 1292
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_03",
+      "prompt_tokens": 1193,
+      "candidates_tokens": 131,
+      "thoughts_tokens": 0,
+      "output_tokens": 131,
+      "total_tokens": 1324,
+      "latency_ms": 1428
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_05",
+      "prompt_tokens": 1189,
+      "candidates_tokens": 127,
+      "thoughts_tokens": 0,
+      "output_tokens": 127,
+      "total_tokens": 1316,
+      "latency_ms": 1425
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_100",
+      "prompt_tokens": 1197,
+      "candidates_tokens": 109,
+      "thoughts_tokens": 0,
+      "output_tokens": 109,
+      "total_tokens": 1306,
+      "latency_ms": 1198
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_10",
+      "prompt_tokens": 1196,
+      "candidates_tokens": 112,
+      "thoughts_tokens": 0,
+      "output_tokens": 112,
+      "total_tokens": 1308,
+      "latency_ms": 1257
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_09",
+      "prompt_tokens": 1209,
+      "candidates_tokens": 212,
+      "thoughts_tokens": 0,
+      "output_tokens": 212,
+      "total_tokens": 1421,
+      "latency_ms": 1418
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_102",
+      "prompt_tokens": 1174,
+      "candidates_tokens": 167,
+      "thoughts_tokens": 0,
+      "output_tokens": 167,
+      "total_tokens": 1341,
+      "latency_ms": 1382
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_101",
+      "prompt_tokens": 1174,
+      "candidates_tokens": 169,
+      "thoughts_tokens": 0,
+      "output_tokens": 169,
+      "total_tokens": 1343,
+      "latency_ms": 1513
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_104",
+      "prompt_tokens": 3339,
+      "candidates_tokens": 223,
+      "thoughts_tokens": 0,
+      "output_tokens": 223,
+      "total_tokens": 3562,
+      "latency_ms": 1349
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_103",
+      "prompt_tokens": 3335,
+      "candidates_tokens": 217,
+      "thoughts_tokens": 0,
+      "output_tokens": 217,
+      "total_tokens": 3552,
+      "latency_ms": 1517
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_110",
+      "prompt_tokens": 1170,
+      "candidates_tokens": 147,
+      "thoughts_tokens": 0,
+      "output_tokens": 147,
+      "total_tokens": 1317,
+      "latency_ms": 1213
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_109",
+      "prompt_tokens": 1170,
+      "candidates_tokens": 118,
+      "thoughts_tokens": 0,
+      "output_tokens": 118,
+      "total_tokens": 1288,
+      "latency_ms": 1041
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_113",
+      "prompt_tokens": 2319,
+      "candidates_tokens": 260,
+      "thoughts_tokens": 0,
+      "output_tokens": 260,
+      "total_tokens": 2579,
+      "latency_ms": 3827
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_116",
+      "prompt_tokens": 2296,
+      "candidates_tokens": 279,
+      "thoughts_tokens": 0,
+      "output_tokens": 279,
+      "total_tokens": 2575,
+      "latency_ms": 1413
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_117",
+      "prompt_tokens": 2379,
+      "candidates_tokens": 201,
+      "thoughts_tokens": 0,
+      "output_tokens": 201,
+      "total_tokens": 2580,
+      "latency_ms": 2101
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_115",
+      "prompt_tokens": 2354,
+      "candidates_tokens": 240,
+      "thoughts_tokens": 0,
+      "output_tokens": 240,
+      "total_tokens": 2594,
+      "latency_ms": 3169
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_119",
+      "prompt_tokens": 1210,
+      "candidates_tokens": 112,
+      "thoughts_tokens": 0,
+      "output_tokens": 112,
+      "total_tokens": 1322,
+      "latency_ms": 1382
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_118",
+      "prompt_tokens": 2379,
+      "candidates_tokens": 234,
+      "thoughts_tokens": 0,
+      "output_tokens": 234,
+      "total_tokens": 2613,
+      "latency_ms": 2191
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_120",
+      "prompt_tokens": 2385,
+      "candidates_tokens": 240,
+      "thoughts_tokens": 0,
+      "output_tokens": 240,
+      "total_tokens": 2625,
+      "latency_ms": 1389
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_121",
+      "prompt_tokens": 2381,
+      "candidates_tokens": 205,
+      "thoughts_tokens": 0,
+      "output_tokens": 205,
+      "total_tokens": 2586,
+      "latency_ms": 1231
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_123",
+      "prompt_tokens": 1169,
+      "candidates_tokens": 123,
+      "thoughts_tokens": 0,
+      "output_tokens": 123,
+      "total_tokens": 1292,
+      "latency_ms": 1172
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_122",
+      "prompt_tokens": 1213,
+      "candidates_tokens": 109,
+      "thoughts_tokens": 0,
+      "output_tokens": 109,
+      "total_tokens": 1322,
+      "latency_ms": 1466
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_125",
+      "prompt_tokens": 1167,
+      "candidates_tokens": 116,
+      "thoughts_tokens": 0,
+      "output_tokens": 116,
+      "total_tokens": 1283,
+      "latency_ms": 1176
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_124",
+      "prompt_tokens": 2321,
+      "candidates_tokens": 253,
+      "thoughts_tokens": 0,
+      "output_tokens": 253,
+      "total_tokens": 2574,
+      "latency_ms": 1899
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_126",
+      "prompt_tokens": 2321,
+      "candidates_tokens": 276,
+      "thoughts_tokens": 0,
+      "output_tokens": 276,
+      "total_tokens": 2597,
+      "latency_ms": 1639
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_127",
+      "prompt_tokens": 2329,
+      "candidates_tokens": 227,
+      "thoughts_tokens": 0,
+      "output_tokens": 227,
+      "total_tokens": 2556,
+      "latency_ms": 1586
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_129",
+      "prompt_tokens": 2326,
+      "candidates_tokens": 239,
+      "thoughts_tokens": 0,
+      "output_tokens": 239,
+      "total_tokens": 2565,
+      "latency_ms": 1529
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_128",
+      "prompt_tokens": 2329,
+      "candidates_tokens": 258,
+      "thoughts_tokens": 0,
+      "output_tokens": 258,
+      "total_tokens": 2587,
+      "latency_ms": 1955
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_11",
+      "prompt_tokens": 1211,
+      "candidates_tokens": 149,
+      "thoughts_tokens": 0,
+      "output_tokens": 149,
+      "total_tokens": 1360,
+      "latency_ms": 1752
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_106",
+      "prompt_tokens": 3341,
+      "candidates_tokens": 218,
+      "thoughts_tokens": 0,
+      "output_tokens": 218,
+      "total_tokens": 3559,
+      "latency_ms": 1782
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_111",
+      "prompt_tokens": 2373,
+      "candidates_tokens": 228,
+      "thoughts_tokens": 0,
+      "output_tokens": 228,
+      "total_tokens": 2601,
+      "latency_ms": 1887
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_107",
+      "prompt_tokens": 2381,
+      "candidates_tokens": 236,
+      "thoughts_tokens": 0,
+      "output_tokens": 236,
+      "total_tokens": 2617,
+      "latency_ms": 1909
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_114",
+      "prompt_tokens": 2317,
+      "candidates_tokens": 283,
+      "thoughts_tokens": 0,
+      "output_tokens": 283,
+      "total_tokens": 2600,
+      "latency_ms": 2005
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_108",
+      "prompt_tokens": 2379,
+      "candidates_tokens": 214,
+      "thoughts_tokens": 0,
+      "output_tokens": 214,
+      "total_tokens": 2593,
+      "latency_ms": 2180
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_112",
+      "prompt_tokens": 2368,
+      "candidates_tokens": 232,
+      "thoughts_tokens": 0,
+      "output_tokens": 232,
+      "total_tokens": 2600,
+      "latency_ms": 2248
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_105",
+      "prompt_tokens": 1206,
+      "candidates_tokens": 119,
+      "thoughts_tokens": 0,
+      "output_tokens": 119,
+      "total_tokens": 1325,
+      "latency_ms": 2549
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_133",
+      "prompt_tokens": 1201,
+      "candidates_tokens": 118,
+      "thoughts_tokens": 0,
+      "output_tokens": 118,
+      "total_tokens": 1319,
+      "latency_ms": 1340
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_134",
+      "prompt_tokens": 1193,
+      "candidates_tokens": 122,
+      "thoughts_tokens": 0,
+      "output_tokens": 122,
+      "total_tokens": 1315,
+      "latency_ms": 1214
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_131",
+      "prompt_tokens": 1194,
+      "candidates_tokens": 127,
+      "thoughts_tokens": 0,
+      "output_tokens": 127,
+      "total_tokens": 1321,
+      "latency_ms": 1504
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_132",
+      "prompt_tokens": 1195,
+      "candidates_tokens": 169,
+      "thoughts_tokens": 0,
+      "output_tokens": 169,
+      "total_tokens": 1364,
+      "latency_ms": 1608
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_136",
+      "prompt_tokens": 2354,
+      "candidates_tokens": 211,
+      "thoughts_tokens": 0,
+      "output_tokens": 211,
+      "total_tokens": 2565,
+      "latency_ms": 1255
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_130",
+      "prompt_tokens": 2327,
+      "candidates_tokens": 242,
+      "thoughts_tokens": 0,
+      "output_tokens": 242,
+      "total_tokens": 2569,
+      "latency_ms": 3372
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_139",
+      "prompt_tokens": 2357,
+      "candidates_tokens": 249,
+      "thoughts_tokens": 0,
+      "output_tokens": 249,
+      "total_tokens": 2606,
+      "latency_ms": 2169
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_137",
+      "prompt_tokens": 2354,
+      "candidates_tokens": 209,
+      "thoughts_tokens": 0,
+      "output_tokens": 209,
+      "total_tokens": 2563,
+      "latency_ms": 1296
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_13",
+      "prompt_tokens": 6892,
+      "candidates_tokens": 505,
+      "thoughts_tokens": 0,
+      "output_tokens": 505,
+      "total_tokens": 7397,
+      "latency_ms": 7146
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_144",
+      "prompt_tokens": 1209,
+      "candidates_tokens": 125,
+      "thoughts_tokens": 0,
+      "output_tokens": 125,
+      "total_tokens": 1334,
+      "latency_ms": 1094
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_145",
+      "prompt_tokens": 1223,
+      "candidates_tokens": 222,
+      "thoughts_tokens": 0,
+      "output_tokens": 222,
+      "total_tokens": 1445,
+      "latency_ms": 1289
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_140",
+      "prompt_tokens": 2374,
+      "candidates_tokens": 248,
+      "thoughts_tokens": 0,
+      "output_tokens": 248,
+      "total_tokens": 2622,
+      "latency_ms": 2681
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_138",
+      "prompt_tokens": 2385,
+      "candidates_tokens": 195,
+      "thoughts_tokens": 0,
+      "output_tokens": 195,
+      "total_tokens": 2580,
+      "latency_ms": 1243
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_141",
+      "prompt_tokens": 2379,
+      "candidates_tokens": 259,
+      "thoughts_tokens": 0,
+      "output_tokens": 259,
+      "total_tokens": 2638,
+      "latency_ms": 1448
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_135",
+      "prompt_tokens": 2387,
+      "candidates_tokens": 194,
+      "thoughts_tokens": 0,
+      "output_tokens": 194,
+      "total_tokens": 2581,
+      "latency_ms": 1541
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_147",
+      "prompt_tokens": 3522,
+      "candidates_tokens": 327,
+      "thoughts_tokens": 0,
+      "output_tokens": 327,
+      "total_tokens": 3849,
+      "latency_ms": 1841
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_14",
+      "prompt_tokens": 2375,
+      "candidates_tokens": 278,
+      "thoughts_tokens": 0,
+      "output_tokens": 278,
+      "total_tokens": 2653,
+      "latency_ms": 2470
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_149",
+      "prompt_tokens": 1200,
+      "candidates_tokens": 170,
+      "thoughts_tokens": 0,
+      "output_tokens": 170,
+      "total_tokens": 1370,
+      "latency_ms": 1134
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_150",
+      "prompt_tokens": 1201,
+      "candidates_tokens": 163,
+      "thoughts_tokens": 0,
+      "output_tokens": 163,
+      "total_tokens": 1364,
+      "latency_ms": 1154
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_142",
+      "prompt_tokens": 2359,
+      "candidates_tokens": 260,
+      "thoughts_tokens": 0,
+      "output_tokens": 260,
+      "total_tokens": 2619,
+      "latency_ms": 1371
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_148",
+      "prompt_tokens": 3522,
+      "candidates_tokens": 547,
+      "thoughts_tokens": 0,
+      "output_tokens": 547,
+      "total_tokens": 4069,
+      "latency_ms": 2041
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_146",
+      "prompt_tokens": 3516,
+      "candidates_tokens": 400,
+      "thoughts_tokens": 0,
+      "output_tokens": 400,
+      "total_tokens": 3916,
+      "latency_ms": 1677
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_143",
+      "prompt_tokens": 1209,
+      "candidates_tokens": 117,
+      "thoughts_tokens": 0,
+      "output_tokens": 117,
+      "total_tokens": 1326,
+      "latency_ms": 2070
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_15",
+      "prompt_tokens": 2378,
+      "candidates_tokens": 248,
+      "thoughts_tokens": 0,
+      "output_tokens": 248,
+      "total_tokens": 2626,
+      "latency_ms": 2512
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_155",
+      "prompt_tokens": 1191,
+      "candidates_tokens": 107,
+      "thoughts_tokens": 0,
+      "output_tokens": 107,
+      "total_tokens": 1298,
+      "latency_ms": 1167
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_168",
+      "prompt_tokens": 1219,
+      "candidates_tokens": 122,
+      "thoughts_tokens": 0,
+      "output_tokens": 122,
+      "total_tokens": 1341,
+      "latency_ms": 1050
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_166",
+      "prompt_tokens": 3518,
+      "candidates_tokens": 317,
+      "thoughts_tokens": 0,
+      "output_tokens": 317,
+      "total_tokens": 3835,
+      "latency_ms": 2987
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_169",
+      "prompt_tokens": 1219,
+      "candidates_tokens": 112,
+      "thoughts_tokens": 0,
+      "output_tokens": 112,
+      "total_tokens": 1331,
+      "latency_ms": 1215
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_17",
+      "prompt_tokens": 1170,
+      "candidates_tokens": 134,
+      "thoughts_tokens": 0,
+      "output_tokens": 134,
+      "total_tokens": 1304,
+      "latency_ms": 1127
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_170",
+      "prompt_tokens": 3434,
+      "candidates_tokens": 323,
+      "thoughts_tokens": 0,
+      "output_tokens": 323,
+      "total_tokens": 3757,
+      "latency_ms": 1530
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_171",
+      "prompt_tokens": 1204,
+      "candidates_tokens": 102,
+      "thoughts_tokens": 0,
+      "output_tokens": 102,
+      "total_tokens": 1306,
+      "latency_ms": 1129
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_16",
+      "prompt_tokens": 2380,
+      "candidates_tokens": 263,
+      "thoughts_tokens": 0,
+      "output_tokens": 263,
+      "total_tokens": 2643,
+      "latency_ms": 1352
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_164",
+      "prompt_tokens": 1213,
+      "candidates_tokens": 247,
+      "thoughts_tokens": 0,
+      "output_tokens": 247,
+      "total_tokens": 1460,
+      "latency_ms": 1361
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_174",
+      "prompt_tokens": 1217,
+      "candidates_tokens": 120,
+      "thoughts_tokens": 0,
+      "output_tokens": 120,
+      "total_tokens": 1337,
+      "latency_ms": 1238
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_176",
+      "prompt_tokens": 1193,
+      "candidates_tokens": 163,
+      "thoughts_tokens": 0,
+      "output_tokens": 163,
+      "total_tokens": 1356,
+      "latency_ms": 1554
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_183",
+      "prompt_tokens": 3447,
+      "candidates_tokens": 336,
+      "thoughts_tokens": 0,
+      "output_tokens": 336,
+      "total_tokens": 3783,
+      "latency_ms": 2653
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_184",
+      "prompt_tokens": 1209,
+      "candidates_tokens": 126,
+      "thoughts_tokens": 0,
+      "output_tokens": 126,
+      "total_tokens": 1335,
+      "latency_ms": 1253
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_182",
+      "prompt_tokens": 1180,
+      "candidates_tokens": 124,
+      "thoughts_tokens": 0,
+      "output_tokens": 124,
+      "total_tokens": 1304,
+      "latency_ms": 1220
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_178",
+      "prompt_tokens": 3522,
+      "candidates_tokens": 291,
+      "thoughts_tokens": 0,
+      "output_tokens": 291,
+      "total_tokens": 3813,
+      "latency_ms": 1594
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_185",
+      "prompt_tokens": 3529,
+      "candidates_tokens": 335,
+      "thoughts_tokens": 0,
+      "output_tokens": 335,
+      "total_tokens": 3864,
+      "latency_ms": 2609
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_181",
+      "prompt_tokens": 3521,
+      "candidates_tokens": 291,
+      "thoughts_tokens": 0,
+      "output_tokens": 291,
+      "total_tokens": 3812,
+      "latency_ms": 3175
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_188",
+      "prompt_tokens": 1179,
+      "candidates_tokens": 184,
+      "thoughts_tokens": 0,
+      "output_tokens": 184,
+      "total_tokens": 1363,
+      "latency_ms": 1537
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_189",
+      "prompt_tokens": 1246,
+      "candidates_tokens": 177,
+      "thoughts_tokens": 0,
+      "output_tokens": 177,
+      "total_tokens": 1423,
+      "latency_ms": 1165
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_186",
+      "prompt_tokens": 3527,
+      "candidates_tokens": 270,
+      "thoughts_tokens": 0,
+      "output_tokens": 270,
+      "total_tokens": 3797,
+      "latency_ms": 1550
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_192",
+      "prompt_tokens": 3502,
+      "candidates_tokens": 356,
+      "thoughts_tokens": 0,
+      "output_tokens": 356,
+      "total_tokens": 3858,
+      "latency_ms": 1931
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_187",
+      "prompt_tokens": 3485,
+      "candidates_tokens": 457,
+      "thoughts_tokens": 0,
+      "output_tokens": 457,
+      "total_tokens": 3942,
+      "latency_ms": 1680
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_194",
+      "prompt_tokens": 3417,
+      "candidates_tokens": 381,
+      "thoughts_tokens": 0,
+      "output_tokens": 381,
+      "total_tokens": 3798,
+      "latency_ms": 3067
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_20",
+      "prompt_tokens": 1179,
+      "candidates_tokens": 121,
+      "thoughts_tokens": 0,
+      "output_tokens": 121,
+      "total_tokens": 1300,
+      "latency_ms": 1153
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_201",
+      "prompt_tokens": 3504,
+      "candidates_tokens": 314,
+      "thoughts_tokens": 0,
+      "output_tokens": 314,
+      "total_tokens": 3818,
+      "latency_ms": 1553
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_202",
+      "prompt_tokens": 3473,
+      "candidates_tokens": 426,
+      "thoughts_tokens": 0,
+      "output_tokens": 426,
+      "total_tokens": 3899,
+      "latency_ms": 1844
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_batch:ad_160,ad_161,ad_165,ad_167",
+      "prompt_tokens": 4754,
+      "candidates_tokens": 779,
+      "thoughts_tokens": 0,
+      "output_tokens": 779,
+      "total_tokens": 5533,
+      "latency_ms": 4365
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "creative_batch:ad_151,ad_152,ad_153,ad_154",
+      "prompt_tokens": 12384,
+      "candidates_tokens": 565,
+      "thoughts_tokens": 0,
+      "output_tokens": 565,
+      "total_tokens": 12949,
+      "latency_ms": 4824
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_batch:ad_156,ad_157,ad_158,ad_159",
+      "prompt_tokens": 9325,
+      "candidates_tokens": 946,
+      "thoughts_tokens": 0,
+      "output_tokens": 946,
+      "total_tokens": 10271,
+      "latency_ms": 3718
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "creative_batch:ad_179,ad_18,ad_180,ad_19",
+      "prompt_tokens": 11620,
+      "candidates_tokens": 1398,
+      "thoughts_tokens": 0,
+      "output_tokens": 1398,
+      "total_tokens": 13018,
+      "latency_ms": 6505
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_batch:ad_196,ad_197,ad_198,ad_199",
+      "prompt_tokens": 13797,
+      "candidates_tokens": 1506,
+      "thoughts_tokens": 0,
+      "output_tokens": 1506,
+      "total_tokens": 15303,
+      "latency_ms": 5740
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "creative_batch:ad_200,ad_203,ad_204,ad_205",
+      "prompt_tokens": 13984,
+      "candidates_tokens": 1201,
+      "thoughts_tokens": 0,
+      "output_tokens": 1201,
+      "total_tokens": 15185,
+      "latency_ms": 5013
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "purpose": "creative_batch:ad_172,ad_173,ad_175,ad_177",
+      "prompt_tokens": 7092,
+      "candidates_tokens": 154,
+      "thoughts_tokens": 3928,
+      "output_tokens": 4082,
+      "total_tokens": 11174,
+      "latency_ms": 16074
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_172",
+      "prompt_tokens": 1205,
+      "candidates_tokens": 148,
+      "thoughts_tokens": 0,
+      "output_tokens": 148,
+      "total_tokens": 1353,
+      "latency_ms": 1069
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "creative_index:ad_173",
+      "prompt_tokens": 1193,
+      "candidates_tokens": 106,
+      "thoughts_tokens": 0,
+      "output_tokens": 106,
+      "total_tokens": 1299,
+      "latency_ms": 1379
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_175",
+      "prompt_tokens": 1193,
+      "candidates_tokens": 170,
+      "thoughts_tokens": 0,
+      "output_tokens": 170,
+      "total_tokens": 1363,
+      "latency_ms": 1129
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "creative_index:ad_177",
+      "prompt_tokens": 3551,
+      "candidates_tokens": 306,
+      "thoughts_tokens": 0,
+      "output_tokens": 306,
+      "total_tokens": 3857,
+      "latency_ms": 2922
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_batch:ad_213,ad_214,ad_215,ad_216",
+      "prompt_tokens": 4718,
+      "candidates_tokens": 547,
+      "thoughts_tokens": 0,
+      "output_tokens": 547,
+      "total_tokens": 5265,
+      "latency_ms": 2530
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "creative_batch:ad_217,ad_218,ad_219,ad_22",
+      "prompt_tokens": 5947,
+      "candidates_tokens": 574,
+      "thoughts_tokens": 0,
+      "output_tokens": 574,
+      "total_tokens": 6521,
+      "latency_ms": 2626
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "purpose": "creative_batch:ad_21,ad_210,ad_211,ad_212",
+      "prompt_tokens": 10440,
+      "candidates_tokens": 1082,
+      "thoughts_tokens": 1941,
+      "output_tokens": 3023,
+      "total_tokens": 13463,
+      "latency_ms": 12459
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_batch:ad_220,ad_221,ad_23,ad_24",
+      "prompt_tokens": 13798,
+      "candidates_tokens": 1192,
+      "thoughts_tokens": 0,
+      "output_tokens": 1192,
+      "total_tokens": 14990,
+      "latency_ms": 4430
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "creative_batch:ad_25,ad_26,ad_27,ad_28",
+      "prompt_tokens": 4748,
+      "candidates_tokens": 597,
+      "thoughts_tokens": 0,
+      "output_tokens": 597,
+      "total_tokens": 5345,
+      "latency_ms": 3212
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "creative_batch:ad_29,ad_30,ad_31,ad_32",
+      "prompt_tokens": 8276,
+      "candidates_tokens": 830,
+      "thoughts_tokens": 0,
+      "output_tokens": 830,
+      "total_tokens": 9106,
+      "latency_ms": 4663
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "purpose": "creative_batch:ad_190,ad_191,ad_193,ad_195",
+      "prompt_tokens": 11678,
+      "candidates_tokens": 823,
+      "thoughts_tokens": 3259,
+      "output_tokens": 4082,
+      "total_tokens": 15760,
+      "latency_ms": 18311
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "purpose": "creative_index:ad_190",
+      "prompt_tokens": 1247,
+      "candidates_tokens": 107,
+      "thoughts_tokens": 860,
+      "output_tokens": 967,
+      "total_tokens": 2214,
+      "latency_ms": 4421
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "purpose": "creative_index:ad_191",
+      "prompt_tokens": 3546,
+      "candidates_tokens": 29,
+      "thoughts_tokens": 981,
+      "output_tokens": 1010,
+      "total_tokens": 4556,
+      "latency_ms": 5559
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_193",
+      "prompt_tokens": 3531,
+      "candidates_tokens": 393,
+      "thoughts_tokens": 0,
+      "output_tokens": 393,
+      "total_tokens": 3924,
+      "latency_ms": 1851
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_195",
+      "prompt_tokens": 3446,
+      "candidates_tokens": 281,
+      "thoughts_tokens": 0,
+      "output_tokens": 281,
+      "total_tokens": 3727,
+      "latency_ms": 1456
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_batch:ad_41,ad_42,ad_43,ad_44",
+      "prompt_tokens": 8136,
+      "candidates_tokens": 749,
+      "thoughts_tokens": 0,
+      "output_tokens": 749,
+      "total_tokens": 8885,
+      "latency_ms": 2894
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "purpose": "creative_batch:ad_37,ad_38,ad_39,ad_40",
+      "prompt_tokens": 4692,
+      "candidates_tokens": 595,
+      "thoughts_tokens": 803,
+      "output_tokens": 1398,
+      "total_tokens": 6090,
+      "latency_ms": 6124
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_batch:ad_49,ad_50,ad_51,ad_52",
+      "prompt_tokens": 8287,
+      "candidates_tokens": 968,
+      "thoughts_tokens": 0,
+      "output_tokens": 968,
+      "total_tokens": 9255,
+      "latency_ms": 2957
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "purpose": "creative_batch:ad_206,ad_207,ad_208,ad_209",
+      "prompt_tokens": 13815,
+      "candidates_tokens": 149,
+      "thoughts_tokens": 3933,
+      "output_tokens": 4082,
+      "total_tokens": 17897,
+      "latency_ms": 17752
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "purpose": "creative_index:ad_206",
+      "prompt_tokens": 3533,
+      "candidates_tokens": 30,
+      "thoughts_tokens": 979,
+      "output_tokens": 1009,
+      "total_tokens": 4542,
+      "latency_ms": 5500
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "creative_index:ad_207",
+      "prompt_tokens": 3496,
+      "candidates_tokens": 285,
+      "thoughts_tokens": 0,
+      "output_tokens": 285,
+      "total_tokens": 3781,
+      "latency_ms": 4179
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "creative_index:ad_208",
+      "prompt_tokens": 3450,
+      "candidates_tokens": 298,
+      "thoughts_tokens": 0,
+      "output_tokens": 298,
+      "total_tokens": 3748,
+      "latency_ms": 2989
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "creative_index:ad_209",
+      "prompt_tokens": 3449,
+      "candidates_tokens": 350,
+      "thoughts_tokens": 0,
+      "output_tokens": 350,
+      "total_tokens": 3799,
+      "latency_ms": 2706
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_batch:ad_57,ad_63,ad_64,ad_65",
+      "prompt_tokens": 4731,
+      "candidates_tokens": 933,
+      "thoughts_tokens": 0,
+      "output_tokens": 933,
+      "total_tokens": 5664,
+      "latency_ms": 2793
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "purpose": "creative_batch:ad_45,ad_46,ad_47,ad_48",
+      "prompt_tokens": 5849,
+      "candidates_tokens": 600,
+      "thoughts_tokens": 2482,
+      "output_tokens": 3082,
+      "total_tokens": 8931,
+      "latency_ms": 12825
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "creative_batch:ad_66,ad_67,ad_68,ad_69",
+      "prompt_tokens": 8234,
+      "candidates_tokens": 890,
+      "thoughts_tokens": 0,
+      "output_tokens": 890,
+      "total_tokens": 9124,
+      "latency_ms": 3713
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "purpose": "creative_batch:ad_53,ad_54,ad_55,ad_56",
+      "prompt_tokens": 5868,
+      "candidates_tokens": 849,
+      "thoughts_tokens": 1467,
+      "output_tokens": 2316,
+      "total_tokens": 8184,
+      "latency_ms": 10423
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "creative_batch:ad_74,ad_75,ad_76,ad_77",
+      "prompt_tokens": 4752,
+      "candidates_tokens": 585,
+      "thoughts_tokens": 0,
+      "output_tokens": 585,
+      "total_tokens": 5337,
+      "latency_ms": 2783
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_batch:ad_70,ad_71,ad_72,ad_73",
+      "prompt_tokens": 5851,
+      "candidates_tokens": 752,
+      "thoughts_tokens": 0,
+      "output_tokens": 752,
+      "total_tokens": 6603,
+      "latency_ms": 3791
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_batch:ad_86,ad_87,ad_88,ad_89",
+      "prompt_tokens": 4748,
+      "candidates_tokens": 603,
+      "thoughts_tokens": 0,
+      "output_tokens": 603,
+      "total_tokens": 5351,
+      "latency_ms": 2308
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "creative_batch:ad_82,ad_83,ad_84,ad_85",
+      "prompt_tokens": 8151,
+      "candidates_tokens": 729,
+      "thoughts_tokens": 0,
+      "output_tokens": 729,
+      "total_tokens": 8880,
+      "latency_ms": 4484
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "creative_batch:ad_90,ad_91,ad_92,ad_93",
+      "prompt_tokens": 4757,
+      "candidates_tokens": 482,
+      "thoughts_tokens": 0,
+      "output_tokens": 482,
+      "total_tokens": 5239,
+      "latency_ms": 3697
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_batch:ad_94,ad_95,ad_96,ad_97",
+      "prompt_tokens": 4720,
+      "candidates_tokens": 511,
+      "thoughts_tokens": 0,
+      "output_tokens": 511,
+      "total_tokens": 5231,
+      "latency_ms": 3424
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_batch:ad_98,ad_99",
+      "prompt_tokens": 2432,
+      "candidates_tokens": 259,
+      "thoughts_tokens": 0,
+      "output_tokens": 259,
+      "total_tokens": 2691,
+      "latency_ms": 1642
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "purpose": "creative_batch:ad_33,ad_34,ad_35,ad_36",
+      "prompt_tokens": 21018,
+      "candidates_tokens": 149,
+      "thoughts_tokens": 3933,
+      "output_tokens": 4082,
+      "total_tokens": 25100,
+      "latency_ms": 20630
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "purpose": "creative_index:ad_33",
+      "prompt_tokens": 8763,
+      "candidates_tokens": 184,
+      "thoughts_tokens": 825,
+      "output_tokens": 1009,
+      "total_tokens": 9772,
+      "latency_ms": 6168
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "creative_index:ad_34",
+      "prompt_tokens": 1164,
+      "candidates_tokens": 126,
+      "thoughts_tokens": 0,
+      "output_tokens": 126,
+      "total_tokens": 1290,
+      "latency_ms": 1137
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "creative_index:ad_35",
+      "prompt_tokens": 2394,
+      "candidates_tokens": 238,
+      "thoughts_tokens": 0,
+      "output_tokens": 238,
+      "total_tokens": 2632,
+      "latency_ms": 1665
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "creative_index:ad_36",
+      "prompt_tokens": 8747,
+      "candidates_tokens": 217,
+      "thoughts_tokens": 0,
+      "output_tokens": 217,
+      "total_tokens": 8964,
+      "latency_ms": 4956
+    },
+    {
+      "model": "gemini-3-flash-preview",
+      "purpose": "creative_batch:ad_78,ad_79,ad_80,ad_81",
+      "prompt_tokens": 5853,
+      "candidates_tokens": 661,
+      "thoughts_tokens": 2471,
+      "output_tokens": 3132,
+      "total_tokens": 8985,
+      "latency_ms": 13180
+    }
+  ]
+}

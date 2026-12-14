@@ -1,0 +1,175 @@
+{
+  "case_id": "case_100",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:55:36.655997+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_100"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_100"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_100"
+      }
+    }
+  ],
+  "valid_source_ids_count": 35,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 9185,
+      "candidates_tokens": 1187,
+      "thoughts_tokens": 0,
+      "output_tokens": 1187,
+      "total_tokens": 10372,
+      "latency_ms": 3271
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "allocation_usd": 95.0
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_1383"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.73,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.98,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_128",
+        "scope": {
+          "scope_id": "scope_1384"
+        },
+        "spend_usd": 661.71,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_183",
+        "element": "ad copy caption opening",
+        "proposed_change": "Open caption with retailer stock availability prompt.",
+        "reference": "ab-test_251",
+        "source_id": "ab-test_251",
+        "reason": "Demonstrated lower cost per outcome ($3.70 vs $6.09) while maintaining secondary substitution rate limit."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_251",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_183) achieved a lower cost per outcome ($3.70) compared to Arm A control ad_127 ($6.09), with both passing the secondary substitution rate limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current rollout ads",
+          "isolated first-flavor shot"
+        ],
+        "varied": [
+          "opening scene flavor shot"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch rollout budget to the isolated flavor shot test variant if CPO drops and secondary substitution rate remains within the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_100",
+        "detail": "Campaign budget, scopes, and specific decision context."
+      },
+      {
+        "source_id": "ab-test_251",
+        "detail": "Completed A/B test comparing copy variations in the Northeast market."
+      }
+    ],
+    "rationale": "Allocate the $160 budget across the two approved markets using the baseline divisible greedy allocation ($95 to ad_127 in scope_1383 and $65 to ad_128 in scope_1384) while respecting active ad spending caps. The proposed creative comparison is currently awaiting approval and should not affect today's spend until formally tested."
+  }
+}

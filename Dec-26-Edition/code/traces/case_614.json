@@ -1,0 +1,126 @@
+{
+  "case_id": "case_614",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:21:06.136750+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_614"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_614"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_614"
+      }
+    }
+  ],
+  "valid_source_ids_count": 138,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 22211,
+      "candidates_tokens": 797,
+      "thoughts_tokens": 0,
+      "output_tokens": 797,
+      "total_tokens": 23008,
+      "latency_ms": 3819
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_23', 'scope_1373'), 135.0)] vs baseline=[(('ad_21', 'scope_1373'), 116.0), (('ad_23', 'scope_1373'), 19.0)]",
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_134'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1373"
+        },
+        "spend_usd": 770.24,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "element": "video content",
+        "proposed_change": "Retain the Santa shushing gesture and the purple gift message board.",
+        "reference": "00:04–00:10.0",
+        "source_id": "video-segment_501",
+        "reason": "Highest CTA click rate (4.28 per 100 starts) in the segment, maintaining the required brand elements."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy",
+          "CTA"
+        ],
+        "held_fixed": [
+          "media asset",
+          "audience",
+          "placement"
+        ],
+        "finding": "Treatment (ad_148) with 'See Details' CTA and new opening line significantly outperformed control (ad_21) with a CPO of 3.37 vs 7.67."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_683",
+        "detail": "Talent window cleared; requires physical Postal Service sign and presenter’s purple gift message board."
+      },
+      {
+        "source_id": "video-segment_501",
+        "detail": "High engagement segment for ad_23."
+      }
+    ],
+    "rationale": "Ad_23 is selected for the full budget allocation as it demonstrates a lower rejected claim rate (4.55%) compared to ad_21 (5.0%) while maintaining the same CPO. The creative must retain the physical Postal Service sign and the presenter's purple gift message board per the live production sign-off. Future iterations should prioritize the 'See Details' CTA based on the performance uplift observed in ab-test_134."
+  }
+}

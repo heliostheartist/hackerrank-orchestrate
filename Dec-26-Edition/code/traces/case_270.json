@@ -1,0 +1,125 @@
+{
+  "case_id": "case_270",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:01:46.251455+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_270"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_270"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_270"
+      }
+    }
+  ],
+  "valid_source_ids_count": 72,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13057,
+      "candidates_tokens": 814,
+      "thoughts_tokens": 0,
+      "output_tokens": 814,
+      "total_tokens": 13871,
+      "latency_ms": 2726
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_123'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_812"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_812"
+        },
+        "spend_usd": 936.88,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.08,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_176",
+        "element": "copy and CTA",
+        "proposed_change": "Adopt the 'Picking up one tiramisu tea?' opening and 'Learn More' CTA.",
+        "reference": "ab-test_123",
+        "source_id": "ab-test_123",
+        "reason": "Treatment arm (ad_176) significantly outperformed control (ad_102) in cost per outcome (3.74 vs 7.77) while maintaining secondary metric compliance."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_123",
+        "arms": [
+          "ad_102",
+          "ad_176"
+        ],
+        "varied": [
+          "copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "The treatment (ad_176) with the 'Picking up one tiramisu tea?' opening and 'Learn More' CTA achieved a CPO of 3.74 USD compared to 7.77 USD for the control (ad_102), both within the 8% cancellation limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_270",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_123",
+        "detail": "Performance data for copy and CTA optimization."
+      }
+    ],
+    "rationale": "The allocation is directed to scope_812 (Los Angeles mobile iOS) as it is the only eligible scope with remaining budget capacity. While ad_102 is the current baseline, evidence from ab-test_123 strongly suggests that updating the creative to include the 'Picking up one tiramisu tea?' opening and 'Learn More' CTA (as seen in ad_176) would significantly improve efficiency."
+  }
+}

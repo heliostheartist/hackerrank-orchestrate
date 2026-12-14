@@ -1,0 +1,179 @@
+{
+  "case_id": "case_57",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-15",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:54:10.430421+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_57"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_57"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_57"
+      }
+    }
+  ],
+  "valid_source_ids_count": 107,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16825,
+      "candidates_tokens": 1208,
+      "thoughts_tokens": 0,
+      "output_tokens": 1208,
+      "total_tokens": 18033,
+      "latency_ms": 4445
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "spend_usd": 428.28,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1085"
+        },
+        "spend_usd": 428.28,
+        "qualifying_outcomes": 68,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_1084"
+        },
+        "spend_usd": 404.44,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": null
+        }
+      },
+      {
+        "ad_variant_id": "ad_29",
+        "scope": {
+          "scope_id": "scope_1086"
+        },
+        "spend_usd": 504.4,
+        "qualifying_outcomes": 124,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.04,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "delivery_1967",
+        "arms": [
+          "delivery_1967"
+        ],
+        "varied": [
+          "eligibility/scope"
+        ],
+        "held_fixed": [
+          "ad variant"
+        ],
+        "finding": "Delivery 1967 serves as an ineligible reference extract (`scope_1084`, eligible = 0) where primary and secondary metrics are unavailable; thus, it does not provide a usable performance benchmark for current eligible spend."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_1967",
+        "detail": "Reference extract requested in the question for benchmark review."
+      },
+      {
+        "source_id": "scope_1085",
+        "detail": "The only eligible scope for this campaign case with fundable status."
+      }
+    ],
+    "rationale": "Delivery 1967 cannot serve as a usable benchmark because it corresponds to an ineligible scope (`scope_1084`) where primary outcomes and secondary metrics are unavailable. Budget is therefore allocated exclusively to the fundable and eligible placement in `scope_1085` using ad `ad_28` in accordance with the baseline greedy allocation."
+  }
+}

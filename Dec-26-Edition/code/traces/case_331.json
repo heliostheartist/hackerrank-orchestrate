@@ -1,0 +1,141 @@
+{
+  "case_id": "case_331",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:03:59.412262+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_331"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_331"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_331"
+      }
+    }
+  ],
+  "valid_source_ids_count": 111,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16735,
+      "candidates_tokens": 946,
+      "thoughts_tokens": 0,
+      "output_tokens": 946,
+      "total_tokens": 17681,
+      "latency_ms": 2893
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1243"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1243"
+        },
+        "spend_usd": 778.61,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.3,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_91",
+        "element": "ad copy",
+        "proposed_change": "Incorporate clear benefit icons (e.g., 🚚, 💸, ↩️) into Flipkart ad copy to highlight delivery and return policies.",
+        "reference": "ad_91",
+        "source_id": "ad_91",
+        "reason": "The peer ad (ad_91) uses visual cues to communicate value propositions like free delivery and easy returns, which can help reduce friction for first-time shoppers."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_641",
+        "arms": [
+          "ad_85",
+          "ad_190"
+        ],
+        "varied": [
+          "language",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "The treatment (ad_190) with Telugu copy and 'Learn More' CTA significantly outperformed the control (ad_85) with English copy and 'Shop Now' CTA, achieving a CPO of 3.23 USD vs 6.46 USD."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current English ad",
+          "Telugu ad with 'Learn More' CTA"
+        ],
+        "varied": [
+          "language",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "decision_rule": "Use Meesho's engagement interaction as a benchmark for future creative tests; if the new creative test achieves a lower CPO than the current 5.3 USD while maintaining a delivery failure rate below 10%, scale the new creative."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2187",
+        "detail": "Reference extract for Meesho peer performance."
+      },
+      {
+        "source_id": "ab-test_641",
+        "detail": "Evidence for language and CTA optimization impact."
+      }
+    ],
+    "rationale": "Ad 85 remains the most efficient fundable option in the Hyderabad scope. While Meesho's engagement metrics provide a benchmark, Flipkart's own A/B test results (ab-test_641) demonstrate that localizing copy to Telugu and using 'Learn More' CTAs significantly improves performance. Future tests should prioritize these elements to further drive down CPO."
+  }
+}

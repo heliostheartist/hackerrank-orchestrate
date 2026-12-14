@@ -1,0 +1,135 @@
+{
+  "case_id": "case_534",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:15:06.908994+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_534"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_534"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_534"
+      }
+    }
+  ],
+  "valid_source_ids_count": 55,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8072,
+      "candidates_tokens": 816,
+      "thoughts_tokens": 0,
+      "output_tokens": 816,
+      "total_tokens": 8888,
+      "latency_ms": 3985
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 8755,
+      "candidates_tokens": 772,
+      "thoughts_tokens": 0,
+      "output_tokens": 772,
+      "total_tokens": 9527,
+      "latency_ms": 3393
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "allocations_json[0] funds ('ad_184', 'scope_1331') which has no historical delivery by as_of=2026-08-29."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1331"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1331"
+        },
+        "spend_usd": 678.9,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_184",
+        "element": "copy",
+        "proposed_change": "Adopt the copy structure from ad_184 for future campaigns.",
+        "reference": "ab-test_565",
+        "source_id": "ab-test_565",
+        "reason": "A/B testing shows this copy structure significantly outperforms the incumbent (ad_131) in other scopes."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_565",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "The variant (ad_184) achieved a lower CPO (5.6 USD) compared to the incumbent (ad_131, 11.2 USD) while maintaining a secondary failure rate of 8.77%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_565",
+        "detail": "Performance benchmark for ad_184 vs ad_131."
+      },
+      {
+        "source_id": "scope_1331",
+        "detail": "Only eligible scope for budget allocation with confirmed historical delivery."
+      }
+    ],
+    "rationale": "Ad_131 is allocated the full budget as it is the only ad with confirmed historical delivery and performance metrics within the eligible scope (scope_1331). While ad_184 showed superior performance in external A/B tests, it lacks historical delivery in the current scope, making ad_131 the reliable choice for immediate allocation."
+  }
+}

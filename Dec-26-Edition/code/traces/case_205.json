@@ -1,0 +1,158 @@
+{
+  "case_id": "case_205",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:59:31.033887+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_205"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_205"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_205"
+      }
+    }
+  ],
+  "valid_source_ids_count": 44,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 9098,
+      "candidates_tokens": 1078,
+      "thoughts_tokens": 0,
+      "output_tokens": 1078,
+      "total_tokens": 10176,
+      "latency_ms": 3048
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1392"
+        },
+        "allocation_usd": 85.0
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1393"
+        },
+        "allocation_usd": 55.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1392"
+        },
+        "spend_usd": 860.97,
+        "qualifying_outcomes": 275,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_64",
+        "scope": {
+          "scope_id": "scope_1393"
+        },
+        "spend_usd": 860.97,
+        "qualifying_outcomes": 198,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.35,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.65,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_64",
+        "element": "ad copy",
+        "proposed_change": "Explain the first session more plainly as tested in prior completed tests.",
+        "reference": null,
+        "source_id": "ab-test_501",
+        "reason": "Prior A/B tests (e.g., ab-test_501) demonstrate that adding explicit first-session framing improves efficiency."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_63 (Control)",
+          "ad_164 (Plain session explanation)"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "decision_rule": "Awaiting approval; do not allocate budget to unapproved test arms today. Allocate fully to proven baseline ads meeting secondary limits."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_1392",
+        "detail": "Designated area A allocation capped at $85.00 by active ad limit ad-limit_510."
+      },
+      {
+        "source_id": "scope_1393",
+        "detail": "Designated area B allocation set to remainder ($55.00) up to $140.00 total budget."
+      },
+      {
+        "source_id": "ab-test_501",
+        "detail": "Completed A/B test evaluating plain first-session copy framing."
+      }
+    ],
+    "rationale": "Split the $140 budget across the two approved markets by allocating $85.00 to ad_63 in designated area A (matching the active ad limit) and the remaining $55.00 to ad_64 in designated area B. The proposed creative comparison regarding clearer first-session explanation is currently awaiting approval and should not affect today's spend clearance."
+  }
+}

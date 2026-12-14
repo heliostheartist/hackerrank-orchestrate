@@ -1,0 +1,122 @@
+{
+  "case_id": "case_433",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:07:43.382233+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_433"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_433"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_433"
+      }
+    }
+  ],
+  "valid_source_ids_count": 69,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11446,
+      "candidates_tokens": 706,
+      "thoughts_tokens": 0,
+      "output_tokens": 706,
+      "total_tokens": 12152,
+      "latency_ms": 6065
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_253"
+        },
+        "allocation_usd": 110.0
+      }
+    ],
+    "unallocated_budget_usd": 30,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_24",
+        "scope": {
+          "scope_id": "scope_253"
+        },
+        "spend_usd": 90.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_150",
+        "element": "ad copy opening",
+        "proposed_change": "Use the opening line 'Find out who owns each API before your next platform review.'",
+        "reference": "N/A",
+        "source_id": "ab-test_244",
+        "reason": "Historical A/B testing (ab-test_244) showed this opening line significantly improved performance compared to the control."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_24",
+          "ad_149"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch to the opening line 'Find out who owns each API before your next platform review.' if CPO drops and secondary rate stays within limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_433",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_244",
+        "detail": "Historical performance of opening line variation."
+      }
+    ],
+    "rationale": "Allocated the remaining budget to the only eligible US scope (scope_253) using the current high-performing ad (ad_24). A/B testing is proposed to test the opening line variation that previously demonstrated success in similar platform engineering lead audiences."
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "case_id": "case_502",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-31",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:12:25.388371+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_502"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_502"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_502"
+      }
+    }
+  ],
+  "valid_source_ids_count": 69,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11288,
+      "candidates_tokens": 671,
+      "thoughts_tokens": 0,
+      "output_tokens": 671,
+      "total_tokens": 11959,
+      "latency_ms": 2871
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1321"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_01",
+        "scope": {
+          "scope_id": "scope_1321"
+        },
+        "spend_usd": 341.72,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_393",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Adding a pre-check instruction to the copy and changing CTA to 'See Details' significantly improved CPO (3.57 vs 7.74) while maintaining eligibility rates."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2294",
+        "detail": "Historical reference extract for New York City performance."
+      },
+      {
+        "source_id": "ab-test_393",
+        "detail": "Benchmark for copy and CTA optimization."
+      }
+    ],
+    "rationale": "The past campaign report (delivery_2294) serves as a useful benchmark, confirming that New York City (scope_1321) is a high-performing, eligible region. Ad 01 is the most efficient fundable ad in this scope with a CPO of 5.34 USD, well within the secondary rejection rate limit. I have allocated the full 120 USD budget to ad_01 in scope_1321, as it is the only eligible, fundable placement."
+  }
+}

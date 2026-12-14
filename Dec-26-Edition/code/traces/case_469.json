@@ -1,0 +1,114 @@
+{
+  "case_id": "case_469",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-08",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:10:11.442183+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_469"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_469"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_469"
+      }
+    }
+  ],
+  "valid_source_ids_count": 67,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10648,
+      "candidates_tokens": 653,
+      "thoughts_tokens": 0,
+      "output_tokens": 653,
+      "total_tokens": 11301,
+      "latency_ms": 2325
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1309"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1309"
+        },
+        "spend_usd": 796.6,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_318",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Adding an opening line ('Check whether your Android model qualifies...') significantly improved CPO from 8.71 to 3.83 USD while maintaining secondary metric compliance."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2278",
+        "detail": "Reference extract for campaign performance review."
+      },
+      {
+        "source_id": "ab-test_318",
+        "detail": "Evidence that adding a qualifying opening line to ad copy improves performance."
+      }
+    ],
+    "rationale": "Ad 37 is the most efficient eligible performer in the current scope (scope_1309) with a CPO of 5.31 USD and a compliant invalid estimate rate. While past reports (e.g., delivery_2278) provide context, they are not directly usable as benchmarks due to different eligibility criteria. The budget is fully allocated to ad_37 to maximize outcomes within the 155 USD limit."
+  }
+}

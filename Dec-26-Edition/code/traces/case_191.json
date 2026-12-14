@@ -1,0 +1,95 @@
+{
+  "case_id": "case_191",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:59:04.785433+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_191"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_191"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_191"
+      }
+    }
+  ],
+  "valid_source_ids_count": 91,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16074,
+      "candidates_tokens": 489,
+      "thoughts_tokens": 0,
+      "output_tokens": 489,
+      "total_tokens": 16563,
+      "latency_ms": 2260
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_757"
+        },
+        "allocation_usd": 75.0
+      }
+    ],
+    "unallocated_budget_usd": 75,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_118",
+        "scope": {
+          "scope_id": "scope_757"
+        },
+        "spend_usd": 971.3,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.89,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_203",
+        "detail": "Approved local backup capacity for scope_757."
+      },
+      {
+        "source_id": "ad-limit_201",
+        "detail": "California scope_756 is currently ineligible due to stock refresh."
+      }
+    ],
+    "rationale": "The California scope (scope_756) is currently ineligible for spend due to stock constraints. The Florida scope (scope_757) remains eligible and is performing well within the secondary return rate limit. We have allocated the remaining USD 75.0 capacity to the Florida scope as per the approved local backup limit."
+  }
+}

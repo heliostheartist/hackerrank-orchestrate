@@ -1,0 +1,118 @@
+{
+  "case_id": "case_227",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:00:13.789018+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_227"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_227"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_227"
+      }
+    }
+  ],
+  "valid_source_ids_count": 26,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 6588,
+      "candidates_tokens": 675,
+      "thoughts_tokens": 0,
+      "output_tokens": 675,
+      "total_tokens": 7263,
+      "latency_ms": 2265
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_435"
+        },
+        "allocation_usd": 77.0
+      }
+    ],
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_435"
+        },
+        "spend_usd": 94.21,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "net_value",
+          "value": 409.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.83,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_474",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Arm B (ad_182) outperformed Arm A (ad_123) in qualifying outcomes (176 vs 104) and net value, while maintaining a return rate within the 8% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_227",
+        "detail": "Budget and success criteria."
+      },
+      {
+        "source_id": "ad-limit_92",
+        "detail": "Active ad limit for ad_124."
+      },
+      {
+        "source_id": "ab-test_474",
+        "detail": "Historical performance of copy variations."
+      }
+    ],
+    "rationale": "We allocated the maximum allowable $77 to ad_124, which is the only fundable ad currently meeting the 10-outcome threshold and secondary return rate limit. Ad_123 is not fundable as it lacks confirmed outcomes. The remaining $78 is unallocated as no other ads meet the eligibility and performance criteria required for funding."
+  }
+}

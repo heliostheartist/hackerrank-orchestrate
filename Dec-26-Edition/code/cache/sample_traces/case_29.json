@@ -1,0 +1,91 @@
+{
+  "case_id": "case_29",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-09-08",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:52:44.502596+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_29"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_29"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_29"
+      }
+    }
+  ],
+  "valid_source_ids_count": 98,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13347,
+      "candidates_tokens": 494,
+      "thoughts_tokens": 0,
+      "output_tokens": 494,
+      "total_tokens": 13841,
+      "latency_ms": 2093
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_55"
+        },
+        "allocation_usd": 96.0
+      }
+    ],
+    "unallocated_budget_usd": 49,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_55"
+        },
+        "spend_usd": 60.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "sandbox_publish_verification_rate",
+          "value": 93.75,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 90.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_470",
+        "detail": "Texas delivery for ad_132 in scope_55 meeting eligibility and secondary limits."
+      }
+    ],
+    "rationale": "Scope 55 in Texas is eligible and meets the secondary verification limit (93.75% >= 90.0%) with a confirmed cost per outcome of $4.00, earning the maximum allowed spend of $96.00. Overseas scopes like Dublin and Mexico City cannot receive funds because they are explicitly marked ineligible (eligible: 0). The highest verified-publish count in the archive is 26 qualifying outcomes from scope_80 (delivery_473), but that scope is ineligible for the Texas sandbox budget allocation."
+  }
+}

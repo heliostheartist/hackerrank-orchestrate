@@ -1,0 +1,116 @@
+{
+  "case_id": "case_219",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:00:00.019624+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_219"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_219"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_219"
+      }
+    }
+  ],
+  "valid_source_ids_count": 182,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 25701,
+      "candidates_tokens": 649,
+      "thoughts_tokens": 0,
+      "output_tokens": 649,
+      "total_tokens": 26350,
+      "latency_ms": 2294
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_146', 'scope_137'), 130.0)] vs baseline=[(('ad_13', 'scope_137'), 130.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_137"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_146",
+        "scope": {
+          "scope_id": "scope_137"
+        },
+        "spend_usd": 528.08,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_219",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "The treatment (ad_146) with the added pickup time caption significantly outperformed the incumbent (ad_13) in cost per outcome (4.58 USD vs 8.46 USD) while maintaining a safe uninstall rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_219",
+        "detail": "Performance comparison between ad_13 and ad_146 in Seattle."
+      },
+      {
+        "source_id": "scope_137",
+        "detail": "Eligible scope for Seattle iPhone users."
+      }
+    ],
+    "rationale": "The A/B test (ab-test_219) confirms that ad_146, which includes the specific pickup time instruction in the caption, is significantly more efficient than the incumbent ad_13. Given the objective of minimizing cost per outcome within the Seattle scope, ad_146 is the clear choice for the next booking."
+  }
+}

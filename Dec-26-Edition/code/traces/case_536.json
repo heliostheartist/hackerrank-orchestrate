@@ -1,0 +1,145 @@
+{
+  "case_id": "case_536",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:14:58.361715+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_536"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_536"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_536"
+      }
+    }
+  ],
+  "valid_source_ids_count": 161,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 24818,
+      "candidates_tokens": 959,
+      "thoughts_tokens": 0,
+      "output_tokens": 959,
+      "total_tokens": 25777,
+      "latency_ms": 4035
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "timestamp_not_exact_vsm_segment: ad_205 ref=00:20.7–00:24.5"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_205",
+        "scope": {
+          "scope_id": "scope_1333"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_205",
+        "scope": {
+          "scope_id": "scope_1333"
+        },
+        "spend_usd": 362.2,
+        "qualifying_outcomes": 46,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.87,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_205",
+        "element": "video closing",
+        "proposed_change": "Test a variation that emphasizes the 'Start selling in minutes' messaging found in the higher-performing ad_204.",
+        "reference": "00:20.7–00:24.5",
+        "source_id": "video-segment_585",
+        "reason": "Ad_204's closing segment shows higher retention and CTA engagement potential compared to the current ad_205 closing."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_536",
+        "arms": [
+          "ad_204",
+          "ad_205"
+        ],
+        "varied": [
+          "CTA",
+          "presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "offer",
+          "destination"
+        ],
+        "finding": "Ad_205 (Sign Up) outperformed Ad_204 (Learn More) with a CPO of 7.87 USD vs 10.65 USD."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_205 (current)",
+          "ad_205 with ad_204 closing"
+        ],
+        "varied": [
+          "closing scene"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if CPO drops and secondary rate remains <= 2.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_536",
+        "detail": "Completed A/B test confirming ad_205 as the superior variant for US Eastern."
+      },
+      {
+        "source_id": "video-segment_585",
+        "detail": "Retention and engagement data for ad_204 closing segment."
+      }
+    ],
+    "rationale": "Ad_205 is the clear winner from the recent A/B test (ab-test_536) with a significantly lower CPO of 7.87 USD compared to 10.65 USD for ad_204. I have allocated the full remaining budget to ad_205. A follow-up test is proposed to integrate the higher-performing closing segment from ad_204 into the ad_205 creative to further optimize conversion."
+  }
+}

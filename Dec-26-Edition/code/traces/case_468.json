@@ -1,0 +1,146 @@
+{
+  "case_id": "case_468",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:10:07.445957+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_468"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_468"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_468"
+      }
+    }
+  ],
+  "valid_source_ids_count": 37,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7695,
+      "candidates_tokens": 1028,
+      "thoughts_tokens": 0,
+      "output_tokens": 1028,
+      "total_tokens": 8723,
+      "latency_ms": 2930
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_947"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_947"
+        },
+        "spend_usd": 804.1,
+        "qualifying_outcomes": 253,
+        "primary": {
+          "name": "net_value",
+          "value": 9821.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_948"
+        },
+        "spend_usd": 804.1,
+        "qualifying_outcomes": 187,
+        "primary": {
+          "name": "net_value",
+          "value": 7049.9,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_182",
+        "element": "ad copy",
+        "proposed_change": "Use the 'Check availability... first' opening line tested in ab-test_474.",
+        "reference": "ab-test_474",
+        "source_id": "ab-test_474",
+        "reason": "The treatment arm (ad_182) consistently outperformed the control (ad_123) in net contribution in both A/B tests."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_474",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "The treatment (ad_182) generated significantly higher net value (6749.68 vs 3725.68) while maintaining a return rate (7.53%) below the 8% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_468",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_474",
+        "detail": "Performance data for ad copy variation."
+      }
+    ],
+    "rationale": "The budget is fully allocated to the New York scope (scope_947) as it is the only scope with remaining capacity and high performance. While ad_124 is eligible in Massachusetts, its active limit is fully utilized. I recommend adopting the copy from ad_182, which demonstrated superior net contribution in A/B testing while remaining within the return rate limit."
+  }
+}

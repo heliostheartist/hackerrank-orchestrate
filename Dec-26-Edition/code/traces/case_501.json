@@ -1,0 +1,125 @@
+{
+  "case_id": "case_501",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-18",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:12:21.799056+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_501"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_501"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_501"
+      }
+    }
+  ],
+  "valid_source_ids_count": 32,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8707,
+      "candidates_tokens": 784,
+      "thoughts_tokens": 0,
+      "output_tokens": 784,
+      "total_tokens": 9491,
+      "latency_ms": 3883
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_501'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_181"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_164",
+        "scope": {
+          "scope_id": "scope_181"
+        },
+        "spend_usd": 516.84,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 3.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_164",
+        "element": "ad copy",
+        "proposed_change": "Use the opening line: 'Eligible adults can open the fantasy app to see the Battle Royale format.'",
+        "reference": "N/A",
+        "source_id": "ab-test_501",
+        "reason": "This specific copy edit significantly improved performance compared to the control (ad_63) in the same scope."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_501",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA label",
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' reduced CPO from 6.63 USD to 3.19 USD while maintaining eligibility rejection rates below the 5% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_501",
+        "detail": "Confirmed performance improvement from adding the specific opening line to ad copy."
+      },
+      {
+        "source_id": "scope_181",
+        "detail": "Only eligible scope for budget allocation."
+      }
+    ],
+    "rationale": "The account team can claim that adding the opening line 'Eligible adults can open the fantasy app to see the Battle Royale format.' to the ad copy is responsible for the improved performance, as evidenced by the results of ab-test_501. This edit should be repeated across other creative assets targeting the same audience. Budget is allocated to ad_164 as it is the highest-performing variant within the eligible scope."
+  }
+}

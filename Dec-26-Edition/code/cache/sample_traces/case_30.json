@@ -1,0 +1,154 @@
+{
+  "case_id": "case_30",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-21",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:53:02.101785+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_30"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_30"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_30"
+      }
+    }
+  ],
+  "valid_source_ids_count": 153,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 24889,
+      "candidates_tokens": 869,
+      "thoughts_tokens": 0,
+      "output_tokens": 869,
+      "total_tokens": 25758,
+      "latency_ms": 2537
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 25622,
+      "candidates_tokens": 838,
+      "thoughts_tokens": 0,
+      "output_tokens": 838,
+      "total_tokens": 26460,
+      "latency_ms": 3621
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "evidence_refs_json[0].source_id 'campaign_29' does not exist or is not visible at as_of=2026-10-21."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_71"
+        },
+        "allocation_usd": 71.0
+      },
+      {
+        "ad_variant_id": "ad_137",
+        "scope": {
+          "scope_id": "scope_27"
+        },
+        "allocation_usd": 81.0
+      }
+    ],
+    "unallocated_budget_usd": 36,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_135",
+        "scope": {
+          "scope_id": "scope_71"
+        },
+        "spend_usd": 58.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "starter_review_test_failure_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 16.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_137",
+        "scope": {
+          "scope_id": "scope_27"
+        },
+        "spend_usd": 55.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "starter_review_test_failure_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 16.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current copy",
+          "test-focused copy"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Run the starter tests before submitting your first agent-change review. Switch to this copy if the starter_review_test_failure_rate drops below 16%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_494",
+        "detail": "Performance data for ad_135 in West Coast."
+      },
+      {
+        "source_id": "delivery_486",
+        "detail": "Performance data for ad_137 in Northeast."
+      }
+    ],
+    "rationale": "Allocated the remaining budget to the most efficient ads in the Northeast and West Coast scopes that currently meet the secondary test failure rate limit. Proposed a copy test to further optimize the starter review process by explicitly instructing developers to run tests first."
+  }
+}

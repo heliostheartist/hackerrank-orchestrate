@@ -1,0 +1,190 @@
+{
+  "case_id": "case_283",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-28",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:02:12.890801+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_283"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_283"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_283"
+      }
+    }
+  ],
+  "valid_source_ids_count": 149,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 20603,
+      "candidates_tokens": 1368,
+      "thoughts_tokens": 0,
+      "output_tokens": 1368,
+      "total_tokens": 21971,
+      "latency_ms": 3903
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1210"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_1210"
+        },
+        "spend_usd": 1349.4,
+        "qualifying_outcomes": 195,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1210"
+        },
+        "spend_usd": 1349.4,
+        "qualifying_outcomes": 143,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.44,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rule",
+          "value": 7.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_42",
+        "scope": {
+          "scope_id": "scope_1211"
+        },
+        "spend_usd": 1589.25,
+        "qualifying_outcomes": 325,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.89,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_fold8_return_rate",
+          "value": 7.69,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "element": "peer creative messaging inspiration",
+        "proposed_change": "Incorporate direct feature notification callouts in messaging similar to peer creative focus.",
+        "reference": "delivery_2143",
+        "source_id": "delivery_2143",
+        "reason": "Peer ad ad_44 successfully drove high outbound engagement in California feed placements by focusing on inner circle messaging."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_107",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption headline prefix"
+        ],
+        "held_fixed": [
+          "offer",
+          "CTA",
+          "media",
+          "body copy",
+          "market",
+          "channel",
+          "delivery dates"
+        ],
+        "finding": "Arm 2 (ad_156) achieved a significantly lower CPO ($3.47) compared to Arm 1 incumbent ad_41 ($7.28) while meeting the secondary return rate limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_41 incumbent",
+          "ad_156 group chat prefix variant"
+        ],
+        "varied": [
+          "caption copy prefix"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Google Pixel's engagement metrics cannot be directly mapped to Samsung's engagement target since Pixel ad delivery lacks confirmed primary outcome data; set future engagement targets based on internal A/B test conversion lifts (such as ab-test_107)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2143",
+        "detail": "Reference extract used for peer engagement analysis."
+      },
+      {
+        "source_id": "ab-test_107",
+        "detail": "Completed A/B test demonstrating caption prefix efficacy."
+      }
+    ],
+    "rationale": "Budget is allocated entirely to ad_41 under scope_1210 as the fundable, eligible placement meeting all secondary return rate limits. Google Pixel ad data from delivery_2143 shows high outbound clicks but lacks confirmed qualifying outcomes, so Google Pixel engagement cannot establish a direct target for future Samsung tests. Retained Fold8 switcher orders should continue to fund ad placements in eligible California ZIP codes (scope_1210) where cost per retained order remains within threshold ($6.92 CPO)."
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "case_id": "case_60",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-23",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:54:16.464728+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_60"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_60"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_60"
+      }
+    }
+  ],
+  "valid_source_ids_count": 79,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10182,
+      "candidates_tokens": 846,
+      "thoughts_tokens": 0,
+      "output_tokens": 846,
+      "total_tokens": 11028,
+      "latency_ms": 3740
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_343"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_71",
+        "scope": {
+          "scope_id": "scope_343"
+        },
+        "spend_usd": 373.48,
+        "qualifying_outcomes": 40,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_167",
+        "element": "ad copy",
+        "proposed_change": "Use the copy structure from ad_167 (which adds specific location context) as it demonstrated superior performance in A/B tests (ab-test_457, ab-test_52) compared to the control ad_71.",
+        "reference": "N/A",
+        "source_id": "ab-test_457",
+        "reason": "A/B testing shows that adding specific location context to the caption significantly improves CPO (4.35 USD vs 7.34 USD)."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_457",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy"
+        ],
+        "held_fixed": [
+          "offer",
+          "CTA",
+          "media",
+          "market",
+          "channel"
+        ],
+        "finding": "Adding location context to the caption (ad_167) outperformed the control (ad_71) with a CPO of 4.35 USD vs 7.34 USD, both passing the invalid campaign code rate limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_60",
+        "detail": "Campaign objectives, budget, and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_457",
+        "detail": "Performance comparison between ad_71 and ad_167."
+      }
+    ],
+    "rationale": "Ad_71 is the only eligible ad variant currently active in the qualifying Nashik scope (scope_343) that meets the secondary invalid campaign code rate limit. While A/B test results (ab-test_457) suggest that ad_167 (which includes additional location context) performs better, it is not currently deployed in the eligible scope. Therefore, the budget is allocated to the existing eligible ad_71 to ensure continuity, with a recommendation to update the copy to match the higher-performing variant."
+  }
+}

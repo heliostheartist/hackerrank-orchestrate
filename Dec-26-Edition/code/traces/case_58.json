@@ -1,0 +1,144 @@
+{
+  "case_id": "case_58",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:54:24.357026+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_58"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_58"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_58"
+      }
+    }
+  ],
+  "valid_source_ids_count": 42,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7710,
+      "candidates_tokens": 802,
+      "thoughts_tokens": 0,
+      "output_tokens": 802,
+      "total_tokens": 8512,
+      "latency_ms": 2492
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 8376,
+      "candidates_tokens": 806,
+      "thoughts_tokens": 0,
+      "output_tokens": 806,
+      "total_tokens": 9182,
+      "latency_ms": 2433
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "evidence_refs_json[1].source_id 'campaign_28' does not exist or is not visible at as_of=2026-08-28."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_241"
+        },
+        "spend_usd": 615.9,
+        "qualifying_outcomes": 55,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.2,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.89,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_58",
+        "arms": [
+          "ad_131",
+          "ad_184"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "The incumbent (ad_131) has confirmed primary and secondary metrics. The newer variant (ad_184) has pending primary outcomes due to migration reconciliation, preventing a definitive performance comparison at this time."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_131",
+          "ad_184"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Wait for the 2026-09-01 settlement of ad_184 outcomes to determine if the lower CPO trend holds and if it remains within the 10% secondary failure rate limit before switching."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_58",
+        "detail": "Comparison of ad_131 and ad_184 performance in Texas scope."
+      },
+      {
+        "source_id": "secondary-report_795",
+        "detail": "Confirmed secondary metric report for ad_131."
+      }
+    ],
+    "rationale": "Ad_131 is the only variant with confirmed primary outcomes and is currently meeting the secondary failure rate limit. Ad_184 shows promise but has pending outcomes until 2026-09-01, making it ineligible for immediate funding. I have allocated the full budget to the confirmed incumbent, ad_131."
+  }
+}

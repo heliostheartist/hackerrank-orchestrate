@@ -1,0 +1,97 @@
+{
+  "case_id": "case_64",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:54:28.604111+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_64"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_64"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_64"
+      }
+    }
+  ],
+  "valid_source_ids_count": 20,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 5936,
+      "candidates_tokens": 512,
+      "thoughts_tokens": 0,
+      "output_tokens": 512,
+      "total_tokens": 6448,
+      "latency_ms": 2078
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_132', 'scope_1089'), 120.0)] vs baseline=[(('ad_131', 'scope_1089'), 120.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1089"
+        },
+        "spend_usd": 294.12,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.17,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_64",
+        "detail": "Placement approval requires the shipped creative to use views-without-conversions creative and copy."
+      },
+      {
+        "source_id": "scope_1089",
+        "detail": "Only scope 1089 is eligible for funding."
+      }
+    ],
+    "rationale": "Ad 132 is selected because it is the only eligible ad that utilizes the required 'views-without-conversions' creative and copy, while also demonstrating a lower first-sandbox-publish-failure-rate (6.35%) compared to ad 131 (7.84%). The draft-to-publish step should follow the high-level benefit to maintain the narrative flow established in the campaign brief."
+  }
+}

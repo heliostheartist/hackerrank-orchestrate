@@ -1,0 +1,120 @@
+{
+  "case_id": "case_449",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-26",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:08:34.934543+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_449"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_449"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_449"
+      }
+    }
+  ],
+  "valid_source_ids_count": 74,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11502,
+      "candidates_tokens": 767,
+      "thoughts_tokens": 0,
+      "output_tokens": 767,
+      "total_tokens": 12269,
+      "latency_ms": 2418
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_173",
+        "scope": {
+          "scope_id": "scope_206"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_173",
+        "scope": {
+          "scope_id": "scope_206"
+        },
+        "spend_usd": 638.85,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_air_monarch_iv_return_rate",
+          "value": 9.17,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_173",
+        "element": "ad copy",
+        "proposed_change": "Include a 'Size Guide' link or interactive size-fit tool on the landing page to reduce uncertainty.",
+        "reference": "N/A",
+        "source_id": "ab-test_449",
+        "reason": "While the size-check caption improved CPO, the return rate remains close to the 10% limit; proactive sizing tools can further mitigate return risk."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_449",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy"
+        ],
+        "held_fixed": [
+          "offer",
+          "CTA",
+          "media",
+          "audience",
+          "placement"
+        ],
+        "finding": "The treatment (ad_173) significantly improved CPO (5.32 vs 9.83) while maintaining a return rate (9.17%) below the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_449",
+        "detail": "Comparison of incumbent (ad_92) vs treatment (ad_173) in California."
+      }
+    ],
+    "rationale": "The test (ab-test_449) confirms that adding the size-check caption (ad_173) significantly improves cost per retained order while keeping the return rate within the 10% limit. Ad_173 is the clear winner and is allocated the full available budget for the California scope. To further reduce return risk, I recommend implementing a digital size-fit tool on the landing page."
+  }
+}

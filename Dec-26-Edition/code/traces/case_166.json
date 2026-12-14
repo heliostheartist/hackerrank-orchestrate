@@ -1,0 +1,175 @@
+{
+  "case_id": "case_166",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:58:13.385833+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_166"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_166"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_166"
+      }
+    }
+  ],
+  "valid_source_ids_count": 103,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 17883,
+      "candidates_tokens": 1312,
+      "thoughts_tokens": 0,
+      "output_tokens": 1312,
+      "total_tokens": 19195,
+      "latency_ms": 3600
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_166'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_179",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 225,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_113",
+        "scope": {
+          "scope_id": "scope_223"
+        },
+        "spend_usd": 1050.3,
+        "qualifying_outcomes": 99,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.61,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_114",
+        "scope": {
+          "scope_id": "scope_224"
+        },
+        "spend_usd": 892.71,
+        "qualifying_outcomes": 270,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.31,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 8.62,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_179",
+        "element": "caption opening line",
+        "proposed_change": "Prepend the opening line 'Run the required workflow before publishing your first project.'",
+        "reference": null,
+        "source_id": "ab-test_166",
+        "reason": "Successfully reduced cost per verified first published project from $10.61 (ad_113) to $4.67 (ad_179) while maintaining a verification failure rate below the 10.0% secondary limit."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_166",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_113) yielded a CPO of $10.61 with an 8.80% failure rate. Arm B (ad_179), which added the workflow reminder opening line, improved CPO to $4.67 with an 8.54% failure rate, both meeting the <= 10.0% secondary limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_166",
+        "detail": "Controlled A/B test isolating the creative copy addition in the Northeast scope."
+      },
+      {
+        "source_id": "scope_223",
+        "detail": "Eligible client scope with max spend limit of USD 145.0."
+      }
+    ],
+    "rationale": "We can claim that adding the opening instruction 'Run the required workflow before publishing your first project' (tested in ab-test_166) significantly improves performance, reducing CPO from $10.61 (ad_113) to $4.67 (ad_179) in scope_223 while maintaining verification failure rates below the 10.0% limit. This successful creative edit can be repeated on any campaigns targeting new builders working from starter briefs. Budget is fully allocated to ad_179 on eligible scope_223."
+  }
+}

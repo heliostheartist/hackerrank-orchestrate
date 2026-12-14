@@ -1,0 +1,126 @@
+{
+  "case_id": "case_302",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:03:09.769633+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_302"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_302"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_302"
+      }
+    }
+  ],
+  "valid_source_ids_count": 103,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 18047,
+      "candidates_tokens": 700,
+      "thoughts_tokens": 0,
+      "output_tokens": 700,
+      "total_tokens": 18747,
+      "latency_ms": 3704
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 18604,
+      "candidates_tokens": 629,
+      "thoughts_tokens": 0,
+      "output_tokens": 629,
+      "total_tokens": 19233,
+      "latency_ms": 3851
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "allocations_json[0] funds ('ad_181', 'scope_229') with secondary status='pending', meets_limit=None."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_229"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_117",
+        "scope": {
+          "scope_id": "scope_229"
+        },
+        "spend_usd": 896.07,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 9.32,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_302",
+        "arms": [
+          "ad_117",
+          "ad_181"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "The treatment (ad_181) showed lower CPO, but its secondary return rate is pending until 2026-07-21. Per policy, only confirmed metrics passing secondary limits are fundable."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_302",
+        "detail": "A/B test results for California scope."
+      },
+      {
+        "source_id": "scope_229",
+        "detail": "California scope eligibility and budget constraints."
+      }
+    ],
+    "rationale": "The treatment ad (ad_181) has a pending secondary metric status, making it ineligible for funding under current rules. Therefore, the budget is allocated to the control ad (ad_117), which is confirmed to meet the secondary return rate limit."
+  }
+}

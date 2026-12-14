@@ -1,0 +1,170 @@
+{
+  "case_id": "case_112",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:56:26.737996+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_112"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_112"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_112"
+      }
+    }
+  ],
+  "valid_source_ids_count": 101,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16686,
+      "candidates_tokens": 1007,
+      "thoughts_tokens": 0,
+      "output_tokens": 1007,
+      "total_tokens": 17693,
+      "latency_ms": 3177
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "json_format_followup",
+      "prompt_tokens": 17526,
+      "candidates_tokens": 1133,
+      "thoughts_tokens": 0,
+      "output_tokens": 1133,
+      "total_tokens": 18659,
+      "latency_ms": 2881
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 17556,
+      "candidates_tokens": 1093,
+      "thoughts_tokens": 0,
+      "output_tokens": 1093,
+      "total_tokens": 18649,
+      "latency_ms": 2751
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "evidence_refs_json[1].source_id 'compute_performance' does not exist or is not visible at as_of=2026-11-20."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_112'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_172",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_172",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "spend_usd": 863.12,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 8.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_204"
+        },
+        "spend_usd": 863.12,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.71,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 9.09,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_172",
+        "element": "headline and CTA",
+        "proposed_change": "Use caption opening 'Check delivery for your PIN code before browsing the first-order offer.' and CTA 'Learn More'.",
+        "reference": null,
+        "source_id": "ab-test_112",
+        "reason": "Completed A/B test (ab-test_112) demonstrates that adding the PIN-code delivery check headline and changing the CTA to 'Learn More' successfully reduced cost per completed first app order from $7.71 to $3.85 while maintaining delivery failure rate well within the 10% limit."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_112",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_85, control) achieved CPO of $7.71 with 9.09% delivery failure rate. Arm B (ad_172, treatment) achieved CPO of $3.85 with 8.85% delivery failure rate, successfully improving first paid delivered eligible app orders."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_112",
+        "detail": "Completed A/B test isolating the creative edit (PIN-code delivery check headline and Learn More CTA)."
+      }
+    ],
+    "rationale": "We can claim that adding the PIN-code delivery check headline and changing the CTA from 'Shop Now' to 'Learn More' (as tested in ab-test_112) significantly improves performance, cutting the cost per qualifying first app order from $7.71 to $3.85 while keeping delivery failure rate at 8.85% (within the 10% limit). This creative edit can be repeated across eligible regional campaigns targeting new Flipkart shoppers, and the active budget of $120.00 is fully allocated to the winning variant ad_172 in scope_204."
+  }
+}

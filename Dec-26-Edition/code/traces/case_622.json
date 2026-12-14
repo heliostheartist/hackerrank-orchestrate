@@ -1,0 +1,123 @@
+{
+  "case_id": "case_622",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:21:37.526308+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_622"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_622"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_622"
+      }
+    }
+  ],
+  "valid_source_ids_count": 37,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7362,
+      "candidates_tokens": 810,
+      "thoughts_tokens": 0,
+      "output_tokens": 810,
+      "total_tokens": 8172,
+      "latency_ms": 3009
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1070"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1070"
+        },
+        "spend_usd": 1642.35,
+        "qualifying_outcomes": 315,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.12,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_174",
+        "element": "ad copy",
+        "proposed_change": "Use the copy from ad_174 ('Check the PUMA app for products you can order during the drop...') as it consistently outperformed the control (ad_97) in A/B tests.",
+        "reference": "ab-test_528",
+        "source_id": "ab-test_528",
+        "reason": "A/B testing shows ad_174 significantly lowers CPO compared to ad_97 while maintaining secondary metric compliance."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_528",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Arm B (ad_174) achieved a lower CPO (3.31 USD) compared to Arm A (ad_97, 5.80 USD) while remaining within the 10% uninstall limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_622",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_528",
+        "detail": "Performance comparison between ad_97 and ad_174."
+      }
+    ],
+    "rationale": "The budget is fully allocated to scope_1070 (Colorado) as it is the only eligible placement with remaining capacity for the current period. While ad_97 is currently active, A/B test results (ab-test_528) demonstrate that ad_174 provides a significantly lower cost per outcome; therefore, it is recommended to switch to the ad_174 copy for future allocations."
+  }
+}

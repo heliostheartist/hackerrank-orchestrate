@@ -1,0 +1,129 @@
+{
+  "case_id": "case_557",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:16:43.840381+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_557"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_557"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_557"
+      }
+    }
+  ],
+  "valid_source_ids_count": 89,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 14136,
+      "candidates_tokens": 797,
+      "thoughts_tokens": 0,
+      "output_tokens": 797,
+      "total_tokens": 14933,
+      "latency_ms": 3693
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_458'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1018"
+        },
+        "allocation_usd": 62.0
+      }
+    ],
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_1018"
+        },
+        "spend_usd": 1175.07,
+        "qualifying_outcomes": 208,
+        "primary": {
+          "name": "net_value",
+          "value": 4232.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "element": "video closing",
+        "proposed_change": "Extend the close-up shot of the furnished interior.",
+        "reference": "00:03.1–00:05.1",
+        "source_id": "video-segment_140",
+        "reason": "Highest CTA click rate (3.08 per 100 starts) in the segment."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_458",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Treatment (ad_159) outperformed control (ad_50) in net value (3457.72 vs 1819.72) while maintaining secondary limit compliance."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_557",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ad-limit_431",
+        "detail": "Approved local backup capacity for scope_1018."
+      },
+      {
+        "source_id": "ad-limit_429",
+        "detail": "No capacity available for scope_1017 due to SKU stock limitations."
+      }
+    ],
+    "rationale": "Allocated the remaining USD 62.0 capacity to scope_1018 (ad_51) as it is the only fundable scope at the cutoff. Scope_1017 is ineligible due to zero remaining capacity for the playset SKU. Creative recommendations leverage high-performing segments identified in the visual analysis."
+  }
+}

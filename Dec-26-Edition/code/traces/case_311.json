@@ -1,0 +1,128 @@
+{
+  "case_id": "case_311",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:03:29.219886+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_311"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_311"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_311"
+      }
+    }
+  ],
+  "valid_source_ids_count": 16,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 5435,
+      "candidates_tokens": 737,
+      "thoughts_tokens": 0,
+      "output_tokens": 737,
+      "total_tokens": 6172,
+      "latency_ms": 2471
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "json_format_followup",
+      "prompt_tokens": 6005,
+      "candidates_tokens": 694,
+      "thoughts_tokens": 0,
+      "output_tokens": 694,
+      "total_tokens": 6699,
+      "latency_ms": 2036
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_486"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_486"
+        },
+        "spend_usd": 104.7,
+        "qualifying_outcomes": 10,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_486"
+        },
+        "spend_usd": 104.7,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "pending"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 7.28,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_1055",
+        "detail": "Ad ad_132 has 10 confirmed qualifying outcomes and meets the active ad limit of $60.0."
+      },
+      {
+        "source_id": "delivery_1054",
+        "detail": "Ad ad_131 has pending outcome status and is not fundable at cutoff."
+      }
+    ],
+    "rationale": "We allocate the maximum permitted $60.0 to ad ad_132, which has 10 confirmed qualifying outcomes (satisfying the requirement of at least 8 confirmed outcomes) and stays within its active ad limit. Ad ad_131 remains unfunded because its outcome status is pending."
+  }
+}

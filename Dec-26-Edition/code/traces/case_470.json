@@ -1,0 +1,155 @@
+{
+  "case_id": "case_470",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:10:44.339537+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_470"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_470"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_470"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_470",
+        "custom_unit_values": [
+          {
+            "unit_value_usd": 5.85,
+            "ad_id": "ad_101"
+          },
+          {
+            "unit_value_usd": 7.1,
+            "ad_id": "ad_102"
+          }
+        ]
+      }
+    }
+  ],
+  "valid_source_ids_count": 61,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11905,
+      "candidates_tokens": 74,
+      "thoughts_tokens": 0,
+      "output_tokens": 74,
+      "total_tokens": 11979,
+      "latency_ms": 7317
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_2",
+      "prompt_tokens": 16699,
+      "candidates_tokens": 774,
+      "thoughts_tokens": 0,
+      "output_tokens": 774,
+      "total_tokens": 17473,
+      "latency_ms": 3019
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [],
+    "unallocated_budget_usd": 135,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_564"
+        },
+        "spend_usd": 135.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "net_value",
+          "value": -232.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 6.19,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_564"
+        },
+        "spend_usd": 135.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "net_value",
+          "value": -286.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_123",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset"
+        ],
+        "finding": "Arm B (ad_176) showed higher qualifying outcomes (162 vs 78) but both arms failed to demonstrate positive net value in the test scope."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_740",
+        "detail": "Finance terms for ad_101: $5.85 contribution per order."
+      },
+      {
+        "source_id": "ad-limit_742",
+        "detail": "Finance terms for ad_102: $7.10 contribution per order."
+      }
+    ],
+    "rationale": "Both available booking options (ad_101 and ad_102) result in negative net value when accounting for the $0.60 per-order incentive and the reservation cost. As the objective is to achieve positive net value, no budget should be allocated to these reservations."
+  }
+}

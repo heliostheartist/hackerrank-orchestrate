@@ -1,0 +1,155 @@
+{
+  "case_id": "case_07",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-10",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:51:38.823428+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_07"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_07"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_07"
+      }
+    }
+  ],
+  "valid_source_ids_count": 101,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 17568,
+      "candidates_tokens": 1012,
+      "thoughts_tokens": 0,
+      "output_tokens": 1012,
+      "total_tokens": 18580,
+      "latency_ms": 3143
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_317'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_31",
+        "scope": {
+          "scope_id": "scope_92"
+        },
+        "allocation_usd": 65.0
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_48"
+        },
+        "allocation_usd": 78.0
+      }
+    ],
+    "unallocated_budget_usd": 57,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_31",
+        "scope": {
+          "scope_id": "scope_92"
+        },
+        "spend_usd": 66.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_28",
+        "scope": {
+          "scope_id": "scope_48"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "port_completion_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_151",
+        "element": "ad copy",
+        "proposed_change": "Use the 'Check all four devices...' opening line.",
+        "reference": "N/A",
+        "source_id": "ab-test_317",
+        "reason": "A/B test showed significantly lower CPO (4.40 vs 9.15) when adding this opening line to the ad copy."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_317",
+        "arms": [
+          "ad_28",
+          "ad_151"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding 'Check all four devices before you start switching your household' to the ad copy reduced CPO from 9.15 to 4.40."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_07",
+        "detail": "Campaign brief and budget constraints."
+      },
+      {
+        "source_id": "ab-test_317",
+        "detail": "A/B test results for ad copy optimization."
+      }
+    ],
+    "rationale": "Bookings are approved for the Dallas–Fort Worth (scope_92) and Houston (scope_48) regions using the most efficient eligible ads that pass the 14% port failure rate limit. The total historical household count for these booked ads is 26 (13 from ad_31/scope_92 and 13 from ad_28/scope_48). The transfer failure rate across these cohorts is 7.14%."
+  }
+}

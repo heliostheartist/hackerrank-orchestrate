@@ -1,0 +1,114 @@
+{
+  "case_id": "case_74",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:54:46.848808+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_74"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_74"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_74"
+      }
+    }
+  ],
+  "valid_source_ids_count": 28,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8295,
+      "candidates_tokens": 647,
+      "thoughts_tokens": 0,
+      "output_tokens": 647,
+      "total_tokens": 8942,
+      "latency_ms": 1922
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_352"
+        },
+        "spend_usd": 77.56,
+        "qualifying_outcomes": 22,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.53,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_251",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Arm B (ad_183) outperformed Arm A (ad_127) in cost per outcome (3.70 vs 6.09) while maintaining a similar substitution rate."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_74",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_251",
+        "detail": "Historical performance of ad copy variations."
+      }
+    ],
+    "rationale": "Ad 127 is the most efficient performer (CPO $3.53) and has already generated 22 qualifying outcomes, exceeding the 11-outcome requirement. Ad 128 is capped at $80, and Ad 127 is the only remaining eligible ad with sufficient capacity to absorb the full $160 budget while maintaining a substitution rate well below the 10% limit."
+  }
+}

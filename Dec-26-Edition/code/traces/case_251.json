@@ -1,0 +1,114 @@
+{
+  "case_id": "case_251",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:01:09.079689+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_251"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_251"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_251"
+      }
+    }
+  ],
+  "valid_source_ids_count": 65,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13294,
+      "candidates_tokens": 692,
+      "thoughts_tokens": 0,
+      "output_tokens": 692,
+      "total_tokens": 13986,
+      "latency_ms": 2355
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_183",
+        "scope": {
+          "scope_id": "scope_235"
+        },
+        "spend_usd": 596.4,
+        "qualifying_outcomes": 161,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.7,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_251",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Arm B (ad_183) significantly outperformed Arm A (ad_127) with a CPO of 3.70 USD vs 6.09 USD, while both maintained a substitution rate below the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_251",
+        "detail": "Confirmed performance superiority of ad_183 over ad_127 in the Northeast scope."
+      },
+      {
+        "source_id": "case_251",
+        "detail": "Budget and secondary limit rules for campaign_27."
+      }
+    ],
+    "rationale": "The A/B test (ab-test_251) confirms that the creative edit in ad_183 is highly effective, yielding a lower CPO (3.70 USD) compared to the control (6.09 USD) while remaining well within the 10% substitution rate limit. As the Northeast scope is eligible and the ad is already performing successfully, the team should proceed with the full allocation of the remaining 160 USD budget to ad_183."
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "case_id": "case_72",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:54:42.806651+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_72"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_72"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_72"
+      }
+    }
+  ],
+  "valid_source_ids_count": 111,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16732,
+      "candidates_tokens": 775,
+      "thoughts_tokens": 0,
+      "output_tokens": 775,
+      "total_tokens": 17507,
+      "latency_ms": 2479
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_1097"
+        },
+        "spend_usd": 768.74,
+        "qualifying_outcomes": 147,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.23,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_91",
+        "element": "offer communication",
+        "proposed_change": "Highlight specific benefits like 'Free Delivery' and 'Cash-on-delivery' alongside the first-order discount.",
+        "reference": "ad_91",
+        "source_id": "ad_91",
+        "reason": "The peer ad (ad_91) effectively uses emojis and clear, bulleted value propositions (Free Delivery, COD, Easy returns) to drive engagement, which can be adapted to Flipkart's first-order messaging."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current Flipkart copy",
+          "benefit-focused copy (inspired by Meesho)"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if CPO drops and secondary delivery failure rate remains below 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_1984",
+        "detail": "Reference extract for performance review."
+      },
+      {
+        "source_id": "ad_91",
+        "detail": "Peer creative benchmark for engagement communication."
+      }
+    ],
+    "rationale": "Ad 85 is the most efficient fundable ad in the eligible scope (Hyderabad, iOS) with a CPO of $5.23 and a delivery failure rate of 6.25%, well within the 10% limit. Ad 86 is also eligible but less efficient ($6.46 CPO). Meesho's ad 91 provides a strong creative benchmark for communicating value propositions (Free Delivery, COD) which should be tested against Flipkart's current copy to improve engagement."
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "case_id": "case_452",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:08:48.589187+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_452"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_452"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_452"
+      }
+    }
+  ],
+  "valid_source_ids_count": 50,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8646,
+      "candidates_tokens": 734,
+      "thoughts_tokens": 0,
+      "output_tokens": 734,
+      "total_tokens": 9380,
+      "latency_ms": 2273
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_72', 'scope_1297'), 150.0)] vs baseline=[(('ad_71', 'scope_1296'), 150.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1297"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "scope": {
+          "scope_id": "scope_1297"
+        },
+        "spend_usd": 488.52,
+        "qualifying_outcomes": 96,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_campaign_code_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_72",
+        "element": "ad copy",
+        "proposed_change": "Update copy to explicitly state the parlour name first to reduce location confusion.",
+        "reference": "N/A",
+        "source_id": "case_452",
+        "reason": "The current copy is generic; specifying the parlour name aligns with the requirement to reduce location errors."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current generic copy",
+          "parlour-name-first copy"
+        ],
+        "varied": [
+          "ad copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if location-based invalid campaign code rate decreases."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_452",
+        "detail": "Campaign requires Parbhani participating parlour wording and storefront creative."
+      },
+      {
+        "source_id": "secondary-report_2285",
+        "detail": "Performance data for ad_72 in Parbhani."
+      }
+    ],
+    "rationale": "Ad 72 is the only eligible ad for the Parbhani scope (scope_1297) that meets the secondary limit. While ad_71 is eligible for Nashik, the campaign brief specifically highlights Parbhani and Nashik, and ad_72 is the only one currently targeting Parbhani with the required storefront creative. I recommend updating the copy to lead with the parlour name to address the user's concern regarding location errors."
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "case_id": "case_211",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:59:41.585432+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_211"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_211"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_211"
+      }
+    }
+  ],
+  "valid_source_ids_count": 105,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 15836,
+      "candidates_tokens": 657,
+      "thoughts_tokens": 0,
+      "output_tokens": 657,
+      "total_tokens": 16493,
+      "latency_ms": 2261
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_770"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_770"
+        },
+        "spend_usd": 1570.38,
+        "qualifying_outcomes": 364,
+        "primary": {
+          "name": "net_value",
+          "value": 7893.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_222",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "The treatment (ad_159) with the opening line 'Check when the Cozy Cottage playset can arrive before ordering.' significantly outperformed the control (ad_50) in net value (2845.38 vs 1441.38 USD)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_211",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_222",
+        "detail": "Performance comparison of ad copy variations."
+      }
+    ],
+    "rationale": "The allocation is directed to scope_770 (Northeast desktop) using ad_51, which is the most efficient fundable placement. While ad_159 showed strong performance in A/B tests, ad_51 remains the highest-performing eligible asset in the current scope. The breakdown by region and device is critical, as only Northeast desktop is currently eligible for spend."
+  }
+}

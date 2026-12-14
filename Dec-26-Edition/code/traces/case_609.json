@@ -1,0 +1,95 @@
+{
+  "case_id": "case_609",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:20:41.649282+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_609"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_609"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_609"
+      }
+    }
+  ],
+  "valid_source_ids_count": 18,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7585,
+      "candidates_tokens": 485,
+      "thoughts_tokens": 0,
+      "output_tokens": 485,
+      "total_tokens": 8070,
+      "latency_ms": 2333
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_646"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_646"
+        },
+        "spend_usd": 106.09,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 9.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_609",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ad-limit_126",
+        "detail": "Active ad limit for ad_140."
+      }
+    ],
+    "rationale": "Ad 140 is the only eligible ad that has met the requirement of 10+ confirmed outcomes while remaining under the secondary failure rate limit. It is currently capped at $65.00 by an active ad limit, which we have fully allocated. Ad 139 is ineligible for funding as it has not yet reached the 10-outcome threshold."
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "case_id": "case_192",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:59:08.076514+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_192"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_192"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_192"
+      }
+    }
+  ],
+  "valid_source_ids_count": 87,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16745,
+      "candidates_tokens": 1107,
+      "thoughts_tokens": 0,
+      "output_tokens": 1107,
+      "total_tokens": 17852,
+      "latency_ms": 3088
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "scope": {
+          "scope_id": "scope_1161"
+        },
+        "spend_usd": 685.71,
+        "qualifying_outcomes": 69,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 9.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_soundgear_clips_return_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_201",
+        "element": "side-on fit demo clip",
+        "proposed_change": "Isolate and lead with the side-on view showcasing the blue open-ear clip position during movement.",
+        "reference": "00:33.0–00:34.6",
+        "source_id": "video-segment_562",
+        "reason": "Demonstrates clear product positioning and fit during motion, establishing the required visual angle for the open-ear placement."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_192",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "presentation and framing of clips"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "offer",
+          "destination"
+        ],
+        "finding": "Arm 1 (ad_201) achieved a superior cost per outcome of $9.94 compared to Arm 2 (ad_200) at $13.45, while both successfully met the secondary return rate limit of <= 10.0%."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current rollout-ready creative (ad_201)",
+          "isolated side-on clip edit"
+        ],
+        "varied": [
+          "opening scene framing"
+        ],
+        "held_fixed": [
+          "cue",
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "CTA"
+        ],
+        "decision_rule": "Adopt the isolated edit if cost per outcome decreases and return rate remains within the 10.0% threshold."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_826",
+        "detail": "Signed trafficking handoff requiring a side-on view making the blue open-ear clip visible while moving."
+      },
+      {
+        "source_id": "ab-test_192",
+        "detail": "Completed randomized trial establishing ad_201 outperformance over ad_200 in California."
+      },
+      {
+        "source_id": "video-segment_562",
+        "detail": "Timestamp range 00:33.0–00:34.6 showing the close-up shot of the blue Soundgear Clip during workout delivery."
+      }
+    ],
+    "rationale": "We allocate the entire $150.00 California budget to ad_201 on scope_1161, as it is fundable at cutoff, passes secondary return rate limits, and outperformed ad_200 in the completed trial (ab-test_192) with a $9.94 cost per outcome. In accordance with the inventory trafficking handoff, the buy requires the side-on view where the blue open-ear clip position is visible during movement (timestamp 00:33.0–00:34.6 in video-segment_562). We propose a focused follow-up A/B test isolating this dynamic fit framing."
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "case_id": "case_10",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-21",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:51:52.729715+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_10"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_10"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_10"
+      }
+    }
+  ],
+  "valid_source_ids_count": 120,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 21227,
+      "candidates_tokens": 860,
+      "thoughts_tokens": 0,
+      "output_tokens": 860,
+      "total_tokens": 22087,
+      "latency_ms": 3221
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_42"
+        },
+        "allocation_usd": 103.0
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_36"
+        },
+        "allocation_usd": 74.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_42"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 14,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "value": 6.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_41",
+        "scope": {
+          "scope_id": "scope_36"
+        },
+        "spend_usd": 64.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.92,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "fold8_switcher_return_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_41",
+        "element": "video closing",
+        "proposed_change": "Retain the 00:03.5–00:05.0 segment as the primary CTA driver.",
+        "reference": "00:03.5–00:05.0",
+        "source_id": "video-segment_110",
+        "reason": "Consistently high retention (91.62% in California) compared to the opening scene."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_10",
+        "detail": "Budget and secondary limit rules for Fold8 switcher orders."
+      },
+      {
+        "source_id": "video-segment_110",
+        "detail": "Retention metrics for ad_41 in California."
+      }
+    ],
+    "rationale": "Ad_41 is the only creative variant that consistently meets the secondary return rate limit (<= 8%) across both eligible US scopes. The budget is fully committed to these two scopes based on their performance efficiency. If finance released another dollar, scope_36 (Texas) would have room for additional spend as it is currently under its max_spend_usd limit."
+  }
+}

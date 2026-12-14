@@ -1,0 +1,95 @@
+{
+  "case_id": "case_507",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-08",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:12:44.599148+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_507"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_507"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_507"
+      }
+    }
+  ],
+  "valid_source_ids_count": 63,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10102,
+      "candidates_tokens": 489,
+      "thoughts_tokens": 0,
+      "output_tokens": 489,
+      "total_tokens": 10591,
+      "latency_ms": 3682
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_586"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_586"
+        },
+        "spend_usd": 1142.24,
+        "qualifying_outcomes": 209,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 8.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_507",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "outcome-report_2522",
+        "detail": "Performance data for ad_37 in scope_586."
+      }
+    ],
+    "rationale": "Ad 37 is the most efficient performer in the eligible California scope (scope_586) with a CPO of $5.47, meeting the invalid estimate rate limit of 8%. Ad 38 also meets the limit but has a higher CPO of $7.42. Therefore, the full $155 budget is allocated to ad 37."
+  }
+}

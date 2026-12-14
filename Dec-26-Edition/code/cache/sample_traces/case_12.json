@@ -1,0 +1,187 @@
+{
+  "case_id": "case_12",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:52:13.101940+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_12"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_12"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_12"
+      }
+    }
+  ],
+  "valid_source_ids_count": 114,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 19385,
+      "candidates_tokens": 1228,
+      "thoughts_tokens": 0,
+      "output_tokens": 1228,
+      "total_tokens": 20613,
+      "latency_ms": 3355
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 20467,
+      "candidates_tokens": 1155,
+      "thoughts_tokens": 0,
+      "output_tokens": 1155,
+      "total_tokens": 21622,
+      "latency_ms": 2864
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "creative_recommendations_json[0].source_id 'video-segment_02' is not a valid ID at as_of."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "allocation_usd": 75.0
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "allocation_usd": 50.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_101"
+        },
+        "spend_usd": 61.0,
+        "qualifying_outcomes": 15,
+        "primary": {
+          "name": "net_value",
+          "value": 329.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "value": 6.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_53",
+        "scope": {
+          "scope_id": "scope_46"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 16,
+        "primary": {
+          "name": "net_value",
+          "value": 343.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "playset_return_rate",
+          "value": 5.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 13.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_53",
+        "element": "video opening",
+        "proposed_change": "Highlight interior details and rooms clearly during opening seconds.",
+        "reference": "00:03.1–00:05.1",
+        "source_id": "video-segment_142",
+        "reason": "Shows strong retention and high CTA engagement."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_458",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B generated 161 qualifying outcomes ($3,457.72 net value) compared to 98 outcomes ($1,819.72 net value) for Arm A control."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current ad copy",
+          "delivery-focused copy opening"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Adopt delivery-focused copy opening if net contribution per dollar of ad spend increases and return rate remains within the 13% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_12",
+        "detail": "Budget of $125.00, retained-order value of $26.00, and return rate limit of 13%."
+      },
+      {
+        "source_id": "ab-test_458",
+        "detail": "Completed A/B test showing superior performance for delivery-optimized ad copy."
+      }
+    ],
+    "rationale": "Allocated the $125.00 budget across fundable winning placements for ad variant ad_53 in the Midwest (scope_101) and Northeast (scope_46) client scopes that meet the secondary return rate limit of <=13%."
+  }
+}

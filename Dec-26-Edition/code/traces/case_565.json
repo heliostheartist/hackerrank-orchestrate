@@ -1,0 +1,122 @@
+{
+  "case_id": "case_565",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:17:24.495147+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_565"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_565"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_565"
+      }
+    }
+  ],
+  "valid_source_ids_count": 41,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7558,
+      "candidates_tokens": 672,
+      "thoughts_tokens": 0,
+      "output_tokens": 672,
+      "total_tokens": 8230,
+      "latency_ms": 3823
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 8094,
+      "candidates_tokens": 641,
+      "thoughts_tokens": 0,
+      "output_tokens": 641,
+      "total_tokens": 8735,
+      "latency_ms": 2934
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "evidence_refs_json[1].source_id 'campaign_28' does not exist or is not visible at as_of=2026-08-28."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_184",
+        "scope": {
+          "scope_id": "scope_239"
+        },
+        "spend_usd": 615.9,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 8.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_565",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Arm 02 (ad_184) significantly outperformed Arm 01 (ad_131) with a CPO of 5.6 USD vs 11.2 USD, while both maintained a publish failure rate below the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_565",
+        "detail": "Comparison of ad_131 and ad_184 in Texas (scope_239)."
+      }
+    ],
+    "rationale": "Ad_184 is the clear winner based on the completed A/B test (ab-test_565), delivering a significantly lower cost per outcome (5.6 USD) compared to the incumbent ad_131 (11.2 USD) while remaining well within the secondary failure rate limit. The full remaining budget is allocated to ad_184 in the eligible Texas scope."
+  }
+}

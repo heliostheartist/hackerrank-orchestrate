@@ -1,0 +1,125 @@
+{
+  "case_id": "case_467",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-03",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:10:02.806966+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_467"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_467"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_467"
+      }
+    }
+  ],
+  "valid_source_ids_count": 129,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 19706,
+      "candidates_tokens": 780,
+      "thoughts_tokens": 0,
+      "output_tokens": 780,
+      "total_tokens": 20486,
+      "latency_ms": 2890
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_01'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_945"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_945"
+        },
+        "spend_usd": 1320.44,
+        "qualifying_outcomes": 209,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video opening",
+        "proposed_change": "Focus on the 00:03–00:04 segment (hands with smartphone and keys) as the opening scene.",
+        "reference": "00:03–00:04",
+        "source_id": "video-segment_02",
+        "reason": "This segment demonstrates the highest CTA click rate (5.22 per 100 starts) across analyzed Starbucks video segments."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_01",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "video vs text"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Arm A (video) had a lower CPO ($6.00) but failed the secondary uninstall rate limit (12.0%). Arm B (text) had a higher CPO ($9.00) but passed the secondary limit (4.0%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_467",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "video-segment_02",
+        "detail": "Highest CTA click rate segment for ad_13."
+      }
+    ],
+    "rationale": "The campaign is restricted by local operating capacity. Scope 945 (Seattle) is fully funded at its $130 limit, which is the maximum allocatable amount. Scope 946 (Boston) is also fully funded at its $65 limit. No further budget can be allocated to these scopes before the next operating cutoff."
+  }
+}

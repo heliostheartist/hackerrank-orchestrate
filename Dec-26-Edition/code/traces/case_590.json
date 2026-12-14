@@ -1,0 +1,126 @@
+{
+  "case_id": "case_590",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:19:23.132938+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_590"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_590"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_590"
+      }
+    }
+  ],
+  "valid_source_ids_count": 50,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7499,
+      "candidates_tokens": 825,
+      "thoughts_tokens": 0,
+      "output_tokens": 825,
+      "total_tokens": 8324,
+      "latency_ms": 3172
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 8190,
+      "candidates_tokens": 654,
+      "thoughts_tokens": 0,
+      "output_tokens": 654,
+      "total_tokens": 8844,
+      "latency_ms": 2017
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "allocations_json[0] funds ('ad_184', 'scope_640') which has no historical delivery by as_of=2026-08-29."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_640"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_640"
+        },
+        "spend_usd": 397.12,
+        "qualifying_outcomes": 80,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.96,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_565",
+        "arms": [
+          "ad_131",
+          "ad_184"
+        ],
+        "varied": [
+          "ad_copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Ad 184 showed lower CPO in external tests, but ad_131 is the only variant with confirmed delivery and performance in the target scope (scope_640) as of the cutoff."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_590",
+        "detail": "Budget and secondary limit rules for scope_640."
+      },
+      {
+        "source_id": "delivery_1290",
+        "detail": "Confirmed delivery for ad_131 in scope_640."
+      }
+    ],
+    "rationale": "Ad 131 is the only variant with confirmed delivery and performance metrics within the eligible scope (scope_640) as of the reporting cutoff. While ad_184 showed promise in external A/B tests, it lacks historical delivery in the target scope, making ad_131 the only fundable option that meets the secondary failure rate limit."
+  }
+}

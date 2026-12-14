@@ -1,0 +1,222 @@
+{
+  "case_id": "case_190",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:59:05.103127+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_190"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_190"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_190"
+      }
+    }
+  ],
+  "valid_source_ids_count": 63,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 12153,
+      "candidates_tokens": 1806,
+      "thoughts_tokens": 0,
+      "output_tokens": 1806,
+      "total_tokens": 13959,
+      "latency_ms": 4718
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "spend_usd": 657.76,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1159"
+        },
+        "spend_usd": 657.76,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_1160"
+        },
+        "spend_usd": 774.72,
+        "qualifying_outcomes": 232,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.34,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.05,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_1158"
+        },
+        "spend_usd": 621.28,
+        "qualifying_outcomes": null,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": null,
+          "unit": "USD",
+          "status": "unavailable"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "unavailable",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_102",
+        "element": "visual theme and seasonal product grouping",
+        "proposed_change": "Adopt themed multi-product lifestyle groupings featuring holiday or seasonal companion elements (such as cookies and botanical props) as seen in peer creative inspiration.",
+        "reference": "media/gong-cha-vietnam/mint-series-drinks-preview-1803877917548951.jpg",
+        "source_id": "delivery_740",
+        "reason": "Peer ad ad_105 by Gong cha Vietnam effectively highlights a series trio with festive/seasonal props, providing a strong visual engagement benchmark for new flavor line-ups."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_123",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "headline opening",
+          "CTA button"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_102 without CTA, CPO $7.77, cancellation 6.6%) vs Arm B (ad_176 with prompt headline and 'Learn More' CTA, CPO $3.74, cancellation 7.5%) both met the <=8.0% cancellation limit, but Arm B achieved a significantly lower cost per outcome."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current CHAGEE creative",
+          "Gong cha Vietnam inspired seasonal series layout"
+        ],
+        "varied": [
+          "visual composition and thematic prop staging"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Set an engagement target or test variant if the new seasonal visual grouping lowers CPO while maintaining paid pickup cancellation rates below the 8.0% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2068",
+        "detail": "Performance metrics for ad_102 on scope_1159 (Los Angeles Facebook feed): CPO $4.33, cancellation rate 4.35% (meets limit), qualifying outcomes 152."
+      },
+      {
+        "source_id": "delivery_2069",
+        "detail": "Performance metrics for ad_101 on scope_1159: CPO $5.48, cancellation rate 5.56%."
+      },
+      {
+        "source_id": "delivery_2071",
+        "detail": "Reference extract delivery_2071 for ad_102 on scope_1158 (mixed retail placements, ineligible/unavailable outcomes)."
+      },
+      {
+        "source_id": "delivery_740",
+        "detail": "Gong cha Vietnam peer benchmark ad_105 showing seasonal/thematic product grouping."
+      }
+    ],
+    "rationale": "Ad_102 on scope_1159 is fully fundable, meets all secondary limits with a 4.35% cancellation rate, and achieves a superior CPO of $4.33 compared to ad_101. Ineligible scopes (scope_1158, scope_1160) and peer ads are excluded from funding. Gong cha Vietnam's peer creative (ad_105) inspires testing seasonal and thematic product groupings for future creative iterations."
+  }
+}

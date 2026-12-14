@@ -1,0 +1,144 @@
+{
+  "case_id": "case_81",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:55:04.019683+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_81"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_81"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_81"
+      }
+    }
+  ],
+  "valid_source_ids_count": 26,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 6577,
+      "candidates_tokens": 988,
+      "thoughts_tokens": 0,
+      "output_tokens": 988,
+      "total_tokens": 7565,
+      "latency_ms": 2836
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_355"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_355"
+        },
+        "spend_usd": 96.14,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "net_value",
+          "value": 785.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.56,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_124",
+        "scope": {
+          "scope_id": "scope_355"
+        },
+        "spend_usd": 96.14,
+        "qualifying_outcomes": 12,
+        "primary": {
+          "name": "net_value",
+          "value": 407.86,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.83,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_474",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_123) achieved 104 qualifying outcomes with a net value of $3,725.68 and a return rate of 6.61%. Arm B (ad_182) achieved 176 outcomes with a net value of $6,749.68 and a return rate of 7.53%. Both met the return rate limit of <= 8.0%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_355",
+        "detail": "Client scope and budget limit for New York Instagram feed."
+      },
+      {
+        "source_id": "delivery_853",
+        "detail": "Performance metrics for ad_123 showing 21 confirmed outcomes (> 10 required) and 5.56% return rate."
+      },
+      {
+        "source_id": "delivery_854",
+        "detail": "Performance metrics for ad_124 showing active ad limit cap of $77.0."
+      }
+    ],
+    "rationale": "We allocate the full remaining $155.00 budget to ad_123 (`scope_355`), which has confirmed 21 outcomes (satisfying the >= 10 confirmed outcomes requirement), a positive net value of $785.86, and a coastal collection return rate of 5.56% (well below the 8.0% limit). Ad_124 is constrained by an active ad limit ceiling of $77.00, making ad_123 the optimal choice for the remaining budget."
+  }
+}

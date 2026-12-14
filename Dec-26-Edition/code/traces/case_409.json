@@ -1,0 +1,141 @@
+{
+  "case_id": "case_409",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:06:49.418531+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_409"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_409"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_409"
+      }
+    }
+  ],
+  "valid_source_ids_count": 57,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11183,
+      "candidates_tokens": 946,
+      "thoughts_tokens": 0,
+      "output_tokens": 946,
+      "total_tokens": 12129,
+      "latency_ms": 2701
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_213",
+        "scope": {
+          "scope_id": "scope_1281"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_213",
+        "scope": {
+          "scope_id": "scope_1281"
+        },
+        "spend_usd": 689.43,
+        "qualifying_outcomes": 49,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 8.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_213",
+        "element": "visual",
+        "proposed_change": "Replace the current family-context image with the demonstration image showing the tilted dresser and open drawers.",
+        "reference": "media/ikea/wall-anchoring-general-959169843241535-preview-1881889356124209.jpg",
+        "source_id": "ad-limit_897",
+        "reason": "Trafficking handoff notes indicate demonstration inventory is available and preferred for this placement."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_409",
+        "arms": [
+          "ad_213",
+          "ad_212"
+        ],
+        "varied": [
+          "visual"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Ad 213 (family context) outperformed Ad 212 (tilted dresser) with a lower CPO (14.07 vs 19.15) while both met the secondary rejection rate limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_213 (current)",
+          "ad_213 (with tilted dresser visual)"
+        ],
+        "varied": [
+          "visual"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if CPO drops below 14.07 and secondary rejection rate remains <= 12%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_897",
+        "detail": "Trafficking note authorizing the tilted dresser visual for the New York placement."
+      },
+      {
+        "source_id": "ab-test_409",
+        "detail": "Completed comparison showing Ad 213 as the more efficient variant."
+      }
+    ],
+    "rationale": "Ad 213 is the most efficient performer in the New York placement (CPO 14.07) and meets all secondary safety limits. Per the trafficking handoff, I am allocating the full 120 USD to this variant and recommending a creative update to the tilted dresser visual to align with the approved demonstration inventory."
+  }
+}

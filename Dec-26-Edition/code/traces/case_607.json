@@ -1,0 +1,114 @@
+{
+  "case_id": "case_607",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-08",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:20:32.939061+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_607"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_607"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_607"
+      }
+    }
+  ],
+  "valid_source_ids_count": 68,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10676,
+      "candidates_tokens": 670,
+      "thoughts_tokens": 0,
+      "output_tokens": 670,
+      "total_tokens": 11346,
+      "latency_ms": 2822
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1367"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_37",
+        "scope": {
+          "scope_id": "scope_1367"
+        },
+        "spend_usd": 903.21,
+        "qualifying_outcomes": 165,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_318",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Adding an opening line about Android model qualification significantly improved CPO (3.83 USD vs 8.71 USD) while maintaining secondary metric compliance."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_607",
+        "detail": "Budget and success criteria for iPhone 18 Pro trade-in estimates."
+      },
+      {
+        "source_id": "delivery_2356",
+        "detail": "Reference extract for campaign performance review."
+      }
+    ],
+    "rationale": "Ad 37 is the most efficient performer in the eligible scope (scope_1367) with a confirmed CPO of 5.47 USD and an invalid estimate rate of 5.41%, well within the 8% limit. The full budget of 155 USD is allocated to this ad to maximize completed trade-in estimates. Past A/B tests (e.g., ab-test_318) confirm that adding qualifying language to ad copy improves performance, which should be considered for future creative iterations."
+  }
+}

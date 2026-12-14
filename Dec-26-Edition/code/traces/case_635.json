@@ -1,0 +1,95 @@
+{
+  "case_id": "case_635",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:22:37.604672+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_635"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_635"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_635"
+      }
+    }
+  ],
+  "valid_source_ids_count": 18,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7581,
+      "candidates_tokens": 497,
+      "thoughts_tokens": 0,
+      "output_tokens": 497,
+      "total_tokens": 8078,
+      "latency_ms": 3288
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_654"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_654"
+        },
+        "spend_usd": 106.94,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.09,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_635",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "delivery_1312",
+        "detail": "Performance data for ad_139."
+      }
+    ],
+    "rationale": "Ad_139 is the most efficient performer with a confirmed CPO of $5.09 and a workflow verification failure rate of 10.53%, which is well within the 12% limit. Ad_140 is capped at $65 and has a higher CPO of $8.91, so the remaining $130 budget is allocated to ad_139 to maximize outcomes."
+  }
+}

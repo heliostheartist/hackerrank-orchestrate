@@ -1,0 +1,143 @@
+{
+  "case_id": "case_23",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-19",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:52:30.251461+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_23"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_23"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_23"
+      }
+    }
+  ],
+  "valid_source_ids_count": 109,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 17536,
+      "candidates_tokens": 916,
+      "thoughts_tokens": 0,
+      "output_tokens": 916,
+      "total_tokens": 18452,
+      "latency_ms": 3971
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_103', 'scope_59'), 4.0)] vs baseline=[(('ad_103', 'scope_59'), 77.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_103",
+        "scope": {
+          "scope_id": "scope_59"
+        },
+        "allocation_usd": 4.0
+      }
+    ],
+    "unallocated_budget_usd": 133,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_103",
+        "scope": {
+          "scope_id": "scope_59"
+        },
+        "spend_usd": 73.0,
+        "qualifying_outcomes": 21,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_102",
+        "scope": {
+          "scope_id": "scope_59"
+        },
+        "spend_usd": 75.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 19.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 9.0,
+          "meets_limit": false
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_32",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "product image"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "caption",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_102) achieved a lower CPO (2.0 USD) compared to Arm B (ad_101, 3.0 USD) while maintaining a lower cancellation rate (2.0% vs 3.0%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_23",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "secondary-report_423",
+        "detail": "Cancellation rate for ad_102 in Orange County (19.35%) exceeds the 9% limit."
+      },
+      {
+        "source_id": "secondary-report_424",
+        "detail": "Cancellation rate for ad_103 in Orange County (4.55%) is within the 9% limit."
+      }
+    ],
+    "rationale": "In Orange County (scope_59), ad_102 failed the secondary cancellation limit (19.35% > 9%), while ad_103 passed (4.55%). Ad_103 is the only fundable ad in this scope. With a max spend of 77 USD and 73 USD already spent, 4 USD remains available for allocation."
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "case_id": "case_305",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:03:03.209473+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_305"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_305"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_305"
+      }
+    }
+  ],
+  "valid_source_ids_count": 57,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11193,
+      "candidates_tokens": 1351,
+      "thoughts_tokens": 0,
+      "output_tokens": 1351,
+      "total_tokens": 12544,
+      "latency_ms": 3624
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_213",
+        "scope": {
+          "scope_id": "scope_1229"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_213",
+        "scope": {
+          "scope_id": "scope_1229"
+        },
+        "spend_usd": 689.43,
+        "qualifying_outcomes": 49,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 14.07,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 8.82,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_212",
+        "scope": {
+          "scope_id": "scope_1229"
+        },
+        "spend_usd": 689.43,
+        "qualifying_outcomes": 36,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 19.15,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "kit_eligibility_rejection_rate",
+          "value": 9.8,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_213",
+        "element": "visual asset",
+        "proposed_change": "Replace the family-context image (media/ikea/free-kit-family-context-1336231831609815.jpg showing a woman holding a power drill near a child playing with blocks) with a household safety warning visual while keeping the written anchoring safety headline and model-check caption fixed.",
+        "reference": "media/ikea/free-kit-family-context-1336231831609815.jpg",
+        "source_id": "ad-limit_891",
+        "reason": "Trafficking notes explicitly restrict demonstration-only tilt visuals and mandate specific written anchoring safety headlines and model-check captions in the model-check education slot."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_305",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "presentation / ad variant"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "offer",
+          "destination"
+        ],
+        "finding": "Arm 1 (ad_213) achieved a lower cost per outcome ($14.07 vs $19.15) and a lower kit eligibility rejection rate (8.82% vs 9.80%), both meeting the 12% limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_213 (family context image)",
+          "ad_213 with restricted safety warning visual"
+        ],
+        "varied": [
+          "media asset visual"
+        ],
+        "held_fixed": [
+          "ad copy",
+          "CTA",
+          "audience",
+          "placement",
+          "offer"
+        ],
+        "decision_rule": "Adopt the trafficking-compliant visual asset if cost per outcome improves or remains stable while secondary kit eligibility rejection rate stays below 12%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_891",
+        "detail": "Trafficking handoff note specifying approved package elements and exclusion of demonstration-only tilt visuals."
+      },
+      {
+        "source_id": "ab-test_305",
+        "detail": "Completed pilot A/B test results for ad_213 and ad_212 in scope_1229."
+      },
+      {
+        "source_id": "scope_1229",
+        "detail": "Eligible New York City placement with 120 USD max spend."
+      }
+    ],
+    "rationale": "Ad_213 is selected for the New York City placement (scope_1229) with a full allocation of USD 120.0 based on its superior performance in completed test ab-test_305 ($14.07 CPO and 8.82% rejection rate). In accordance with the trafficking handoff notes (ad-limit_891), the creative must adhere to the written anchoring safety headline and model-check caption while avoiding restricted demonstration visuals. A follow-up A/B test is proposed to evaluate compliance-aligned visual assets while holding copy, CTA, and audience fixed."
+  }
+}

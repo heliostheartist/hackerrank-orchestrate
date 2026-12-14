@@ -1,0 +1,155 @@
+{
+  "case_id": "case_256",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-18",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:01:18.670404+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_256"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_256"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_256"
+      }
+    }
+  ],
+  "valid_source_ids_count": 113,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16960,
+      "candidates_tokens": 973,
+      "thoughts_tokens": 0,
+      "output_tokens": 973,
+      "total_tokens": 17933,
+      "latency_ms": 2741
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_641'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_800"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_801"
+        },
+        "allocation_usd": 35.0
+      }
+    ],
+    "unallocated_budget_usd": 25,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_800"
+        },
+        "spend_usd": 1027.56,
+        "qualifying_outcomes": 252,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_86",
+        "scope": {
+          "scope_id": "scope_801"
+        },
+        "spend_usd": 1091.88,
+        "qualifying_outcomes": 144,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.58,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_190",
+        "element": "CTA",
+        "proposed_change": "Use 'Learn More' CTA with Telugu copy.",
+        "reference": "N/A",
+        "source_id": "ab-test_641",
+        "reason": "A/B testing shows 'Learn More' significantly improves CPO compared to 'Shop Now' when paired with localized copy."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_641",
+        "arms": [
+          "ad_85",
+          "ad_190"
+        ],
+        "varied": [
+          "CTA",
+          "language"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media"
+        ],
+        "finding": "Ad 190 (Learn More + Telugu) achieved a CPO of 3.23 USD vs 6.46 USD for the control."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_256",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_641",
+        "detail": "Performance uplift for localized copy with 'Learn More' CTA."
+      }
+    ],
+    "rationale": "Ad 86 is the most efficient performer in both Hyderabad and Pune scopes, meeting all secondary limits. We are allocating the maximum approved spend to these placements. The remaining budget is unallocated as no other eligible placements currently meet the performance criteria for additional funding."
+  }
+}

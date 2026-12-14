@@ -1,0 +1,127 @@
+{
+  "case_id": "case_34",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-15",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:53:05.445194+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_34"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_34"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_34"
+      }
+    }
+  ],
+  "valid_source_ids_count": 186,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 24763,
+      "candidates_tokens": 818,
+      "thoughts_tokens": 0,
+      "output_tokens": 818,
+      "total_tokens": 25581,
+      "latency_ms": 2577
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 25445,
+      "candidates_tokens": 777,
+      "thoughts_tokens": 0,
+      "output_tokens": 777,
+      "total_tokens": 26222,
+      "latency_ms": 2362
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "evidence_refs_json[2].source_id 'campaign_03' does not exist or is not visible at as_of=2026-06-15."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "scope": {
+          "scope_id": "scope_125"
+        },
+        "spend_usd": 54.0,
+        "qualifying_outcomes": 9,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.0,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video opening",
+        "proposed_change": "Replace the current opening (00:00–00:03) with the pickup-time selector scene (00:04–00:07.8).",
+        "reference": "00:04–00:07.8",
+        "source_id": "video-segment_473",
+        "reason": "The pickup-time selector scene demonstrates significantly higher engagement (5.28 CTA clicks per 100 starts) compared to the current opening (0.71 CTA clicks per 100 starts)."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current opening",
+          "pickup-time selector opening"
+        ],
+        "varied": [
+          "video opening scene"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Evaluate based on the cost per first fulfilled attributed app order. The edit is successful if the CPO decreases while maintaining a seven-day uninstall rate <= 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "video-segment_443",
+        "detail": "Current opening (00:00–00:03) performance: 0.71 CTA clicks per 100 starts."
+      },
+      {
+        "source_id": "video-segment_473",
+        "detail": "Pickup-time selector scene (00:04–00:07.8) performance: 5.28 CTA clicks per 100 starts."
+      }
+    ],
+    "rationale": "The current opening scene of the video ad underperforms in driving CTA clicks compared to the pickup-time selector scene. I recommend testing an edit that leads with the pickup-time selector to improve conversion efficiency. Success will be measured by a reduction in the cost per first fulfilled attributed app order, provided the seven-day uninstall rate remains within the 10% limit."
+  }
+}

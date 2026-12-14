@@ -1,0 +1,177 @@
+{
+  "case_id": "case_386",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-21",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:05:53.355174+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_386"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_386"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_386"
+      }
+    }
+  ],
+  "valid_source_ids_count": 115,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 18899,
+      "candidates_tokens": 1308,
+      "thoughts_tokens": 0,
+      "output_tokens": 1308,
+      "total_tokens": 20207,
+      "latency_ms": 3569
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_1419"
+        },
+        "allocation_usd": 80.0
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_1420"
+        },
+        "allocation_usd": 60.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_1419"
+        },
+        "spend_usd": 434.05,
+        "qualifying_outcomes": 125,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_1420"
+        },
+        "spend_usd": 434.05,
+        "qualifying_outcomes": 95,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_177",
+        "element": "ad copy opening line",
+        "proposed_change": "Open copy with 'Open the assigned Payment Link in test mode before starting checkout.'",
+        "reference": null,
+        "source_id": "ab-test_531",
+        "reason": "Demonstrated lower CPO ($4.11 vs $8.21) in historical AB testing."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_531",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_107 control) achieved CPO $8.21 with 0.99% misrouting rate; Arm B (ad_177 treatment) achieved CPO $4.11 with 1.18% misrouting rate, both meeting the <=2.0% secondary limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_177 (Sign Up CTA)",
+          "ad_178 (Learn More CTA)"
+        ],
+        "varied": [
+          "CTA label"
+        ],
+        "held_fixed": [
+          "ad copy opening line",
+          "media asset",
+          "audience eligibility"
+        ],
+        "decision_rule": "Test second variant (ad_178 with Learn More CTA) if CPO remains efficient and misrouting rate stays within the <=2.0% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_562",
+        "detail": "Current active ad spend limit of $80.0 for ad_107 in scope_1419."
+      },
+      {
+        "source_id": "ad-limit_563",
+        "detail": "Current active ad spend limit of $60.0 for ad_108 in scope_1420."
+      },
+      {
+        "source_id": "ab-test_531",
+        "detail": "Historical A/B test demonstrating effectiveness of adding the test-mode opening line."
+      }
+    ],
+    "rationale": "The remaining budget of $140.0 is fully allocated to the active placements supporting ad_107 ($80.0) and ad_108 ($60.0), perfectly matching their active spend limits and satisfying the campaign objective and secondary misrouting limits. To test the second variant later, a comparison between ad_177 (Sign Up CTA) and ad_178 (Learn More CTA) is recommended based on historical A/B test findings."
+  }
+}

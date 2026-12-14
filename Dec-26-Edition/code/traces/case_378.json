@@ -1,0 +1,139 @@
+{
+  "case_id": "case_378",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:05:47.458593+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_378"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_378"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_378"
+      }
+    }
+  ],
+  "valid_source_ids_count": 50,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11559,
+      "candidates_tokens": 866,
+      "thoughts_tokens": 0,
+      "output_tokens": 866,
+      "total_tokens": 12425,
+      "latency_ms": 2716
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 12289,
+      "candidates_tokens": 866,
+      "thoughts_tokens": 0,
+      "output_tokens": 866,
+      "total_tokens": 13155,
+      "latency_ms": 2273
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "evidence_refs_json[0].source_id 'case_01' does not exist or is not visible at as_of=2026-07-25."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_175",
+        "scope": {
+          "scope_id": "scope_215"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_175",
+        "scope": {
+          "scope_id": "scope_215"
+        },
+        "spend_usd": 637.14,
+        "qualifying_outcomes": 162,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.93,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_175",
+        "element": "ad copy opening line",
+        "proposed_change": "Open the caption with 'Picking up one tiramisu tea? Check which drinks your shop has available.'",
+        "reference": null,
+        "source_id": "ab-test_378",
+        "reason": "Successfully improved cost per outcome from USD 8.17 to USD 3.93 while keeping the paid pickup cancellation rate within the 8% limit."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_378",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_175 with the prefix copy 'Picking up one tiramisu tea? Check which drinks your shop has available.') achieved a superior CPO of $3.93 compared to Arm A's $8.17, while maintaining a paid pickup cancellation rate of 7.41% (below the 8.0% limit)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_378",
+        "detail": "A/B test isolating the creative copy edit in Los Angeles."
+      },
+      {
+        "source_id": "outcome-report_1371",
+        "detail": "Outcome report confirming qualifying outcomes for ad_175."
+      }
+    ],
+    "rationale": "We can claim that adding the availability-check opening line to the ad copy significantly improved performance, dropping the cost per outcome from $8.17 (ad_102) to $3.93 (ad_175) while keeping the cancellation rate within the 8% limit. This edit can be repeated across eligible campaign placements. Ad_175 is funded for the full available budget of $135.0 in scope_215."
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "case_id": "case_275",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:01:54.891702+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_275"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_275"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_275"
+      }
+    }
+  ],
+  "valid_source_ids_count": 58,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10781,
+      "candidates_tokens": 619,
+      "thoughts_tokens": 0,
+      "output_tokens": 619,
+      "total_tokens": 11400,
+      "latency_ms": 2166
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_257"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 25,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_257"
+        },
+        "spend_usd": 120.0,
+        "qualifying_outcomes": 19,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.32,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 13.64,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "element": "image",
+        "proposed_change": "Show the van in a real-world, active work environment.",
+        "reference": "ad_78",
+        "source_id": "ad_78",
+        "reason": "Borrowing from Ford Pro UK's 'active work' creative (e.g., loading/unloading) helps small-fleet owners visualize the Kangoo E-Tech fitting into their daily operations, which is more compelling than a static studio shot."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_275",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ad_78",
+        "detail": "Ford Pro UK creative showing active work environment."
+      }
+    ],
+    "rationale": "Ad 76 is the only eligible, high-performing creative for Greater London that meets the secondary no-show rate limit. I recommend updating the creative to feature the van in an active work setting, inspired by Ford Pro UK's successful 'active work' imagery, to better demonstrate the vehicle's utility to small-fleet owners. The budget is allocated to the maximum allowed for the eligible scope."
+  }
+}

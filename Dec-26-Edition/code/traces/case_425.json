@@ -1,0 +1,135 @@
+{
+  "case_id": "case_425",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:07:35.162842+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_425"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_425"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_425"
+      }
+    }
+  ],
+  "valid_source_ids_count": 45,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8125,
+      "candidates_tokens": 685,
+      "thoughts_tokens": 0,
+      "output_tokens": 685,
+      "total_tokens": 8810,
+      "latency_ms": 7745
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 8677,
+      "candidates_tokens": 788,
+      "thoughts_tokens": 0,
+      "output_tokens": 788,
+      "total_tokens": 9465,
+      "latency_ms": 2447
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "allocations_json[0] funds ('ad_174', 'scope_1287') which has no historical delivery by as_of=2026-10-18."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1287"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1287"
+        },
+        "spend_usd": 951.36,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.66,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_174",
+        "element": "ad_copy",
+        "proposed_change": "Update ad_97 copy to match the high-performing opening line of ad_174.",
+        "reference": "ab-test_528",
+        "source_id": "ab-test_528",
+        "reason": "Ad 174 demonstrated a significantly lower CPO (3.31 USD) compared to ad 97 (5.66 USD) in historical testing."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_528",
+        "arms": [
+          "ad_97",
+          "ad_174"
+        ],
+        "varied": [
+          "ad_copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Ad 174 outperformed Ad 97 in CPO (3.31 vs 5.80) while maintaining secondary limits."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_528",
+        "detail": "A/B test results showing ad_174 as the superior performer."
+      },
+      {
+        "source_id": "scope_1287",
+        "detail": "Eligible scope for current campaign budget allocation."
+      }
+    ],
+    "rationale": "Ad 97 is the only ad with confirmed delivery and performance in the eligible scope (scope_1287) as of the cutoff. While ad 174 showed superior performance in historical A/B tests, it lacks delivery data in the current scope; therefore, budget is allocated to the proven performer ad 97, with a recommendation to update its copy to match the successful treatment from the A/B test."
+  }
+}

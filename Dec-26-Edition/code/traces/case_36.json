@@ -1,0 +1,175 @@
+{
+  "case_id": "case_36",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:54:00.326526+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_36"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_36"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_36"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "custom_unit_values": [
+          {
+            "unit_value_usd": 22,
+            "ad_id": "ad_09"
+          },
+          {
+            "ad_id": "ad_11",
+            "unit_value_usd": 25
+          }
+        ],
+        "case_id": "case_36"
+      }
+    }
+  ],
+  "valid_source_ids_count": 37,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8718,
+      "candidates_tokens": 72,
+      "thoughts_tokens": 0,
+      "output_tokens": 72,
+      "total_tokens": 8790,
+      "latency_ms": 936
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_2",
+      "prompt_tokens": 11733,
+      "candidates_tokens": 830,
+      "thoughts_tokens": 0,
+      "output_tokens": 830,
+      "total_tokens": 12563,
+      "latency_ms": 2442
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 12427,
+      "candidates_tokens": 837,
+      "thoughts_tokens": 0,
+      "output_tokens": 837,
+      "total_tokens": 13264,
+      "latency_ms": 3542
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "evidence_refs_json[0].source_id 'case_01' does not exist or is not visible at as_of=2026-12-16."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "spend_usd": 1340.64,
+        "qualifying_outcomes": 280,
+        "primary": {
+          "name": "net_value",
+          "value": 4819.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1379"
+        },
+        "spend_usd": 1340.64,
+        "qualifying_outcomes": 224,
+        "primary": {
+          "name": "net_value",
+          "value": 4259.36,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.85,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_550",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_145) generated 154 qualifying outcomes compared to 91 for Arm A (ad_09), indicating higher engagement with pickup availability messaging."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_4979",
+        "detail": "Outcome report confirming qualifying outcomes and net value calculation for ad_09."
+      }
+    ],
+    "rationale": "Ad_09 delivers higher net value ($4,819.36 vs $4,259.36) and meets the secondary late gift fulfillment rate limit (3.61% <= 6.0%). Allocating the final $125 block entirely to ad_09 maximizes the contribution from retained eligible units."
+  }
+}

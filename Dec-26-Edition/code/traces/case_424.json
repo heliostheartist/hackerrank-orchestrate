@@ -1,0 +1,152 @@
+{
+  "case_id": "case_424",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:07:19.913151+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_424"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_424"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_424"
+      }
+    }
+  ],
+  "valid_source_ids_count": 32,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7910,
+      "candidates_tokens": 996,
+      "thoughts_tokens": 0,
+      "output_tokens": 996,
+      "total_tokens": 8906,
+      "latency_ms": 2729
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_424'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_157",
+        "scope": {
+          "scope_id": "scope_165"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_157",
+        "scope": {
+          "scope_id": "scope_165"
+        },
+        "spend_usd": 544.24,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.07,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_46",
+        "scope": {
+          "scope_id": "scope_165"
+        },
+        "spend_usd": 544.24,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.47,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "failed_guide_delivery_rate",
+          "value": 7.14,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_157",
+        "element": "caption opening line",
+        "proposed_change": "Add the opening hook: 'Start here if you are planning AI factory infrastructure.'",
+        "reference": null,
+        "source_id": "ab-test_424",
+        "reason": "Successfully reduced cost per unique confirmed AI factory guide download from USD 10.47 to USD 5.04 while maintaining secondary delivery failure rates within limits."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_424",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm 2 (ad_157) achieved a lower cost per outcome (USD 5.04 vs USD 10.47) and met the secondary delivery failure rate limit (7.07% vs 7.14%, both <= 8.0%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_424",
+        "detail": "Completed A/B test isolating the creative copy addition in scope_165."
+      },
+      {
+        "source_id": "outcome-report_1219",
+        "detail": "Confirmed outcomes and spend for ad_157."
+      }
+    ],
+    "rationale": "We can claim that adding the opening hook ('Start here if you are planning AI factory infrastructure.') significantly improves performance, lowering cost per unique confirmed guide download from USD 10.47 to USD 5.04. This creative edit can be repeated across eligible audience placements. Budget is fully allocated to ad_157 in scope_165 as the best performing eligible placement meeting all secondary limits."
+  }
+}

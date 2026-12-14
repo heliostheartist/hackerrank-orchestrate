@@ -1,0 +1,126 @@
+{
+  "case_id": "case_155",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:57:46.399684+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_155"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_155"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_155"
+      }
+    }
+  ],
+  "valid_source_ids_count": 40,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7846,
+      "candidates_tokens": 653,
+      "thoughts_tokens": 0,
+      "output_tokens": 653,
+      "total_tokens": 8499,
+      "latency_ms": 2254
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 8365,
+      "candidates_tokens": 645,
+      "thoughts_tokens": 0,
+      "output_tokens": 645,
+      "total_tokens": 9010,
+      "latency_ms": 2075
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "allocations_json[0] funds ('ad_182', 'scope_398') which has no historical delivery by as_of=2026-06-19."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_398"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_398"
+        },
+        "spend_usd": 856.88,
+        "qualifying_outcomes": 160,
+        "primary": {
+          "name": "net_value",
+          "value": 5863.12,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 5.74,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_399",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Arm B (ad_182) showed higher net value but lacks confirmed secondary metric status in the current scope, necessitating continued reliance on the proven control (ad_123) for the remaining budget."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_399",
+        "detail": "A/B test results for ad_182 vs ad_123."
+      },
+      {
+        "source_id": "scope_398",
+        "detail": "Eligible scope for New York."
+      }
+    ],
+    "rationale": "Ad_123 is the only variant with confirmed performance and secondary metric compliance within the eligible scope (scope_398) as of the reporting cutoff. While ad_182 showed promise in A/B testing, its secondary metric status is pending, making ad_123 the only safe allocation for the remaining budget."
+  }
+}

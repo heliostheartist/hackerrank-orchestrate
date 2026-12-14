@@ -1,0 +1,114 @@
+{
+  "case_id": "case_521",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:13:43.655331+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_521"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_521"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_521"
+      }
+    }
+  ],
+  "valid_source_ids_count": 58,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10731,
+      "candidates_tokens": 676,
+      "thoughts_tokens": 0,
+      "output_tokens": 676,
+      "total_tokens": 11407,
+      "latency_ms": 2937
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_598"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_75",
+        "scope": {
+          "scope_id": "scope_598"
+        },
+        "spend_usd": 484.15,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_632",
+        "arms": [
+          "ad_75",
+          "ad_168"
+        ],
+        "varied": [
+          "copy opening"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Ad 168 (4.44 CPO) outperformed Ad 75 (9.61 CPO) in the test, but Ad 75 is currently performing at 4.40 CPO in the active scope."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "outcome-report_2561",
+        "detail": "Confirmed qualifying outcomes for ad_75 in scope_598."
+      },
+      {
+        "source_id": "secondary-report_1293",
+        "detail": "Confirmed dealer no-show rate for ad_75 in scope_598."
+      }
+    ],
+    "rationale": "Ad 75 is the most efficient performer in the eligible scope (scope_598) with a CPO of 4.40 USD, which is well within the dealer no-show rate limit of 18%. While historical A/B tests showed promise for variants with different copy openings, the current performance of ad_75 justifies the full allocation of the remaining 155 USD budget."
+  }
+}

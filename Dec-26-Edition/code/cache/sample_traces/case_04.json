@@ -1,0 +1,149 @@
+{
+  "case_id": "case_04",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-05-26",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:51:50.564880+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_04"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_04"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_04"
+      }
+    }
+  ],
+  "valid_source_ids_count": 154,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 25685,
+      "candidates_tokens": 1040,
+      "thoughts_tokens": 0,
+      "output_tokens": 1040,
+      "total_tokens": 26725,
+      "latency_ms": 3353
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_16",
+        "scope": {
+          "scope_id": "scope_69"
+        },
+        "allocation_usd": 81.0
+      }
+    ],
+    "unallocated_budget_usd": 84,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_16",
+        "scope": {
+          "scope_id": "scope_69"
+        },
+        "spend_usd": 67.0,
+        "qualifying_outcomes": 17,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.94,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 3.33,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_15",
+        "scope": {
+          "scope_id": "scope_69"
+        },
+        "spend_usd": 76.0,
+        "qualifying_outcomes": 13,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.85,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": null,
+          "unit": "percent",
+          "status": "pending",
+          "operator": "<=",
+          "limit": 14.0,
+          "meets_limit": null
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_13",
+        "element": "video opening",
+        "proposed_change": "Open with smartphone app interaction or relevant engagement hook.",
+        "reference": "00:03–00:04",
+        "source_id": "video-segment_450",
+        "reason": "Shows higher retention and engagement in test delivery segments."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_16 (confirmed pickup ad)",
+          "ad_15 (pending variant)"
+        ],
+        "varied": [
+          "ad copy and CTA delivery"
+        ],
+        "held_fixed": [
+          "audience",
+          "region",
+          "placement"
+        ],
+        "decision_rule": "Pending variant ad_15 would beat ad_16 on cost per fulfilled order if its pending 7-day uninstall rate settles at or below 14.0% while maintaining a lower CPO than ad_16."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_04",
+        "detail": "Campaign objective, budget, constraints, and scope restrictions for Seattle/Boston."
+      },
+      {
+        "source_id": "delivery_46",
+        "detail": "Confirmed performance for ad_16 in Seattle (scope_69)."
+      },
+      {
+        "source_id": "delivery_47",
+        "detail": "Pending performance for ad_15 in Seattle (scope_69) with uninstall report arriving tomorrow."
+      }
+    ],
+    "rationale": "For today's Seattle booking under a USD 165.0 budget, ad_16 in scope_69 is selected as the pickup ad with USD 81.0 spend (max allocatable for the scope), yielding a confirmed CPO of USD 3.94 and meeting the 14% uninstall limit. Boston is closed and unallocated budget remains at USD 84.0. Tomorrow's pending variant ad_15 has a pending uninstall report settling tomorrow; it would beat ad_16 on cost per fulfilled order if it clears the 14% uninstall limit, given its lower initial CPO."
+  }
+}

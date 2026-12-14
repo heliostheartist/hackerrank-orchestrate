@@ -1,0 +1,141 @@
+{
+  "case_id": "case_454",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-06",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:09:00.303077+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_454"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_454"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_454"
+      }
+    }
+  ],
+  "valid_source_ids_count": 56,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10556,
+      "candidates_tokens": 925,
+      "thoughts_tokens": 0,
+      "output_tokens": 925,
+      "total_tokens": 11481,
+      "latency_ms": 4784
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_215",
+        "scope": {
+          "scope_id": "scope_1299"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_215",
+        "scope": {
+          "scope_id": "scope_1299"
+        },
+        "spend_usd": 703.52,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 5.97,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_215",
+        "element": "product finish",
+        "proposed_change": "Maintain the light silver/white finish hero as required by the trafficking handoff.",
+        "reference": "ad-limit_910",
+        "source_id": "ad-limit_910",
+        "reason": "The light silver finish is the approved hero for this placement; ad_215 matches this requirement while outperforming ad_214."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_454",
+        "arms": [
+          "ad_215",
+          "ad_214"
+        ],
+        "varied": [
+          "product finish"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "CTA"
+        ],
+        "finding": "ad_215 (light silver) achieved a lower CPO of 7.04 USD compared to ad_214 (black) at 9.51 USD, both within the 8% invalid estimate rate limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_215 (current)",
+          "ad_215 with updated copy"
+        ],
+        "varied": [
+          "ad copy"
+        ],
+        "held_fixed": [
+          "product finish",
+          "audience",
+          "placement",
+          "CTA"
+        ],
+        "decision_rule": "Test a variation of the ad copy while keeping the high-performing light silver product image fixed to see if CPO can be further optimized."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_910",
+        "detail": "Requirement for light silver device hero in California trade-in placement."
+      },
+      {
+        "source_id": "ab-test_454",
+        "detail": "Performance readout confirming ad_215 (light silver) outperformed ad_214 (black)."
+      }
+    ],
+    "rationale": "Ad_215 (light silver) is the top-performing creative that adheres to the required product finish for the California placement. It successfully passed the secondary invalid estimate rate limit (5.97% vs 8.0% limit). The full remaining budget of 155.0 USD is allocated to this variant to maximize outcomes."
+  }
+}

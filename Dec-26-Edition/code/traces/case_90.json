@@ -1,0 +1,118 @@
+{
+  "case_id": "case_90",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:55:21.746328+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_90"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_90"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_90"
+      }
+    }
+  ],
+  "valid_source_ids_count": 67,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11554,
+      "candidates_tokens": 696,
+      "thoughts_tokens": 0,
+      "output_tokens": 696,
+      "total_tokens": 12250,
+      "latency_ms": 2162
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_683"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_683"
+        },
+        "spend_usd": 188.62,
+        "qualifying_outcomes": 38,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 38,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 3.28,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_128",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "Added holiday pickup availability opening line"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Arm A (ad_09 control) achieved 91 confirmed outcomes with 5.49% late fulfillment rate. Arm B (ad_145 treatment with pickup availability line) achieved 154 confirmed outcomes, though its secondary rate is pending."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "scope_683",
+        "detail": "Eligible client scope for Twin Cities mobile iOS audience with max spend USD 125.0."
+      },
+      {
+        "source_id": "delivery_1358",
+        "detail": "Placement performance for ad_09 in scope_683 meeting secondary limit of 3.28% <= 6.0%."
+      }
+    ],
+    "rationale": "Allocated the full USD 125.0 budget to ad_09 within eligible scope_683 in the Twin Cities, as it successfully met secondary late gift fulfillment limits (3.28% <= 6.0%) and followed the baseline greedy allocation."
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "case_id": "case_182",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:58:49.800892+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_182"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_182"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_182"
+      }
+    }
+  ],
+  "valid_source_ids_count": 42,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8441,
+      "candidates_tokens": 1208,
+      "thoughts_tokens": 0,
+      "output_tokens": 1208,
+      "total_tokens": 9649,
+      "latency_ms": 3216
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_307"
+        },
+        "allocation_usd": 60.0
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_308"
+        },
+        "allocation_usd": 73.0
+      }
+    ],
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_54",
+        "scope": {
+          "scope_id": "scope_307"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 25,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.08,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 17.31,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_55",
+        "scope": {
+          "scope_id": "scope_308"
+        },
+        "spend_usd": 102.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.1,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "qualified_demo_no_show_rate",
+          "value": 18.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 20.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_160",
+        "element": "ad copy opening",
+        "proposed_change": "Open with a concrete cost-ownership example ('See which team owns a charge before your next AI-spend review.').",
+        "reference": "ad_160 vs ad_54",
+        "source_id": "ab-test_48",
+        "reason": "Improves clarity and cost per outcome based on completed A/B testing evidence."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_48",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label"
+        ],
+        "finding": "Arm B (ad_160) achieved a lower CPO ($3.42 vs $7.78) while keeping the no-show rate within the 20% limit (19.2% vs 18.75%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "Control (ad_54)",
+          "Treatment (ad_160 with concrete cost-ownership example)"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "CTA label"
+        ],
+        "decision_rule": "Switch to the treatment if cost per outcome decreases and the qualified demo no-show rate remains at or below 20%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_182",
+        "detail": "Budget, objectives, and decision deadline rules."
+      },
+      {
+        "source_id": "ab-test_48",
+        "detail": "Completed A/B test demonstrating improved CPO with concrete cost-ownership copy."
+      }
+    ],
+    "rationale": "Funded approved rollout placements in Northeast and West Coast up to their applicable caps using mature evidence that meets secondary limits. The remaining balance ($63.0) supports assessing a separate test slot in Northeast (exceeding the $24 media plus $12 setup fee requirement), and the decision deadline of 2026-01-17 supports timely review."
+  }
+}

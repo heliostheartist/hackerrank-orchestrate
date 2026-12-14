@@ -1,0 +1,115 @@
+{
+  "case_id": "case_613",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:21:01.238979+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_613"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_613"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_613"
+      }
+    }
+  ],
+  "valid_source_ids_count": 103,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 17880,
+      "candidates_tokens": 672,
+      "thoughts_tokens": 0,
+      "output_tokens": 672,
+      "total_tokens": 18552,
+      "latency_ms": 3522
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_180",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_180",
+        "scope": {
+          "scope_id": "scope_225"
+        },
+        "spend_usd": 783.37,
+        "qualifying_outcomes": 175,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 9.38,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_613",
+        "arms": [
+          "ad_113",
+          "ad_180"
+        ],
+        "varied": [
+          "ad copy opening",
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "offer"
+        ],
+        "finding": "The treatment (ad_180) significantly improved CPO from 10.17 USD to 4.48 USD while maintaining a verification failure rate below the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_613",
+        "detail": "Confirmed performance improvement from adding a directive opening line and 'Learn More' CTA."
+      },
+      {
+        "source_id": "case_613",
+        "detail": "Budget and secondary limit rules."
+      }
+    ],
+    "rationale": "The account team can claim that adding a directive opening line ('Run the required workflow...') and a 'Learn More' CTA significantly improved performance. This creative edit should be repeated across all similar builder-focused campaigns, as evidenced by the successful A/B test (ab-test_613) where CPO dropped from 10.17 USD to 4.48 USD while staying within the 10% verification failure limit."
+  }
+}

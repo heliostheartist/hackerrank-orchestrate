@@ -1,0 +1,115 @@
+{
+  "case_id": "case_213",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:59:46.026214+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_213"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_213"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_213"
+      }
+    }
+  ],
+  "valid_source_ids_count": 55,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8743,
+      "candidates_tokens": 634,
+      "thoughts_tokens": 0,
+      "output_tokens": 634,
+      "total_tokens": 9377,
+      "latency_ms": 2101
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_61', 'scope_774'), 135.0)] vs baseline=[(('ad_58', 'scope_774'), 135.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_774"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_774"
+        },
+        "spend_usd": 209.01,
+        "qualifying_outcomes": 33,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.33,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 10.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_438",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding an opening line and changing CTA to 'Learn More' significantly improved CPO (3.83 vs 8.30) while maintaining secondary metric limits."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_213",
+        "detail": "Budget and success criteria for first confirmed two-channel cross-post."
+      },
+      {
+        "source_id": "ab-test_438",
+        "detail": "Evidence that adding descriptive opening copy improves performance."
+      }
+    ],
+    "rationale": "While ad_58 has a lower historical CPO, ad_61 is the most efficient eligible ad variant that incorporates the descriptive opening copy proven effective in A/B testing (ab-test_438). The allocation is directed to scope_774, the only eligible scope, to maximize the probability of driving first confirmed cross-posts within the budget."
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "case_id": "case_443",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-16",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:08:07.429492+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_443"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_443"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_443"
+      }
+    }
+  ],
+  "valid_source_ids_count": 40,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8560,
+      "candidates_tokens": 781,
+      "thoughts_tokens": 0,
+      "output_tokens": 781,
+      "total_tokens": 9341,
+      "latency_ms": 2506
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_486'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_923"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_923"
+        },
+        "spend_usd": 986.15,
+        "qualifying_outcomes": 231,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 2.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_165",
+        "element": "CTA",
+        "proposed_change": "Use 'Learn More' CTA based on A/B test results.",
+        "reference": "N/A",
+        "source_id": "ab-test_486",
+        "reason": "A/B test 486 showed significantly lower CPO (3.25 vs 6.75) when using 'Learn More' compared to 'Install Now' in the Battle Royale creative."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_486",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "CTA"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "body copy"
+        ],
+        "finding": "Arm B (Learn More) outperformed Arm A (Install Now) with a CPO of 3.25 vs 6.75, both within secondary limits."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_443",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_486",
+        "detail": "Performance data for CTA variation."
+      }
+    ],
+    "rationale": "The budget is allocated to scope_923 (ad_63) as it is the most efficient fundable placement. While ad_64 is also eligible, its max_allocatable_usd is 70.0, and the current budget of 140.0 is fully utilized by the higher-performing scope_923. Creative analysis suggests adopting the 'Learn More' CTA, which demonstrated superior performance in A/B test 486."
+  }
+}

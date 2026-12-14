@@ -1,0 +1,115 @@
+{
+  "case_id": "case_152",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-17",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:57:34.093924+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_152"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_152"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_152"
+      }
+    }
+  ],
+  "valid_source_ids_count": 73,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13359,
+      "candidates_tokens": 696,
+      "thoughts_tokens": 0,
+      "output_tokens": 696,
+      "total_tokens": 14055,
+      "latency_ms": 3569
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1139"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_1139"
+        },
+        "spend_usd": 328.55,
+        "qualifying_outcomes": 100,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.29,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 6.06,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_89",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "offer",
+          "CTA"
+        ],
+        "finding": "Adding the opening line 'Check your iPhone model before choosing a Stack Leatherette color.' (ad_153) significantly improved CPO (4.97 USD) compared to the control (8.17 USD) in Mumbai."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2043",
+        "detail": "Reference extract for Mumbai performance review."
+      },
+      {
+        "source_id": "ab-test_89",
+        "detail": "Completed A/B test confirming ad_153 (treatment) outperforms ad_33 (control) in Mumbai."
+      }
+    ],
+    "rationale": "Ad_33 is the most efficient currently active ad in the eligible scope (scope_1139) with a CPO of 3.29 USD, well within the secondary return rate limit. While A/B test 89 shows ad_153 (the treatment) is highly effective, it is not currently active in the eligible scope; therefore, I have allocated the full budget to the best-performing active ad (ad_33) to ensure immediate delivery against the deadline."
+  }
+}

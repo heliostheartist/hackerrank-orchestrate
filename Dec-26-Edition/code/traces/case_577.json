@@ -1,0 +1,125 @@
+{
+  "case_id": "case_577",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-20",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:18:06.392845+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_577"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_577"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_577"
+      }
+    }
+  ],
+  "valid_source_ids_count": 92,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 14315,
+      "candidates_tokens": 799,
+      "thoughts_tokens": 0,
+      "output_tokens": 799,
+      "total_tokens": 15114,
+      "latency_ms": 3477
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_222'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_630"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_51",
+        "scope": {
+          "scope_id": "scope_630"
+        },
+        "spend_usd": 1191.36,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "net_value",
+          "value": 3176.64,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_delivery_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_53",
+        "element": "video opening",
+        "proposed_change": "Use the opening scene from ad_53 (00:00–00:03.1) as a template for future creative, as it demonstrated high engagement in comparable tests.",
+        "reference": "00:00–00:03.1",
+        "source_id": "video-segment_151",
+        "reason": "High CTA click rate (7.04 per 100 starts) observed in segment analysis."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_222",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding 'Check when the Cozy Cottage playset can arrive before ordering' to the opening copy significantly increased net value (2845.38 vs 1441.38) while maintaining secondary metric compliance."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_577",
+        "detail": "Budget and secondary limit rules for Barnes & Noble campaign."
+      },
+      {
+        "source_id": "video-segment_151",
+        "detail": "High engagement segment for ad_53."
+      }
+    ],
+    "rationale": "Ad_51 is the only fundable ad in the eligible Northeast scope (scope_630) that meets the 8% late gift delivery rate limit. Ad_50 failed the secondary limit (9% rate). Historical A/B tests confirm that updating ad copy to explicitly mention delivery checking improves performance, and creative analysis of ad_53 suggests high engagement potential for similar festive-themed openings."
+  }
+}

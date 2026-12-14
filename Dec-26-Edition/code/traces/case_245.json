@@ -1,0 +1,144 @@
+{
+  "case_id": "case_245",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:01:02.707267+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_245"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_245"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_245"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "custom_unit_values": [
+          {
+            "ad_id": "ad_33",
+            "unit_value_usd": 10.5
+          },
+          {
+            "unit_value_usd": 7.4,
+            "ad_id": "ad_34"
+          }
+        ],
+        "case_id": "case_245"
+      }
+    }
+  ],
+  "valid_source_ids_count": 71,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13137,
+      "candidates_tokens": 72,
+      "thoughts_tokens": 0,
+      "output_tokens": 72,
+      "total_tokens": 13209,
+      "latency_ms": 1074
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_2",
+      "prompt_tokens": 16445,
+      "candidates_tokens": 740,
+      "thoughts_tokens": 0,
+      "output_tokens": 740,
+      "total_tokens": 17185,
+      "latency_ms": 2722
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "allocation_usd": 150.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_33",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "spend_usd": 661.25,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "net_value",
+          "value": 216.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.63,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_34",
+        "scope": {
+          "scope_id": "scope_449"
+        },
+        "spend_usd": 661.25,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "net_value",
+          "value": 70.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "eligible_case_return_rate",
+          "value": 7.25,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_743",
+        "detail": "Signed account finance terms for ad_33 reservation of $150 with $10.50 contribution per qualifying order."
+      },
+      {
+        "source_id": "ad-limit_745",
+        "detail": "Signed account finance terms for ad_34 reservation of $150 with $7.40 contribution per qualifying order."
+      }
+    ],
+    "rationale": "Both full $150 reservations for ad_33 and ad_34 meet the secondary return rate limit (< 10%) and yield positive net value after accounting for the USD 0.75 per-order incentive. Ad_33 projects a higher net value of USD 216.25 compared to USD 70.25 for ad_34, making ad_33 the optimal choice for the USD 150 Mumbai budget."
+  }
+}

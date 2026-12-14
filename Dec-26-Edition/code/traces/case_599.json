@@ -1,0 +1,109 @@
+{
+  "case_id": "case_599",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:20:16.077885+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_599"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_599"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_599"
+      }
+    }
+  ],
+  "valid_source_ids_count": 42,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7267,
+      "candidates_tokens": 752,
+      "thoughts_tokens": 0,
+      "output_tokens": 752,
+      "total_tokens": 8019,
+      "latency_ms": 2849
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 7886,
+      "candidates_tokens": 468,
+      "thoughts_tokens": 0,
+      "output_tokens": 468,
+      "total_tokens": 8354,
+      "latency_ms": 4360
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "allocations_json[0] funds ('ad_162', 'scope_1358') which has no historical delivery by as_of=2026-04-09."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_61', 'scope_1358'), 135.0)] vs baseline=[(('ad_58', 'scope_1358'), 135.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1358"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_61",
+        "scope": {
+          "scope_id": "scope_1358"
+        },
+        "spend_usd": 581.98,
+        "qualifying_outcomes": 105,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.54,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "two_channel_publication_failure_rate",
+          "value": 8.2,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_599",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "delivery_2343",
+        "detail": "Historical delivery for ad_61."
+      }
+    ],
+    "rationale": "Ad_61 is the most efficient fundable ad in the eligible scope_1358, meeting the secondary metric limit of 12% with an 8.2% failure rate. Ad_162 was excluded as it lacked historical delivery data by the as_of date."
+  }
+}

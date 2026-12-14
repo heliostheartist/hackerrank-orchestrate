@@ -1,0 +1,179 @@
+{
+  "case_id": "case_394",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:06:20.896859+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_394"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_394"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_394"
+      }
+    }
+  ],
+  "valid_source_ids_count": 197,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 27043,
+      "candidates_tokens": 1292,
+      "thoughts_tokens": 0,
+      "output_tokens": 1292,
+      "total_tokens": 28335,
+      "latency_ms": 3665
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 28199,
+      "candidates_tokens": 1237,
+      "thoughts_tokens": 0,
+      "output_tokens": 1237,
+      "total_tokens": 29436,
+      "latency_ms": 3511
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "evidence_refs_json[0].source_id 'campaign_03' does not exist or is not visible at as_of=2026-06-05."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_193",
+        "scope": {
+          "scope_id": "scope_896"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_193",
+        "scope": {
+          "scope_id": "scope_896"
+        },
+        "spend_usd": 593.44,
+        "qualifying_outcomes": 38,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.62,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_192",
+        "scope": {
+          "scope_id": "scope_896"
+        },
+        "spend_usd": 593.44,
+        "qualifying_outcomes": 28,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 21.19,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 5.13,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_193",
+        "element": "cta",
+        "proposed_change": "Test 'Learn More' CTA against 'Install Now'",
+        "reference": "07.1–10.0",
+        "source_id": "video-segment_515",
+        "reason": "Compare engagement against ad_192 while maintaining the approved full-length video and pickup-time selector."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_394",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "CTA and presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "Arm 1 (ad_193 with 'Install Now') achieved a lower CPO of $15.62 with a 6.54% uninstall rate, outperforming Arm 2 (ad_192 with 'Learn More' at $21.19 CPO and 5.13% uninstall rate). Both met the <=10% secondary limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_193 (Install Now)",
+          "ad_192 variant with updated CTA"
+        ],
+        "varied": [
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "video creative asset"
+        ],
+        "decision_rule": "Switch to alternative CTA variant only if CPO decreases and secondary uninstall rate remains within the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_778",
+        "detail": "Signed trafficking handoff and publisher clearance requiring the visible pickup-time selector and full-length presentation for scope_896."
+      },
+      {
+        "source_id": "ab-test_394",
+        "detail": "Completed A/B test results comparing ad_193 and ad_192 in Seattle Instagram feed placement."
+      }
+    ],
+    "rationale": "Ad `ad_193` is selected to run in Seattle's Instagram feed placement (`scope_896`) because it successfully outperformed `ad_192` in the completed pilot comparison (`ab-test_394`), delivering a lower CPO of $15.62 versus $21.19 while satisfying the secondary 7-day uninstall rate limit of <=10% (6.54%). Publisher clearance and trafficking handoffs require the full-length presentation with the visible pickup-time selector. A follow-up A/B test evaluating CTA variations while keeping all other elements fixed is proposed."
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "case_id": "case_625",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:22:09.172146+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_625"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_625"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_625"
+      }
+    }
+  ],
+  "valid_source_ids_count": 60,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11005,
+      "candidates_tokens": 626,
+      "thoughts_tokens": 0,
+      "output_tokens": 626,
+      "total_tokens": 11631,
+      "latency_ms": 3001
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 11495,
+      "candidates_tokens": 621,
+      "thoughts_tokens": 0,
+      "output_tokens": 621,
+      "total_tokens": 12116,
+      "latency_ms": 2454
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "evidence_refs_json[1].source_id 'campaign_17' does not exist or is not visible at as_of=2026-04-24."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_76', 'scope_1375'), 128.0)] vs baseline=[(('ad_75', 'scope_1375'), 155.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1375"
+        },
+        "allocation_usd": 128.0
+      }
+    ],
+    "unallocated_budget_usd": 27,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "scope": {
+          "scope_id": "scope_1375"
+        },
+        "spend_usd": 376.3,
+        "qualifying_outcomes": 60,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "dealer_no_show_rate",
+          "value": 14.29,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 18.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_76",
+        "element": "artwork",
+        "proposed_change": "Ensure all future dealer-calendar artwork includes the 'RENAULT KANGOO E-TECH ELECTRIC' text visible on the vehicle or within the primary visual frame.",
+        "reference": "N/A",
+        "source_id": "ad-limit_692",
+        "reason": "The placement sign-off requires the E-Tech Electric trim to be explicitly established in the artwork, not just the caption."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_692",
+        "detail": "Requirement for E-Tech Electric trim to be shown in artwork for direct-booking flights."
+      },
+      {
+        "source_id": "ad-limit_695",
+        "detail": "Placement sign-off rules for Greater London dealer-calendar flight."
+      }
+    ],
+    "rationale": "Ad 76 is the only eligible unit that meets the specific creative requirement of showing the 'E-Tech Electric' trim in the artwork, as confirmed by visual analysis. Ad 75 only shows a generic Kangoo van. Ad 76 is booked up to its active limit of 128 USD."
+  }
+}

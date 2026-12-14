@@ -1,0 +1,126 @@
+{
+  "case_id": "case_437",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:08:02.621323+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_437"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_437"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_437"
+      }
+    }
+  ],
+  "valid_source_ids_count": 65,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13299,
+      "candidates_tokens": 707,
+      "thoughts_tokens": 0,
+      "output_tokens": 707,
+      "total_tokens": 14006,
+      "latency_ms": 3867
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 13863,
+      "candidates_tokens": 646,
+      "thoughts_tokens": 0,
+      "output_tokens": 646,
+      "total_tokens": 14509,
+      "latency_ms": 6905
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "allocations_json[0] funds ('ad_183', 'scope_237') with secondary status='pending', meets_limit=None."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_127",
+        "scope": {
+          "scope_id": "scope_237"
+        },
+        "spend_usd": 652.88,
+        "qualifying_outcomes": 112,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.83,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 8.79,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_437",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening line"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Arm B (ad_183) showed lower CPO but has a pending secondary metric status. Arm A (ad_127) is the only confirmed eligible ad passing secondary limits."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_437",
+        "detail": "A/B test comparing ad_127 and ad_183 in scope_237."
+      },
+      {
+        "source_id": "case_437",
+        "detail": "Budget and success criteria for campaign_27."
+      }
+    ],
+    "rationale": "Per the decision rules, only ads with confirmed secondary metrics meeting the limit are eligible for funding. While ad_183 showed promise in the A/B test, its secondary metric status is currently pending, making it ineligible for allocation. Therefore, the budget is allocated to the confirmed performer, ad_127."
+  }
+}

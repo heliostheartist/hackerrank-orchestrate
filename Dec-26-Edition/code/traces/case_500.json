@@ -1,0 +1,156 @@
+{
+  "case_id": "case_500",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:12:16.808408+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_500"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_500"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_500"
+      }
+    }
+  ],
+  "valid_source_ids_count": 21,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8034,
+      "candidates_tokens": 1054,
+      "thoughts_tokens": 0,
+      "output_tokens": 1054,
+      "total_tokens": 9088,
+      "latency_ms": 3492
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1435"
+        },
+        "allocation_usd": 75.0
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_1436"
+        },
+        "allocation_usd": 55.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1435"
+        },
+        "spend_usd": 875.84,
+        "qualifying_outcomes": 168,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.21,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 9.15,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_1436"
+        },
+        "spend_usd": 875.84,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.93,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_187",
+        "element": "video content",
+        "proposed_change": "Use ad_187 as the test variant for the verification cue.",
+        "reference": "00:03–00:08.0",
+        "source_id": "ad_187",
+        "reason": "Ad_187 explicitly demonstrates the verification process in the workflow, directly addressing the 'result verification cue' research question."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_139",
+          "ad_187"
+        ],
+        "varied": [
+          "verification cue presence"
+        ],
+        "held_fixed": [
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if CPO for ad_187 is lower than ad_139 and secondary verification failure rate remains below 12%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_500",
+        "detail": "Budget of $130 allocated to current placements based on effective caps."
+      },
+      {
+        "source_id": "ad-limit_594",
+        "detail": "Effective cap for scope_1435 is $75."
+      },
+      {
+        "source_id": "ad-limit_595",
+        "detail": "Effective cap for scope_1436 is $55."
+      }
+    ],
+    "rationale": "The remaining $130 budget is fully allocated to the two active placements based on their current effective spend caps ($75 for scope_1435 and $55 for scope_1436). Ad_187 is recommended for a future A/B test against ad_139 because it contains the specific verification cue requested by the client."
+  }
+}

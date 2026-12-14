@@ -1,0 +1,165 @@
+{
+  "case_id": "case_86",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:55:13.808078+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_86"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_86"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_86"
+      }
+    }
+  ],
+  "valid_source_ids_count": 67,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13761,
+      "candidates_tokens": 1186,
+      "thoughts_tokens": 0,
+      "output_tokens": 1186,
+      "total_tokens": 14947,
+      "latency_ms": 3395
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 101,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.84,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 6.52,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_209",
+        "scope": {
+          "scope_id": "scope_1106"
+        },
+        "spend_usd": 791.44,
+        "qualifying_outcomes": 75,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 10.55,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "featured_bar_substitution_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_208",
+        "element": "video opening",
+        "proposed_change": "Test opening with a tighter focus on the commuter holding the bar at 00:00–00:01.",
+        "reference": "00:00–00:01",
+        "source_id": "video-segment_606",
+        "reason": "Matches the approved commuter-story trafficking requirement while optimizing initial viewer retention and engagement."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_86",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "presentation format / video asset"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "offer",
+          "destination"
+        ],
+        "finding": "Arm 02 (ad_208) achieved a superior cost per retained order with a Creme Bar ($7.84 vs $10.55) while keeping the featured bar substitution rate well within the 10% limit (6.52% vs 7.41%)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_208 baseline opening",
+          "tighter initial product-hold framing"
+        ],
+        "varied": [
+          "opening scene framing"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Adopt the modified opening if cost per outcome decreases and substitution rate remains under 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_867",
+        "detail": "Signed trafficking handoff requiring the commuter-story placement to introduce the bar with the rider visibly holding it."
+      },
+      {
+        "source_id": "ab-test_86",
+        "detail": "Completed A/B test results showing ad_208 outperforming ad_209 in cost per outcome."
+      }
+    ],
+    "rationale": "Ad_208 successfully meets all compliance and performance criteria, delivering a lower cost per outcome ($7.84) and a passing substitution rate (6.52%) compared to ad_209. In accordance with the approved trafficking handoff requiring the commuter-story opening, ad_208 is fully approved to go live and receives the entire USD 160.00 budget allocation. A follow-up A/B test focusing on tightening the initial product-hold framing is proposed for future rollout optimization."
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "case_id": "case_228",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:00:17.276764+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_228"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_228"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_228"
+      }
+    }
+  ],
+  "valid_source_ids_count": 90,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16605,
+      "candidates_tokens": 1220,
+      "thoughts_tokens": 0,
+      "output_tokens": 1220,
+      "total_tokens": 17825,
+      "latency_ms": 3291
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 53,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_198",
+        "scope": {
+          "scope_id": "scope_1174"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 39,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 20.56,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 7.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "element": "video opening",
+        "proposed_change": "Extend the initial group chat and prompt typing focus from 00:00–00:01.7 to feature the complete prompt interaction observed in high-performing segments.",
+        "reference": "00:00–00:01.7",
+        "source_id": "video-segment_552",
+        "reason": "Demonstrates stronger engagement and lower CPO (15.13 USD vs 20.56 USD) compared to ad_198."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_228",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "presentation and prompt focus"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "qualifying cohort",
+          "offer",
+          "destination"
+        ],
+        "finding": "Arm 02 (ad_199) achieved a lower cost per outcome ($15.13) and lower verification failure rate (6.45%) than Arm 01 (ad_198, $20.56 CPO and 7.35% failure rate)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_199 current opening",
+          "expanded prompt opening"
+        ],
+        "varied": [
+          "opening scene timestamp range 00:00–00:01.7"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement",
+          "destination"
+        ],
+        "decision_rule": "Adopt the expanded prompt opening if CPO decreases further while maintaining verification failure rate <= 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_228",
+        "detail": "Campaign scope, budget rules, and decision deadline requirements."
+      },
+      {
+        "source_id": "ab-test_228",
+        "detail": "Completed A/B test results comparing ad_198 and ad_199 in Northeast Lovable account."
+      }
+    ],
+    "rationale": "Ad variant ad_199 outperformed ad_198 in scope_1174 with a lower CPO ($15.13 vs $20.56) and well within the secondary verification failure rate limit (6.45% <= 10.0%). The full available budget of $145.0 is allocated to ad_199 in scope_1174 in accordance with baseline guidelines and active ad limits."
+  }
+}

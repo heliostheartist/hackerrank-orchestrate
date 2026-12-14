@@ -1,0 +1,133 @@
+{
+  "case_id": "case_257",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-17",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:01:21.051907+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_257"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_257"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_257"
+      }
+    }
+  ],
+  "valid_source_ids_count": 41,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8734,
+      "candidates_tokens": 940,
+      "thoughts_tokens": 0,
+      "output_tokens": 940,
+      "total_tokens": 9674,
+      "latency_ms": 2666
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_501'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1192"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "scope": {
+          "scope_id": "scope_1192"
+        },
+        "spend_usd": 604.38,
+        "qualifying_outcomes": 78,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.75,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "install_eligibility_rejection_rate",
+          "value": 1.67,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 5.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_63",
+        "element": "ad copy opening",
+        "proposed_change": "Explain the first session more plainly using the Battle Royale first-session explainer copy.",
+        "reference": "ad_164 copy",
+        "source_id": "case_257",
+        "reason": "Placement approval requires the shipped creative to use the Battle Royale first-session explainer, and completed A/B testing (ab-test_501) demonstrates that adding the Battle Royale explainer opening improves efficiency (CPO dropped from $6.63 to $3.19)."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_501",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "CTA label",
+          "total arm spend"
+        ],
+        "finding": "Adding the Battle Royale first-session explainer opening (Arm B / ad_164) improved primary cost per outcome ($3.19 vs $6.63) while maintaining the secondary install eligibility rejection rate well within the 5.0% limit (3.74% vs 3.66%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_257",
+        "detail": "Campaign context, budget ($140.0), scopes, and placement approval rules requiring the Battle Royale first-session explainer."
+      },
+      {
+        "source_id": "delivery_2116",
+        "detail": "Performance delivery for ad_63 in scope_1192 confirming fundable status and compliance with secondary limit."
+      },
+      {
+        "source_id": "ab-test_501",
+        "detail": "Completed A/B test validating the effectiveness of the Battle Royale first-session explainer copy."
+      }
+    ],
+    "rationale": "Under scope_1192, ad_63 is eligible and fundable at the cutoff with confirmed performance meeting all secondary limits. To satisfy placement approval requirements and improve verified opens (as supported by completed A/B test ab-test_501), the ad copy should incorporate the Battle Royale first-session explainer. The full budget of USD 140.0 is allocated to ad_63."
+  }
+}

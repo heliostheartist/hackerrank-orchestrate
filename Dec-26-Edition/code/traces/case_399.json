@@ -1,0 +1,122 @@
+{
+  "case_id": "case_399",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:06:51.324587+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_399"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_399"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_399"
+      }
+    }
+  ],
+  "valid_source_ids_count": 31,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7867,
+      "candidates_tokens": 682,
+      "thoughts_tokens": 0,
+      "output_tokens": 682,
+      "total_tokens": 8549,
+      "latency_ms": 2932
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 8406,
+      "candidates_tokens": 608,
+      "thoughts_tokens": 0,
+      "output_tokens": 608,
+      "total_tokens": 9014,
+      "latency_ms": 13809
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "allocations_json[0] funds ('ad_182', 'scope_233') with secondary status='pending', meets_limit=None."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_233"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_233"
+        },
+        "spend_usd": 373.4,
+        "qualifying_outcomes": 65,
+        "primary": {
+          "name": "net_value",
+          "value": 2356.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 6.61,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_399",
+        "arms": [
+          "ad_123",
+          "ad_182"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "The treatment (ad_182) outperformed the control (ad_123) in net value, but its secondary metric (return rate) is currently pending, preventing immediate funding of the treatment."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_399",
+        "detail": "A/B test results for New York showing superior performance of ad_182 but pending secondary metrics."
+      }
+    ],
+    "rationale": "The treatment ad (ad_182) cannot be funded because its secondary metric (return rate) is currently pending, violating the requirement to only fund confirmed metrics that meet limits. Therefore, the budget is allocated to the confirmed, compliant control ad (ad_123) for the New York scope."
+  }
+}

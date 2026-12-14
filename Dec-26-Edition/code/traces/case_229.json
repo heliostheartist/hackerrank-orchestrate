@@ -1,0 +1,146 @@
+{
+  "case_id": "case_229",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-13",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:00:21.946588+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_229"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_229"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_229"
+      }
+    }
+  ],
+  "valid_source_ids_count": 140,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 21939,
+      "candidates_tokens": 1002,
+      "thoughts_tokens": 0,
+      "output_tokens": 1002,
+      "total_tokens": 22941,
+      "latency_ms": 3359
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1177"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_1177"
+        },
+        "spend_usd": 1011.24,
+        "qualifying_outcomes": 126,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.03,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1177"
+        },
+        "spend_usd": 1011.24,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.24,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 5.77,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_21",
+        "element": "visual theme / imagery",
+        "proposed_change": "Incorporate festive gift boxing and delivery-focused imagery inspired by Lindt's Christmas tree setup.",
+        "reference": "delivery_2096",
+        "source_id": "delivery_2096",
+        "reason": "Lindt's ad_20 generated high engagement interactions (1,710 interactions) focusing on beautifully wrapped gifts delivered to the door."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current ad_21 engagement baseline",
+          "Lindt-inspired engagement benchmark"
+        ],
+        "varied": [
+          "visual imagery and wrapping theme"
+        ],
+        "held_fixed": [
+          "audience",
+          "platform",
+          "placement",
+          "budget"
+        ],
+        "decision_rule": "Use Lindt's delivery_2096 engagement rate as a qualitative benchmark for future creative testing, but avoid direct CPO comparison since peer metrics lack confirmed outcomes."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2096",
+        "detail": "Lindt peer delivery reference showing 1,710 engagement interactions in Greater London."
+      },
+      {
+        "source_id": "scope_1177",
+        "detail": "Greater London eligible scope max spend and baseline allocation."
+      }
+    ],
+    "rationale": "Lindt's ad delivery in Greater London (delivery_2096) demonstrates strong engagement interaction counts around home-delivered Christmas gifts, which can inform engagement targets for future creative testing even though peer primary conversion metrics are unavailable. For confirmed free-gift claims, budget should be allocated entirely to the eligible Greater London scope (scope_1177) using fundable ad variant ad_21, as West Midlands (scope_1178) is ineligible. Baseline greedy allocation rules are followed."
+  }
+}

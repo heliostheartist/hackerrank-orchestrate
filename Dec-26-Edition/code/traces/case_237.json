@@ -1,0 +1,116 @@
+{
+  "case_id": "case_237",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:00:37.115416+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_237"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_237"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_237"
+      }
+    }
+  ],
+  "valid_source_ids_count": 138,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 22162,
+      "candidates_tokens": 651,
+      "thoughts_tokens": 0,
+      "output_tokens": 651,
+      "total_tokens": 22813,
+      "latency_ms": 2590
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_23', 'scope_1181'), 135.0)] vs baseline=[(('ad_21', 'scope_1181'), 135.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_23",
+        "scope": {
+          "scope_id": "scope_1181"
+        },
+        "spend_usd": 554.64,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.14,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_41",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "opening line"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding the opening line 'Find a participating Secret Santa poster to start your gift claim.' significantly improved CPO from 8.64 to 3.80."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_674",
+        "detail": "Requirement to use the silent graphic cut and specific on-screen wording in the first second."
+      },
+      {
+        "source_id": "scope_1181",
+        "detail": "Eligible scope for Greater London with max spend of 135 USD."
+      }
+    ],
+    "rationale": "Ad 23 is selected for the Greater London placement as it meets the secondary limit (4.55% <= 8.0%) and adheres to the production requirement to use the silent graphic cut with the specified gift promise and search line in the first second. Ad 23 outperformed the control in historical testing by incorporating the required opening line, which drives higher conversion efficiency."
+  }
+}

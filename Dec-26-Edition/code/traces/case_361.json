@@ -1,0 +1,95 @@
+{
+  "case_id": "case_361",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:05:03.114839+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_361"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_361"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_361"
+      }
+    }
+  ],
+  "valid_source_ids_count": 110,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16686,
+      "candidates_tokens": 491,
+      "thoughts_tokens": 0,
+      "output_tokens": 491,
+      "total_tokens": 17177,
+      "latency_ms": 2196
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_513"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_85",
+        "scope": {
+          "scope_id": "scope_513"
+        },
+        "spend_usd": 708.62,
+        "qualifying_outcomes": 187,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.79,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_order_delivery_failure_rate",
+          "value": 10.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_361",
+        "detail": "Budget and secondary limit rules for Flipkart campaign 19."
+      },
+      {
+        "source_id": "outcome-report_2275",
+        "detail": "Performance data for ad_85 in scope_513."
+      }
+    ],
+    "rationale": "Ad 85 is the most efficient fundable creative in the eligible scope (Hyderabad, iOS) with a CPO of $3.79, meeting the secondary failure rate limit of 10%. Other eligible ads in this scope (ad_86) have a higher CPO ($5.37), and other scopes are ineligible."
+  }
+}

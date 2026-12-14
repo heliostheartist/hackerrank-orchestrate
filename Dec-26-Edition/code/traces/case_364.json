@@ -1,0 +1,123 @@
+{
+  "case_id": "case_364",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:05:08.346870+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_364"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_364"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_364"
+      }
+    }
+  ],
+  "valid_source_ids_count": 57,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 9522,
+      "candidates_tokens": 774,
+      "thoughts_tokens": 0,
+      "output_tokens": 774,
+      "total_tokens": 10296,
+      "latency_ms": 2831
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1258"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_123",
+        "scope": {
+          "scope_id": "scope_1258"
+        },
+        "spend_usd": 1148.28,
+        "qualifying_outcomes": 266,
+        "primary": {
+          "name": "net_value",
+          "value": 10023.72,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "coastal_collection_return_rate",
+          "value": 4.55,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_182",
+        "element": "ad copy",
+        "proposed_change": "Use the 'Check availability... first' opening line.",
+        "reference": "ab-test_399",
+        "source_id": "ab-test_399",
+        "reason": "Consistently outperformed control in A/B tests by increasing qualifying outcomes."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_399",
+        "arms": [
+          "ad_123",
+          "ad_182"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Ad 182 (treatment) generated 110 outcomes vs 65 for Ad 123 (control) with comparable spend."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_364",
+        "detail": "Budget and scope eligibility rules."
+      },
+      {
+        "source_id": "ab-test_399",
+        "detail": "A/B test confirming efficacy of updated ad copy."
+      }
+    ],
+    "rationale": "Ad 123 is the only eligible ad variant for the active scope (scope_1258) that has confirmed performance data. While past A/B tests (ab-test_399, ab-test_474) demonstrate that the copy used in ad_182 is superior, ad_182 is not currently assigned to the eligible scope in the provided performance data. Therefore, the budget is allocated to the highest-performing eligible ad (ad_123) to maximize net contribution."
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "case_id": "case_128",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:56:51.507073+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_128"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_128"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_128"
+      }
+    }
+  ],
+  "valid_source_ids_count": 45,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10093,
+      "candidates_tokens": 769,
+      "thoughts_tokens": 0,
+      "output_tokens": 769,
+      "total_tokens": 10862,
+      "latency_ms": 2357
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 10761,
+      "candidates_tokens": 740,
+      "thoughts_tokens": 0,
+      "output_tokens": 740,
+      "total_tokens": 11501,
+      "latency_ms": 2382
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "allocations_json[0] funds ('ad_145', 'scope_133') with secondary status='pending', meets_limit=None.",
+    "evidence_refs_json[1].source_id 'campaign_02' does not exist or is not visible at as_of=2026-12-19."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_133"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_09",
+        "scope": {
+          "scope_id": "scope_133"
+        },
+        "spend_usd": 814.87,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 91,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 5.49,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_145",
+        "element": "ad copy",
+        "proposed_change": "Adopt the opening line 'Check holiday pickup availability for this Apple Watch before you order.'",
+        "reference": "ab-test_128",
+        "source_id": "ab-test_128",
+        "reason": "The treatment (ad_145) showed higher outcome volume in the A/B test, but cannot be funded until the secondary metric status is confirmed."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_128",
+        "arms": [
+          "ad_09",
+          "ad_145"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Ad_145 (treatment) generated 154 outcomes compared to 91 for ad_09 (control), but ad_145 secondary metrics are currently pending."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_128",
+        "detail": "A/B test results for Twin Cities."
+      },
+      {
+        "source_id": "case_128",
+        "detail": "Budget and secondary limit rules."
+      }
+    ],
+    "rationale": "Ad_145 cannot be funded because its secondary metric (late_gift_fulfillment_rate) is pending, violating the requirement to only fund confirmed outcomes. Ad_09 is the only eligible, confirmed-performance ad available for allocation in the Twin Cities scope."
+  }
+}

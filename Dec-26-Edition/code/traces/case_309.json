@@ -1,0 +1,95 @@
+{
+  "case_id": "case_309",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-08",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:03:12.690647+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_309"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_309"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_309"
+      }
+    }
+  ],
+  "valid_source_ids_count": 63,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10104,
+      "candidates_tokens": 461,
+      "thoughts_tokens": 0,
+      "output_tokens": 461,
+      "total_tokens": 10565,
+      "latency_ms": 2174
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_484"
+        },
+        "allocation_usd": 155.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_38",
+        "scope": {
+          "scope_id": "scope_484"
+        },
+        "spend_usd": 1450.96,
+        "qualifying_outcomes": 196,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "invalid_estimate_rate",
+          "value": 6.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_309",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "outcome-report_2176",
+        "detail": "Performance data for ad_38 in scope_484."
+      }
+    ],
+    "rationale": "Ad_38 is the only fundable ad variant in the eligible scope (scope_484) that meets the secondary invalid estimate rate limit of 8%. Ad_37 was excluded due to failing the secondary metric limit (9.0%)."
+  }
+}

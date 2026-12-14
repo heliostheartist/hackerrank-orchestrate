@@ -1,0 +1,142 @@
+{
+  "case_id": "case_391",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:06:06.411246+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_391"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_391"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_391"
+      }
+    }
+  ],
+  "valid_source_ids_count": 119,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 19047,
+      "candidates_tokens": 944,
+      "thoughts_tokens": 0,
+      "output_tokens": 944,
+      "total_tokens": 19991,
+      "latency_ms": 5667
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_220",
+        "scope": {
+          "scope_id": "scope_1275"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_220",
+        "scope": {
+          "scope_id": "scope_1275"
+        },
+        "spend_usd": 664.08,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.04,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.41,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_220",
+        "element": "video segment",
+        "proposed_change": "Focus on the final segment (00:08.9–00:10.5) which shows the highest CTA click rate.",
+        "reference": "00:08.9–00:10.5",
+        "source_id": "video-segment_620",
+        "reason": "This segment achieved the highest CTA click rate (0.98 per 100 starts) and strong retention (88.71%)."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_391",
+        "arms": [
+          "ad_221",
+          "ad_220"
+        ],
+        "varied": [
+          "video content"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "offer",
+          "destination"
+        ],
+        "finding": "Ad 220 (CPO 6.04 USD) outperformed Ad 221 (CPO 8.10 USD) while both remained within the 10% substitution rate limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current ad_220",
+          "ad_220 with emphasis on final segment"
+        ],
+        "varied": [
+          "video pacing/edit"
+        ],
+        "held_fixed": [
+          "copy",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Switch if CPO improves and substitution rate remains <= 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_391",
+        "detail": "Campaign budget and success criteria."
+      },
+      {
+        "source_id": "video-segment_620",
+        "detail": "Performance metrics for the highest-performing segment in ad_220."
+      }
+    ],
+    "rationale": "Ad 220 is the clear winner from the pilot, delivering a lower CPO of 6.04 USD compared to 8.10 USD for Ad 221, while maintaining a safe substitution rate of 7.41%. The full budget is allocated to Ad 220 to maximize outcomes in the Atlanta scope. A follow-up test is proposed to optimize the video edit by emphasizing the high-performing final segment."
+  }
+}

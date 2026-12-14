@@ -1,0 +1,106 @@
+{
+  "case_id": "case_572",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:17:39.102734+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_572"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_572"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_572"
+      }
+    }
+  ],
+  "valid_source_ids_count": 20,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 5937,
+      "candidates_tokens": 642,
+      "thoughts_tokens": 0,
+      "output_tokens": 642,
+      "total_tokens": 6579,
+      "latency_ms": 3777
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_132', 'scope_1337'), 120.0)] vs baseline=[(('ad_131', 'scope_1337'), 120.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1337"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_132",
+        "scope": {
+          "scope_id": "scope_1337"
+        },
+        "spend_usd": 457.8,
+        "qualifying_outcomes": 54,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 8.48,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 6.35,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_184",
+        "element": "ad_copy",
+        "proposed_change": "Ensure the high-level benefit ('Cut the bull$pend') appears before the draft-to-publish walkthrough copy.",
+        "reference": "N/A",
+        "source_id": "case_572",
+        "reason": "Placement approval requires the creative to use the sandbox publish walkthrough copy, and the benefit-first structure improves clarity."
+      }
+    ],
+    "comparisons_json": [],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_572",
+        "detail": "Placement approval requires the shipped creative to use first sandbox publish walkthrough copy."
+      },
+      {
+        "source_id": "scope_1337",
+        "detail": "Only scope_1337 is eligible for funding."
+      }
+    ],
+    "rationale": "Ad 132 is selected for the full budget allocation because it demonstrates a lower first_sandbox_publish_failure_rate (6.35%) compared to Ad 131 (7.84%), while maintaining the same cost per outcome. Ad 184 is recommended for future use as it contains the required sandbox walkthrough copy; however, its copy structure should be updated to lead with the high-level benefit ('Cut the bull$pend') before the walkthrough instructions to optimize engagement."
+  }
+}

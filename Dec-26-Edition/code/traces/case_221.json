@@ -1,0 +1,149 @@
+{
+  "case_id": "case_221",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T03:00:02.954547+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_221"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_221"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_221"
+      }
+    }
+  ],
+  "valid_source_ids_count": 21,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8030,
+      "candidates_tokens": 997,
+      "thoughts_tokens": 0,
+      "output_tokens": 997,
+      "total_tokens": 9027,
+      "latency_ms": 2739
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1396"
+        },
+        "allocation_usd": 75.0
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_1397"
+        },
+        "allocation_usd": 55.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1396"
+        },
+        "spend_usd": 717.0,
+        "qualifying_outcomes": 120,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 9.15,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_140",
+        "scope": {
+          "scope_id": "scope_1397"
+        },
+        "spend_usd": 717.0,
+        "qualifying_outcomes": 90,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.97,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 8.93,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_187",
+        "element": "ad copy and verification cue",
+        "proposed_change": "Incorporate explicit result verification instructions into the secondary variant's messaging.",
+        "reference": "00:03–00:08.0",
+        "source_id": "case_221",
+        "reason": "Addresses the draft creative question regarding whether result verification cues improve completed practice runs."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_139 / ad_140 (current rollout)",
+          "ad_187 (result verification variant)"
+        ],
+        "varied": [
+          "ad copy and verification cue"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "CTA",
+          "media type"
+        ],
+        "decision_rule": "Test the pending second variant once approved to evaluate if explicit result verification cues improve completed practice runs and workflow verification failure rates."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_221",
+        "detail": "Campaign brief, budget ($130.0), active ad limits, and rollout placements."
+      }
+    ],
+    "rationale": "With $130.0 remaining, the current rollout allocates $75.0 to ad_139 on scope_1396 and $55.0 to ad_140 on scope_1397, fully exhausting the budget and respecting active ad limits and secondary thresholds. The second variant (ad_187) addresses the draft creative question about result verification cues and is currently awaiting approval, to be tested once cleared."
+  }
+}

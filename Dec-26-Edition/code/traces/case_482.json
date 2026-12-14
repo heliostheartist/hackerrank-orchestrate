@@ -1,0 +1,133 @@
+{
+  "case_id": "case_482",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:11:04.885827+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_482"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_482"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_482"
+      }
+    }
+  ],
+  "valid_source_ids_count": 61,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 11704,
+      "candidates_tokens": 778,
+      "thoughts_tokens": 0,
+      "output_tokens": 778,
+      "total_tokens": 12482,
+      "latency_ms": 5168
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_574"
+        },
+        "allocation_usd": 67.0
+      }
+    ],
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_101",
+        "scope": {
+          "scope_id": "scope_574"
+        },
+        "spend_usd": 540.0,
+        "qualifying_outcomes": 48,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 11.25,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "paid_pickup_cancellation_rate",
+          "value": 5.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_123",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "media asset",
+          "offer",
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding an opening line and a 'Learn More' CTA significantly improved performance (CPO 3.74 vs 7.77)."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "current ad_102",
+          "ad_102 with new opening and CTA"
+        ],
+        "varied": [
+          "copy opening",
+          "CTA"
+        ],
+        "held_fixed": [
+          "media asset",
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Since ad_102 has zero settled outcomes in the current cohort, we recommend a follow-up test applying the successful copy/CTA learnings from ab-test_123 to ad_102."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_482",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "ab-test_123",
+        "detail": "Successful test of copy opening and CTA."
+      }
+    ],
+    "rationale": "Ad_101 is the only fundable ad in the current scope with confirmed outcomes. Ad_102 has zero settled outcomes, meeting the criteria for a follow-up creative test; we recommend applying the successful copy and CTA structure identified in ab-test_123 to ad_102 to improve its performance."
+  }
+}

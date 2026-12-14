@@ -1,0 +1,123 @@
+{
+  "case_id": "case_602",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:20:07.525622+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_602"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_602"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_602"
+      }
+    }
+  ],
+  "valid_source_ids_count": 63,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 9016,
+      "candidates_tokens": 771,
+      "thoughts_tokens": 0,
+      "output_tokens": 771,
+      "total_tokens": 9787,
+      "latency_ms": 5010
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1047"
+        },
+        "allocation_usd": 120.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_131",
+        "scope": {
+          "scope_id": "scope_1047"
+        },
+        "spend_usd": 384.1,
+        "qualifying_outcomes": 110,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.49,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_sandbox_publish_failure_rate",
+          "value": 4.88,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_184",
+        "element": "copy",
+        "proposed_change": "Adopt the instructional caption structure used in ad_184.",
+        "reference": "N/A",
+        "source_id": "ab-test_565",
+        "reason": "A/B testing shows that adding explicit instructional steps ('Create a draft... then publish...') significantly improves performance (CPO 5.6 vs 11.2 in test scope)."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_565",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding instructional copy (ad_184) outperformed the incumbent (ad_131) in the test scope, reducing CPO from 11.2 to 5.6 while maintaining secondary limits."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_602",
+        "detail": "Budget and eligibility rules for Texas/New York sandbox campaigns."
+      },
+      {
+        "source_id": "ab-test_565",
+        "detail": "Performance uplift from instructional copy."
+      }
+    ],
+    "rationale": "The allocation is directed to the only eligible scope (scope_1047) using the most efficient confirmed ad (ad_131). While ad_184 showed strong performance in a separate test, ad_131 remains the most efficient confirmed performer within the current eligible scope. The breakdown by scope is critical as only Texas mobile users are currently eligible for spend."
+  }
+}

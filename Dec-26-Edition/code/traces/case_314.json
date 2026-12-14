@@ -1,0 +1,123 @@
+{
+  "case_id": "case_314",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-15",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:03:22.495187+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_314"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_314"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_314"
+      }
+    }
+  ],
+  "valid_source_ids_count": 88,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13892,
+      "candidates_tokens": 812,
+      "thoughts_tokens": 0,
+      "output_tokens": 812,
+      "total_tokens": 14704,
+      "latency_ms": 2779
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1235"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_1235"
+        },
+        "spend_usd": 290.04,
+        "qualifying_outcomes": 64,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.53,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 10.53,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "element": "video opening",
+        "proposed_change": "Incorporate the 'New automation' modal configuration scene from ad_203 (00:08.7–00:11.6) to improve clarity on the workflow verification process.",
+        "reference": "00:08.7–00:11.6",
+        "source_id": "video-segment_567",
+        "reason": "Ad 139 is the most efficient performer in the eligible scope, but ad 203's segments show higher CTA engagement per start."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_355",
+        "arms": [
+          "ad_139",
+          "ad_187"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Ad 187 (CPO 3.55) outperformed ad 139 (CPO 6.55) in external tests; however, ad 139 remains the most efficient confirmed performer within the current eligible scope (scope_1235)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2176",
+        "detail": "Reference extract for campaign performance review."
+      },
+      {
+        "source_id": "case_314",
+        "detail": "Budget and secondary limit rules."
+      }
+    ],
+    "rationale": "Ad 139 is the only eligible ad variant in the Northeast scope (scope_1235) that has confirmed performance within the secondary limit. While ad 187 showed stronger results in external tests, it is not currently eligible for the active scope. The full budget is allocated to ad 139 to maximize outcomes within the verified scope."
+  }
+}

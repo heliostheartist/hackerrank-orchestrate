@@ -1,0 +1,119 @@
+{
+  "case_id": "case_382",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:05:40.320906+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_382"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_382"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_382"
+      }
+    }
+  ],
+  "valid_source_ids_count": 155,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 24371,
+      "candidates_tokens": 676,
+      "thoughts_tokens": 0,
+      "output_tokens": 676,
+      "total_tokens": 25047,
+      "latency_ms": 2603
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_525"
+        },
+        "allocation_usd": 140.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_107",
+        "scope": {
+          "scope_id": "scope_525"
+        },
+        "spend_usd": 632.03,
+        "qualifying_outcomes": 91,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 6.95,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "first_attempt_assigned_test_link_share",
+          "value": 95.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": ">=",
+          "limit": 95.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_531",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "offer",
+          "CTA"
+        ],
+        "finding": "Adding an opening line ('Open the assigned Payment Link in test mode before starting checkout.') significantly improved CPO from 8.21 to 4.11."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_382",
+        "detail": "Budget and secondary limit rules for US Eastern scope."
+      },
+      {
+        "source_id": "outcome-report_2316",
+        "detail": "Confirmed qualifying outcomes for ad_107."
+      },
+      {
+        "source_id": "secondary-report_2522",
+        "detail": "Confirmed secondary metric performance for ad_107."
+      }
+    ],
+    "rationale": "Ad 107 is the only eligible ad in the US Eastern scope that meets the 95% first-attempt test link share requirement. Other ads like ad 108 failed the secondary limit (91%). Therefore, the full budget is allocated to ad 107 to maximize outcomes while maintaining compliance."
+  }
+}

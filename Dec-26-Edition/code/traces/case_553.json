@@ -1,0 +1,123 @@
+{
+  "case_id": "case_553",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-15",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:16:20.521299+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_553"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_553"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_553"
+      }
+    }
+  ],
+  "valid_source_ids_count": 83,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 13318,
+      "candidates_tokens": 744,
+      "thoughts_tokens": 0,
+      "output_tokens": 744,
+      "total_tokens": 14062,
+      "latency_ms": 3403
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_615"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_139",
+        "scope": {
+          "scope_id": "scope_615"
+        },
+        "spend_usd": 386.16,
+        "qualifying_outcomes": 84,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.6,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "workflow_verification_failure_rate",
+          "value": 12.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 12.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_203",
+        "element": "video closing",
+        "proposed_change": "Highlight the final formatted release notes output.",
+        "reference": "00:10.8–00:11.6",
+        "source_id": "video-segment_569",
+        "reason": "Highest CTA click rate per 100 starts (0.86) in the segment."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_355",
+        "arms": [
+          "ad_139",
+          "ad_187"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Ad 187 (CPO 3.55) outperformed Ad 139 (CPO 6.55) while maintaining secondary metric limits."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_553",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "video-segment_569",
+        "detail": "Creative performance data for ad_203."
+      }
+    ],
+    "rationale": "Ad 139 is the most efficient eligible ad in the Northeast scope (CPO 4.60) that meets the 12% verification failure rate limit. While Ad 187 showed superior performance in other scopes, it is not currently active in the eligible scope 615. The allocation fully utilizes the remaining budget for the Northeast region."
+  }
+}

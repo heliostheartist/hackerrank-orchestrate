@@ -1,0 +1,168 @@
+{
+  "case_id": "case_134",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "model": "gemini-3.5-flash-lite",
+  "timestamp_utc": "2026-12-13T02:57:03.695318+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_134"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_134"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_134"
+      }
+    }
+  ],
+  "valid_source_ids_count": 130,
+  "llm_calls": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 21859,
+      "candidates_tokens": 1041,
+      "thoughts_tokens": 0,
+      "output_tokens": 1041,
+      "total_tokens": 22900,
+      "latency_ms": 3175
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "purpose": "verifier_repair",
+      "prompt_tokens": 22764,
+      "candidates_tokens": 1053,
+      "thoughts_tokens": 0,
+      "output_tokens": 1053,
+      "total_tokens": 23817,
+      "latency_ms": 2909
+    }
+  ],
+  "verifier_hard_errors_initial": [
+    "evidence_refs_json[0].source_id 'case_01' does not exist or is not visible at as_of=2026-12-12."
+  ],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": true,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_134'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "allocation_usd": 135.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_148",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": 506.16,
+        "qualifying_outcomes": 150,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.37,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 6.54,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      },
+      {
+        "ad_variant_id": "ad_21",
+        "scope": {
+          "scope_id": "scope_142"
+        },
+        "spend_usd": 506.16,
+        "qualifying_outcomes": 66,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.67,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "rejected_eligible_area_claim_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 8.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_148",
+        "element": "opening caption and CTA",
+        "proposed_change": "Use the opening caption 'Find a participating Secret Santa poster to start your gift claim.' combined with the CTA 'See Details'.",
+        "reference": "00:00–00:02.0",
+        "source_id": "outcome-report_1149",
+        "reason": "Successfully lowered cost per confirmed free-gift claim to $3.37 compared to the control ad ($7.67)."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_134",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "caption opening line",
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience eligibility",
+          "platform and placement",
+          "delivery dates",
+          "media asset",
+          "offer",
+          "original body copy",
+          "total arm spend"
+        ],
+        "finding": "Arm B (ad_148) achieved a significantly better cost per confirmed claim ($3.37 vs $7.67) while maintaining a safe secondary rejection rate (6.54% <= 8.0% limit)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_134",
+        "detail": "Controlled A/B test results isolating the creative edit impact."
+      },
+      {
+        "source_id": "delivery_547",
+        "detail": "Placement performance metrics for ad_148 in scope_142."
+      },
+      {
+        "source_id": "outcome-report_1149",
+        "detail": "Outcome report confirming qualifying free-gift claims for ad_148."
+      }
+    ],
+    "rationale": "We can claim that adding the specific promotional opening line ('Find a participating Secret Santa poster to start your gift claim.') and changing the CTA to 'See Details' substantially improved performance, dropping the cost per confirmed free-gift claim from $7.67 to $3.37 while keeping the rejected claim rate well within the 8.0% limit. This edit can be repeated across eligible Facebook feed placements in Greater London. Accordingly, the full $135.00 budget is allocated entirely to ad_148 in scope_142."
+  }
+}

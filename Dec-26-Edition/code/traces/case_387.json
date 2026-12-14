@@ -1,0 +1,114 @@
+{
+  "case_id": "case_387",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:06:08.422532+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_387"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_387"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_387"
+      }
+    }
+  ],
+  "valid_source_ids_count": 139,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 20076,
+      "candidates_tokens": 649,
+      "thoughts_tokens": 0,
+      "output_tokens": 649,
+      "total_tokens": 20725,
+      "latency_ms": 16906
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_892"
+        },
+        "allocation_usd": 160.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_81",
+        "scope": {
+          "scope_id": "scope_892"
+        },
+        "spend_usd": 694.16,
+        "qualifying_outcomes": 152,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.57,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 7.27,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_196",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "The treatment (ad_170) significantly outperformed the control (ad_81) in Atlanta, reducing CPO from 8.63 to 5.10 USD."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_387",
+        "detail": "Budget and eligibility rules for Atlanta mobile iOS shoppers."
+      },
+      {
+        "source_id": "ab-test_196",
+        "detail": "Evidence that ad copy opening changes significantly impact CPO."
+      }
+    ],
+    "rationale": "The scope `scope_892` (Atlanta, mobile, iOS) is the only eligible scope with remaining budget capacity. Ad `ad_81` is currently the most efficient performer within this scope (CPO 4.57 USD) and meets the substitution rate limit. While A/B tests suggest copy variations can improve performance, `ad_81` remains the most efficient confirmed option for the remaining budget."
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "case_id": "case_385",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:05:50.692144+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_385"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_385"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_385"
+      }
+    }
+  ],
+  "valid_source_ids_count": 37,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 7338,
+      "candidates_tokens": 807,
+      "thoughts_tokens": 0,
+      "output_tokens": 807,
+      "total_tokens": 8145,
+      "latency_ms": 3777
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_891"
+        },
+        "allocation_usd": 65.0
+      }
+    ],
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_98",
+        "scope": {
+          "scope_id": "scope_891"
+        },
+        "spend_usd": 1435.56,
+        "qualifying_outcomes": 180,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 7.98,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_174",
+        "element": "ad copy",
+        "proposed_change": "Adopt the copy structure from ad_174, which consistently outperformed the control (ad_97) in A/B tests (ab-test_528, ab-test_85).",
+        "reference": "N/A",
+        "source_id": "ab-test_85",
+        "reason": "Ad_174 demonstrated significantly lower CPO (3.24 USD vs 5.68 USD) compared to the control."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_85",
+        "arms": [
+          "ad_97",
+          "ad_174"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "media asset",
+          "CTA"
+        ],
+        "finding": "Ad_174 (treatment) achieved a lower CPO of 3.24 USD compared to 5.68 USD for the control (ad_97)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ad-limit_317",
+        "detail": "Approved local backup capacity for scope_891."
+      },
+      {
+        "source_id": "ad-limit_315",
+        "detail": "No current capacity for scope_890; next release scheduled for 2026-10-20."
+      }
+    ],
+    "rationale": "Scope_890 is currently ineligible for additional spend due to a zero-dollar limit until 2026-10-20. Scope_891 has an active approved limit of 65.0 USD, which is allocated to ad_98. Ad_174 is recommended for future use based on its superior performance in A/B testing."
+  }
+}

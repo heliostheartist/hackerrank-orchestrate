@@ -1,0 +1,116 @@
+{
+  "case_id": "case_516",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-18",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:13:18.987470+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_516"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_516"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_516"
+      }
+    }
+  ],
+  "valid_source_ids_count": 54,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 10132,
+      "candidates_tokens": 639,
+      "thoughts_tokens": 0,
+      "output_tokens": 639,
+      "total_tokens": 10771,
+      "latency_ms": 5869
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "deviated_from_baseline: plan=[(('ad_11', 'scope_1325'), 125.0)] vs baseline=[(('ad_09', 'scope_1325'), 125.0)]"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "allocation_usd": 125.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_11",
+        "scope": {
+          "scope_id": "scope_1325"
+        },
+        "spend_usd": 721.8,
+        "qualifying_outcomes": 170,
+        "primary": {
+          "name": "max_confirmed_outcomes",
+          "value": 170,
+          "unit": "count",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "late_gift_fulfillment_rate",
+          "value": 2.94,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 6.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_550",
+        "arms": [
+          "arm_01",
+          "arm_02"
+        ],
+        "varied": [
+          "copy"
+        ],
+        "held_fixed": [
+          "media",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding 'Check holiday pickup availability' to the copy (Arm B) significantly increased outcomes (154 vs 91) while maintaining a safe fulfillment rate (5.36% <= 6.0%)."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_516",
+        "detail": "Placement approval requires AirPods Max 2 creative."
+      },
+      {
+        "source_id": "scope_1325",
+        "detail": "Only scope eligible for funding."
+      }
+    ],
+    "rationale": "Ad 11 is the only eligible creative featuring the required AirPods Max 2. It outperformed the control in the Twin Cities scope with a strong fulfillment rate (2.94%), well within the 6% limit. While the A/B test results suggest adding pickup availability to copy improves performance, ad 11 is the only compliant creative currently available for this specific product requirement."
+  }
+}

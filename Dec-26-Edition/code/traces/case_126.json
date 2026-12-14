@@ -1,0 +1,143 @@
+{
+  "case_id": "case_126",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:56:34.559792+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_126"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_126"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_126"
+      }
+    }
+  ],
+  "valid_source_ids_count": 90,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16594,
+      "candidates_tokens": 966,
+      "thoughts_tokens": 0,
+      "output_tokens": 966,
+      "total_tokens": 17560,
+      "latency_ms": 3834
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1120"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "scope": {
+          "scope_id": "scope_1120"
+        },
+        "spend_usd": 801.9,
+        "qualifying_outcomes": 53,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 15.13,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "post_publish_verification_failure_rate",
+          "value": 6.45,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_199",
+        "element": "video opening",
+        "proposed_change": "Focus on the chaotic group chat problem (00:00–00:01.7) as it establishes the need for the Lovable solution.",
+        "reference": "00:00–00:01.7",
+        "source_id": "video-segment_546",
+        "reason": "The current winning variant (ad_199) effectively uses this opening to drive higher conversion compared to the alternative."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_126",
+        "arms": [
+          "ad_198",
+          "ad_199"
+        ],
+        "varied": [
+          "video presentation"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "delivery dates",
+          "offer",
+          "destination"
+        ],
+        "finding": "ad_199 outperformed ad_198 with a lower CPO (15.13 USD vs 20.56 USD) and lower verification failure rate (6.45% vs 7.35%), both within the 10% limit."
+      },
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_199 (current)",
+          "ad_199 with CTA button"
+        ],
+        "varied": [
+          "CTA label"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement",
+          "offer",
+          "destination",
+          "video asset"
+        ],
+        "decision_rule": "Switch if CPO decreases and secondary verification failure rate remains below 10%."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_126",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "video-segment_546",
+        "detail": "Timestamp reference for the opening scene of the winning ad variant."
+      }
+    ],
+    "rationale": "Ad_199 is the clear winner from the completed A/B test (ab-test_126), demonstrating superior efficiency with a CPO of 15.13 USD and a verification failure rate of 6.45%, well within the 10% limit. I have allocated the full available budget of 145 USD to this variant. A follow-up test is proposed to isolate the impact of adding a CTA button to this winning creative."
+  }
+}

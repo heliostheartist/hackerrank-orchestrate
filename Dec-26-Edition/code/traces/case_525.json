@@ -1,0 +1,112 @@
+{
+  "case_id": "case_525",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-21",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:14:07.303076+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_525"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_525"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_525"
+      }
+    }
+  ],
+  "valid_source_ids_count": 118,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 19084,
+      "candidates_tokens": 620,
+      "thoughts_tokens": 0,
+      "output_tokens": 620,
+      "total_tokens": 19704,
+      "latency_ms": 3581
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_601"
+        },
+        "allocation_usd": 70.0
+      }
+    ],
+    "unallocated_budget_usd": 70,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_108",
+        "scope": {
+          "scope_id": "scope_601"
+        },
+        "spend_usd": 273.8,
+        "qualifying_outcomes": 52,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.27,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "live_mode_misrouting_rate",
+          "value": 0.0,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 2.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_107",
+          "new creative"
+        ],
+        "varied": [
+          "creative content"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Recommend a follow-up creative test for ad_107 only if the current cohort has a settled count of zero."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_525",
+        "detail": "Account note: Recommend a follow-up creative test for ad_107 only if the current cohort has a settled count of zero."
+      },
+      {
+        "source_id": "delivery_1229",
+        "detail": "ad_107 in scope_601 has zero qualifying outcomes and pending settles."
+      }
+    ],
+    "rationale": "Ad 108 is currently performing well within the secondary limit and is the only fundable ad in the eligible scope. Ad 107 has zero qualifying outcomes and pending settles; per the account note, a follow-up test for ad_107 is recommended once the current cohort settles at zero."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "case_id": "case_19",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-07",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T02:52:19.307537+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_19"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_19"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_19"
+      }
+    }
+  ],
+  "valid_source_ids_count": 160,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 24397,
+      "candidates_tokens": 610,
+      "thoughts_tokens": 0,
+      "output_tokens": 610,
+      "total_tokens": 25007,
+      "latency_ms": 2227
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_74"
+        },
+        "allocation_usd": 81.0
+      }
+    ],
+    "unallocated_budget_usd": 101,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_82",
+        "scope": {
+          "scope_id": "scope_74"
+        },
+        "spend_usd": 69.0,
+        "qualifying_outcomes": 20,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 3.45,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "substitution_rate",
+          "value": 4.76,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 7.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [],
+    "comparisons_json": [
+      {
+        "status": "proposed",
+        "comparison_id": null,
+        "arms": [
+          "ad_84 (pending substitution rate)",
+          "ad_82 (confirmed performance)"
+        ],
+        "varied": [
+          "creative content"
+        ],
+        "held_fixed": [
+          "audience",
+          "placement"
+        ],
+        "decision_rule": "Revisit ad_84 for Atlanta if the pending substitution rate settles below 7.0% and the CPO remains competitive with ad_82."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "case_19",
+        "detail": "Budget and secondary limit rules."
+      },
+      {
+        "source_id": "outcome-report_603",
+        "detail": "Confirmed outcomes for ad_82 in Atlanta."
+      }
+    ],
+    "rationale": "Chicago delivery slots are unavailable, and Chicago scopes are ineligible for further spend. In Atlanta, ad_82 is the only eligible, fundable creative that has cleared the substitution rate limit. Ad_84 in Atlanta has a pending substitution rate; it should be revisited only after the 2026-07-08 settlement confirms it meets the 7% threshold."
+  }
+}

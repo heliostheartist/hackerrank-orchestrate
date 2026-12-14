@@ -1,0 +1,123 @@
+{
+  "case_id": "case_448",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-18",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:08:29.250589+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_448"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_448"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_448"
+      }
+    }
+  ],
+  "valid_source_ids_count": 44,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 8092,
+      "candidates_tokens": 825,
+      "thoughts_tokens": 0,
+      "output_tokens": 825,
+      "total_tokens": 8917,
+      "latency_ms": 5934
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1292"
+        },
+        "allocation_usd": 130.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_97",
+        "scope": {
+          "scope_id": "scope_1292"
+        },
+        "spend_usd": 822.9,
+        "qualifying_outcomes": 140,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 5.88,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "seven_day_uninstall_rate",
+          "value": 8.51,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_174",
+        "element": "ad copy",
+        "proposed_change": "Adopt the copy structure from ad_174, which consistently outperformed ad_97 in A/B tests (ab-test_528, ab-test_85).",
+        "reference": "N/A",
+        "source_id": "ab-test_85",
+        "reason": "The copy variation in ad_174 (opening with 'Check the PUMA app for products...') significantly lowered CPO compared to the control (ad_97) in multiple tests."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_85",
+        "arms": [
+          "ad_97",
+          "ad_174"
+        ],
+        "varied": [
+          "ad copy opening"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Ad_174 (CPO 3.24 USD) outperformed ad_97 (CPO 5.68 USD) while maintaining secondary metric compliance."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "delivery_2255",
+        "detail": "Reference extract for historical campaign performance."
+      },
+      {
+        "source_id": "ab-test_85",
+        "detail": "Confirmed performance benchmark showing ad_174 copy superiority."
+      }
+    ],
+    "rationale": "Ad_97 is the most efficient currently active ad in the eligible scope (scope_1292) with a confirmed CPO of 5.88 USD and a passing uninstall rate. While ad_174 demonstrated superior performance in A/B testing (CPO 3.24 USD), it is not currently active in the eligible scope; therefore, the budget is allocated to the best-performing active ad (ad_97) while recommending a creative update to match the winning copy structure from the A/B tests."
+  }
+}

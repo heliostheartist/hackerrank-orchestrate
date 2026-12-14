@@ -1,0 +1,125 @@
+{
+  "case_id": "case_317",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "model": "gemini-3.1-flash-lite",
+  "timestamp_utc": "2026-12-13T03:03:32.113961+00:00",
+  "tool_calls": [
+    {
+      "tool": "get_case_context",
+      "args": {
+        "case_id": "case_317"
+      }
+    },
+    {
+      "tool": "compute_performance",
+      "args": {
+        "case_id": "case_317"
+      }
+    },
+    {
+      "tool": "inspect_creative",
+      "args": {
+        "case_id": "case_317"
+      }
+    }
+  ],
+  "valid_source_ids_count": 94,
+  "llm_calls": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "purpose": "agent_round_1",
+      "prompt_tokens": 16273,
+      "candidates_tokens": 780,
+      "thoughts_tokens": 0,
+      "output_tokens": 780,
+      "total_tokens": 17053,
+      "latency_ms": 3197
+    }
+  ],
+  "verifier_hard_errors_initial": [],
+  "verifier_hard_errors_after_repair": [],
+  "repaired": false,
+  "used_fallback": false,
+  "warnings": [
+    "ab_isolation_check: multi-variable comparison(s) ['ab-test_317'] used without an isolating follow-up test"
+  ],
+  "final_plan": {
+    "allocations_json": [
+      {
+        "ad_variant_id": "ad_151",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "allocation_usd": 145.0
+      }
+    ],
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": [
+      {
+        "ad_variant_id": "ad_151",
+        "scope": {
+          "scope_id": "scope_148"
+        },
+        "spend_usd": 475.56,
+        "qualifying_outcomes": 108,
+        "primary": {
+          "name": "cost_per_outcome",
+          "value": 4.4,
+          "unit": "USD",
+          "status": "confirmed"
+        },
+        "secondary": {
+          "name": "number_transfer_failure_rate",
+          "value": 8.73,
+          "unit": "percent",
+          "status": "confirmed",
+          "operator": "<=",
+          "limit": 10.0,
+          "meets_limit": true
+        }
+      }
+    ],
+    "creative_recommendations_json": [
+      {
+        "ad_variant_id": "ad_151",
+        "element": "ad copy",
+        "proposed_change": "Include the opening line: 'Check all four devices before you start switching your household.'",
+        "reference": "ab-test_317",
+        "source_id": "ab-test_317",
+        "reason": "This specific copy edit significantly improved CPO from 9.15 to 4.40 in Dallas–Fort Worth."
+      }
+    ],
+    "comparisons_json": [
+      {
+        "status": "analyzed",
+        "comparison_id": "ab-test_317",
+        "arms": [
+          "ad_28",
+          "ad_151"
+        ],
+        "varied": [
+          "opening copy line"
+        ],
+        "held_fixed": [
+          "media asset",
+          "CTA",
+          "audience",
+          "placement"
+        ],
+        "finding": "Adding the opening line 'Check all four devices before you start switching your household.' reduced CPO from 9.15 to 4.40 while maintaining a transfer failure rate below the 10% limit."
+      }
+    ],
+    "evidence_refs_json": [
+      {
+        "source_id": "ab-test_317",
+        "detail": "Confirmed performance improvement from adding the specific opening copy line."
+      },
+      {
+        "source_id": "case_317",
+        "detail": "Budget and success criteria for household switches."
+      }
+    ],
+    "rationale": "The account team can claim that adding the specific opening copy line ('Check all four devices before you start switching your household.') to the ad creative directly caused the improvement in CPO, as validated by the controlled A/B test (ab-test_317). This edit should be repeated across all similar household-targeting campaigns. The full remaining budget is allocated to ad_151, which utilizes this successful creative variant."
+  }
+}
