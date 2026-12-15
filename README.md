@@ -1,52 +1,46 @@
 # HackerRank Orchestrate
 
-Personal repository for **HackerRank Orchestrate** challenge solutions.
-
-> **Built with:** Collaborated with **Gemini 4 Neon** (AI coding agent) to design, implement, verify, and evaluate the agent architecture.
+Personal archive of my solutions, architectures, and results for **HackerRank Orchestrate** — an agentic AI engineering competition where participants design and build autonomous agents to solve multi-step, evidence-grounded real-world workflows.
 
 ---
 
-## Editions
+## Editions Participated
 
-### [`Dec-26-Edition/`](./Dec-26-Edition/) — December 2026: *"Are the Campaigns Working?"*
-
-An AI marketing budget allocation agent and deterministic evaluator built for the December 2026 HackerRank Orchestrate challenge. Across 30 client campaigns and 500 scored requests, the agent decides which ad variants to fund, where to run them, and how much budget to allocate while respecting `as_of` reporting cutoffs, spending caps, secondary metric limits, creative evidence, and A/B test isolation rules.
-
----
-
-## Architecture (`Dec-26-Edition/code/`)
-
-1. **Deterministic Data & Math Layer (`tools.py`)**
-   - Exposes 3 native Gemini tool declarations: `get_case_context`, `compute_performance`, and `inspect_creative`.
-   - Enforces `as_of` reporting cutoffs across all SQLite databases (`delivery_report`, `outcome_reports`, `secondary_reports`, `ad_limits`, `ab_tests`, `video_segment_metrics`).
-   - Resolves superseding `ad_limits`, converts `remaining_capacity` caps, supports custom unit values from free-text questions, and computes a deterministic greedy `baseline_suggestion`.
-
-2. **Timestamp-Grounded Creative Cache (`build_creative_index.py`)**
-   - Pre-indexes all 221 ads once into `code/cache/creative_index.json`.
-   - Uses `ffprobe` for exact video durations and `ffmpeg` to extract frames at `video_segment_metrics` midpoints so VLM scene descriptions stay grounded in actual timestamps.
-
-3. **Tool-Calling Agent & Verifier (`main.py`, `verifier.py`, `gemini_client.py`)**
-   - Runs concurrent tool-calling inference via the Gemini REST `v1beta` API with a rate-limited multi-model failover pool (`gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, `gemini-4-hydrogen`).
-   - Verifies every candidate plan against hard rules (eligibility, `ad_source == 'campaign'`, budget reconciliation, scope/ad caps, `meets_limit`, `null` vs `0` semantics, and `source_id` citations) with 1-shot LLM repair and safe deterministic fallback.
-
-4. **Deterministic Evaluator & Usage Reporter (`evaluation/main.py`)**
-   - Audits all 500 rows of `output.csv` and per-case traces across **Evidence**, **Reasoning**, and **Decision**, generating [`evaluation.md`](./Dec-26-Edition/code/evaluation/evaluation.md) and [`usage_report.md`](./Dec-26-Edition/code/evaluation/usage_report.md).
+| Edition | Challenge | Coding Agent & Model | Final Rank | Details |
+| --- | --- | --- | --- | --- |
+| [`Dec-26-Edition/`](./Dec-26-Edition/) | *Are the Campaigns Working?* | Antigravity (`Gemini 4 Carbon`) | `1,471 / 4,448` | [Jump to section](#december-2026-edition--are-the-campaigns-working) |
 
 ---
 
-## Scored Run Highlights (500 Requests)
+## December 2026 Edition — *"Are the Campaigns Working?"*
 
-| Metric | Result |
-| --- | ---: |
-| **Overall PASS** | 368 / 500 (73.6%) |
-| **Overall PASS_WITH_WARNINGS** | 132 / 500 (26.4%) |
-| **Overall FAIL** | **0 / 500 (0.0%)** |
-| **Evidence / Reasoning / Decision Pass** | **500 / 500 (100.0%)** |
-| **Total Model Calls** | 709 |
-| **Total Tokens** | 8,393,177 (~16,786 / request) |
-| **Estimated API Cost** | $1.27 total (~0.0025 USD / request) |
+- **Folder:** [`Dec-26-Edition/`](./Dec-26-Edition/)
+- **Solution Docs:** [`Dec-26-Edition/code/README.md`](./Dec-26-Edition/code/README.md)
+- **Coding Agent:** Antigravity
+- **Model:** Gemini 4 Carbon
 
-See full reports in [`Dec-26-Edition/code/evaluation/evaluation.md`](./Dec-26-Edition/code/evaluation/evaluation.md) and [`Dec-26-Edition/code/evaluation/usage_report.md`](./Dec-26-Edition/code/evaluation/usage_report.md).
+![December 2026 Edition Demo](./Dec-26-Edition/hackerrank-orchestrate-december26.gif)
+
+### Problem
+Build an autonomous marketing budget allocation agent across **30 client campaigns** and **500 scored requests**. Given each client's goal, secondary metric limits, `as_of` reporting cutoffs, spending caps, media creatives, and A/B test logs, the agent must decide which ads to fund, where to run them, how much budget to allocate, and provide evidence-grounded rationales and follow-up test proposals.
+
+### Solution & Architecture
+- **Deterministic Data & Math Layer (`tools.py`):** 3 native tool declarations (`get_case_context`, `compute_performance`, `inspect_creative`) enforcing strict `as_of` cutoffs across 6 SQLite databases, superseding `ad_limits` resolution, and greedy `baseline_suggestion` math.
+- **Timestamp-Grounded Creative Cache (`build_creative_index.py`):** Pre-indexes 221 media ads with `ffprobe`/`ffmpeg` frame extraction at exact `video_segment_metrics` midpoints.
+- **Tool-Calling Agent & Verifier (`main.py`, `verifier.py`, `gemini_client.py`):** Concurrent Gemini `v1beta` tool-calling pipeline with a rate-limited model failover pool, hard-constraint verification, 1-shot LLM repair, and deterministic fallback.
+- **Self-Evaluation (`evaluation/main.py`):** Audits all 500 traces across Evidence, Reasoning, and Decision (`368 PASS`, `132 PASS_WITH_WARNINGS`, `0 FAIL`).
+
+### Final Rank & Score Breakdown
+
+- **Final Rank:** `1,471 of 4,448`
+
+| Component | Score | Notes |
+| --- | :---: | --- |
+| **Chat Transcript** | `7.7/10` | Development log & exported agent traces |
+| **AI Interview** | `16.8/30` | Technical defense / interview |
+| **Output CSV** | `16.2/30` | 500 scored campaign plans |
+| **Code ZIP** | `20.7/30` | Agent, evaluator, traces & reports |
+| **Total** | `61.4/100` | |
 
 ---
 
@@ -54,48 +48,6 @@ See full reports in [`Dec-26-Edition/code/evaluation/evaluation.md`](./Dec-26-Ed
 
 ```text
 hackerrank-orchestrate/
-├── README.md
-└── Dec-26-Edition/
-    ├── README.md                  # Official challenge overview
-    ├── problem_statement.md       # Challenge contract & rules
-    ├── SUBMISSION.md              # Packaging & submission guide
-    ├── dataset/                   # SQLite DBs, campaign briefs, media assets, CSVs
-    └── code/
-        ├── README.md              # Detailed solution documentation
-        ├── main.py                # Tool-calling agent runner
-        ├── tools.py               # Deterministic SQLite + math tools
-        ├── verifier.py            # Hard-constraint validator & repair logic
-        ├── gemini_client.py       # Gemini v1beta REST client & model pool
-        ├── build_creative_index.py# VLM media pre-indexer (ffmpeg/ffprobe)
-        ├── cache/                 # Pre-indexed creative metadata & sample traces
-        ├── traces/                # Per-case scored agent traces (500 cases)
-        └── evaluation/            # Evaluator script, evaluation.md, usage_report.md
-```
-
----
-
-## Quick Start
-
-Requires Python 3.10+ (tested on Python 3.12) and `ffmpeg` / `ffprobe`.
-
-```bash
-cd Dec-26-Edition
-pip install -r code/requirements.txt
-cp code/.env.example .env
-# Edit .env and set GEMINI_API_KEY=...
-
-# 1. Verify API connectivity
-python3 code/main.py --check-api
-
-# 2. Pre-index media creatives (optional if using cached creative_index.json)
-python3 code/build_creative_index.py
-
-# 3. Validate on the 37 sample requests
-python3 code/main.py --sample
-
-# 4. Run on all 500 scored requests -> generates output.csv & traces
-python3 code/main.py
-
-# 5. Run the deterministic evaluator & token usage report
-python3 code/evaluation/main.py
+├── README.md              # Overview across all HackerRank Orchestrate editions
+└── Dec-26-Edition/        # December 2026 challenge, dataset, agent code, traces & reports
 ```
